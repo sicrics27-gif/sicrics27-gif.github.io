@@ -3936,6 +3936,14 @@ html.split .side>#newCust{display:none}
 .ctb.help small{display:none}
 .ctb.help em{font-style:normal;font-weight:700;color:var(--green);margin-left:2px}
 @media (max-width:600px){.ctb.help{flex:1 1 100%;justify-content:flex-start;height:36px;padding:0 12px;gap:6px}.ctb.help small{display:inline;font-size:12px;font-weight:500;color:var(--mute);margin-left:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}.hsl{grid-template-columns:1fr}}
+/* 2026-11-30 주간 점검: ① 고객 화면을 내리면 위에 붙는 탭 줄(진행·병력파악·상담 기록) 바탕이 비쳐 아래 단추 테두리가 탭 글자와 겹쳐 보였음 → 거의 불투명하게 */
+.main .ptabs{background:var(--bg)}
+:root[data-theme="dark"] .main .ptabs{background:rgb(20,22,27)}
+/* ② ＋ 추가 · 👁 보기 목록: 좁은 휴대폰에서 '📥 가져오기'가 '가져오/기'로 쪼개졌음 → 항목 이름은 한 줄, 설명 글이 줄바꿈 */
+.qi .ql{flex:0 0 auto;white-space:nowrap}
+.qi .ql+small{min-width:0;text-align:right;line-height:1.35;padding:4px 0}
+/* ③ 고객 화면 '📝 상담 기록'·'📲 보험비서' 카드: 제목과 설명이 '상담 기록상담 전엔…'처럼 붙어 읽혔음(간격 규칙이 다른 칸에만 있었음) → 띄우고 설명은 흐린 글자 */
+.pcard>.dsc-h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.pcard>.dsc-h small{color:var(--mute);font-size:12.5px}
 
 </style>
 </head>
@@ -11855,7 +11863,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function qclose(){ var p = $('qpop'); if (p) p.remove(); document.removeEventListener('click', qOut, true); }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if ($('qpop')) qclose(); else if (QS.sel) selMode(false); } });
   window.addEventListener('resize', qclose); document.addEventListener('scroll', function(e){ if ($('qpop') && !$('qpop').contains(e.target)) qclose(); }, true);
-  function qItem(v, label, on, sub){ return '<button type="button" class="qi' + (on ? ' on' : '') + '" data-qv="' + esc(v) + '" role="menuitem">' + label + (sub ? '<small>' + sub + '</small>' : '') + (on ? '<i>✓</i>' : '') + '</button>'; }
+  function qItem(v, label, on, sub){ return '<button type="button" class="qi' + (on ? ' on' : '') + '" data-qv="' + esc(v) + '" role="menuitem">' + (sub ? '<span class="ql">' + label + '</span>' : label) + (sub ? '<small>' + sub + '</small>' : '') + (on ? '<i>✓</i>' : '') + '</button>'; }
   var STG_DOT = { lead: '#9AA6BF', consult: '#6F9BFF', contract: '#D9BC86', care: '#5ED39A' };
   function stageMenu(cur){ return '<div class="qh">진행현황</div>' + STAGES.map(function(s){ return qItem('stage:' + s[0], '<span class="qd" style="background:' + STG_DOT[s[0]] + '"></span>' + s[1], cur === s[0], s[0] === 'contract' || s[0] === 'care' ? '보유고객' : ''); }).join(''); }
   function chMenu(cur){ return '<div class="qh">영업 채널</div>' + CH.map(function(x){ return qItem('ch:' + x[0], x[1], cur === x[0]); }).join('') + qItem('ch:', '<span class="note">미분류로</span>', !cur); }
@@ -14112,7 +14120,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function dialCard(){
     if (S.dlKey === undefined) S.dlKey = !IS_DESKTOP;
     var keys = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PRS'], ['8', 'TUV'], ['9', 'WXY'], ['*', ''], ['0', '+'], ['#', '']];
-    return '<section class="dial"><div class="dlq"><span>🔍</span><input id="dlQ" type="search" autocomplete="off"' + (S.dlKey ? ' inputmode="none"' : '') + ' placeholder="' + (S.dlKey ? '번호를 누르거나 ⌨️로 이름 검색' : '이름 · 전화번호로 고객 찾기') + '" value="' + esc(S.dlq || '') + '"><button type="button" class="btn" id="dlKb">' + (S.dlKey ? '⌨️ 이름 검색' : '🔢 키패드') + '</button></div>' +
+    return '<section class="dial"><div class="dlq"><span>🔍</span><input id="dlQ" type="search" autocomplete="off"' + (S.dlKey ? ' inputmode="none"' : '') + ' placeholder="' + (S.dlKey ? '번호를 누르세요' : '이름 · 전화번호로 고객 찾기') + '" value="' + esc(S.dlq || '') + '"><button type="button" class="btn" id="dlKb">' + (S.dlKey ? '⌨️ 이름 검색' : '🔢 키패드') + '</button></div>' +
       '<div id="dlRes" class="dlres"></div>' +
       (S.dlKey ? '<div class="dlpad">' + keys.map(function(k){ return '<button type="button" data-dk="' + k[0] + '"><b>' + k[0] + '</b><small>' + k[1] + '</small></button>'; }).join('') + '<span></span><button type="button" class="dlcall" id="dlCall" aria-label="전화 걸기">📞</button><button type="button" class="dlbs" id="dlBs" aria-label="지우기">⌫</button></div>' : '') + '</section>';
   }
@@ -22361,6 +22369,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="939b3f537aa0";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="cda1c7efaf93";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
