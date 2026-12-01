@@ -3335,6 +3335,16 @@ button.dvn{cursor:pointer}button.dvn:hover{color:var(--accent)}
 .pcdv{margin-left:auto;flex:none;align-self:center}
 .pcm{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
 .pch .pb.dvgo{border-color:var(--amber);color:var(--amber);font-weight:700}.pch .pb.dvgo+.pb{margin-left:0}
+/* 🖱 PC: 파일 끌어다 놓기 (2026-12-01) — 끌고 들어오면 화면 전체 안내(누름은 아래로 그대로 지나감) · 첫 화면 '파일 넣기' 한 줄 · 왼쪽 메뉴 아래 버전 */
+.dropov{position:fixed;inset:0;z-index:99990;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(8,12,22,.72);padding:24px}
+.dropov[hidden]{display:none}
+.dropov>div{border:3px dashed #7fa2ff;border-radius:24px;padding:34px 40px;max-width:640px;background:rgba(18,26,46,.92);color:#fff;text-align:center;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.dropov b{font-size:26px}.dropov span{font-size:16px;color:#dbe6ff}.dropov small{font-size:13.5px;line-height:1.9;color:#b9c7e6;margin-top:6px}
+.hd-drop{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;margin:10px 0 2px;padding:12px 16px;border:1.5px dashed var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hd-drop:hover{border-color:var(--accent)}
+.hd-drop b{font-size:14.5px;white-space:nowrap}.hd-drop span{flex:1 1 320px;min-width:0;font-size:12.5px;color:var(--mute);line-height:1.6}
+.hd-drop i{font-style:normal;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:9px;padding:6px 12px;white-space:nowrap;color:var(--ink);background:var(--soft)}
+.pmver{margin:14px 6px 4px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--side-mute,#8b93a3) 30%,transparent);font-size:11.5px;color:var(--side-mute,#8b93a3)}
 @media (max-width:560px){.dv-k{grid-template-columns:repeat(2,minmax(0,1fr))}.dvl{grid-template-columns:minmax(0,1fr)}.sexsel.dvhow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .side .polb{margin:0;padding:6px 10px 2px}
 .side .polb button{width:100%;text-align:left;border-radius:10px;background:var(--side2);color:var(--side-ink);border-color:color-mix(in srgb,var(--side-ink) 18%,transparent);font-size:12.5px;padding:8px 10px}
@@ -4024,7 +4034,7 @@ html.split .side>#newCust{display:none}
     <button type="button" class="sct spl" data-pl="open" data-tb="plan"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg><b>싯플랜</b><small>ACFP 목표</small></button>
     <button type="button" class="sct sbr" id="snMap" data-tb="map"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg><b>지도</b><small>고객 지도·내 동선</small></button>
     <button type="button" class="sct smn" id="snMenu" data-tb="more"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>메뉴</b><small>액션콜·DB 가져오기·MD 등</small></button>
-    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
+    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="impBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
     
     </div>
     <div class="clist" id="clist"></div>
@@ -10866,6 +10876,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 60, d: '2026-12-01', ic: '🖱', t: 'PC: 파일을 창에 끌어다 놓으면 알아서 · 가져오기가 메뉴 맨 위', s: "PC에서는 파일을 프로그램 창 아무 데나 끌어다 놓으면 종류를 알아보고 맞는 창이 뜹니다. 보유계약 엑셀 → 계약 리스트 넣기 · 출금방(카톡 내보내기) → 알림톡 넣기 · 병력 PDF·zip · 보장분석 · 가입제안서 → 그 고객 병력파악 창(파일 이름 · 서류 속 이름 · 생년월일로 고객을 찾고, 못 찾으면 '누구 자료인가요?'라고 묻습니다) · 알마인드 · 고객표 엑셀 · 연락처 · 일정. 보유계약 넣는 곳을 찾기 쉽게 ☰ 메뉴(PC 왼쪽 메뉴) 맨 위에 '📥 가져오기 · 파일 넣기'를, PC 첫 화면에 [📥 가져오기]와 '파일은 이 창 아무 데나 끌어다 놓으세요' 줄을 넣었습니다. PC 왼쪽 메뉴 맨 아래에 프로그램 버전이 보입니다.", w: 'PC: 창에 파일 끌어다 놓기 · ☰ 메뉴 → 영업 → 📥 가져오기 · 파일 넣기 · 🔍 "보유계약"' },
     { id: 59, d: '2026-12-01', ic: '📮', t: '증권 전달 관리 — 고객별로 · 전달한 날 · 방법 · 약속', s: "출금방(보험사 알림톡)이나 보유계약 엑셀로 들어온 내 계약을 고객별로 묶어, 증권을 전달했는지 따로 관리합니다. ① 미전달 · 전달 약속 · 전달 완료 · 청약 중 네 칸으로 나눠 보고, 미전달은 계약한 지 며칠째인지 같이 보입니다. ② 노란 [미전달]을 누르면 전달한 날 · 방법(만나서 · 우편·택배 · 모바일) · 메모를 남기고, 초록 [✓ 날짜]를 누르면 고치거나 되돌립니다. 한 고객의 여러 계약은 한 번에 기록합니다. ③ 싯플랜에 '○○○ 증권전달' 일정이 있으면 약속 날짜가 자동으로 붙고, [📅 전달 약속]으로 잡으면 싯플랜 · 캘린더에 들어갑니다. 날짜가 지나면 '전달하셨나요?'라고만 묻습니다(자동으로 전달 처리하지 않음). ④ 기록하면 계약 장부 · 고객 목록 띠 · 고객 화면 · 계약 후 프로세스가 같이 바뀌고 그 고객 기록에 한 줄 남습니다. ⑤ 출금방이 며칠 글까지 반영됐는지 보여 주고 [📩 출금방 다시 넣기]로 바로 최신으로 넣습니다. 청약 중(증권 나오기 전)은 미전달로 세지 않습니다. 이 기기와 본인 구글 드라이브에만 저장됩니다.", w: '☰ 메뉴 → 영업 → 📮 증권 전달 관리 · 고객 화면 → 계약 현황의 증권 단추 · 🔍 "증권 전달"' },
     { id: 58, d: '2026-12-01', ic: '🚗', t: '교통사고 치료 + 건강보험 치료, 같은 병이면 합쳐서 판정', s: "자동차보험(교통사고) 기본·세부와 건강보험 기본·세부를 같이 넣으면 같은 병은 날수를 합쳐서 봅니다. ① 서류마다 코드 적는 모양이 달라도(S134 · S13.4) 한 카드로 합칩니다. ② 교통사고는 '경추의 염좌(S13.4)', 그 뒤 건강보험은 '경추통(M54.2)'처럼 코드가 달라도 부위(목 · 허리 · 어깨 · 무릎 …)가 같으면 합쳐서, 30일 안 간격으로 이어진 치료가 7일 이상이면 고지, 띄엄띄엄이면 확인으로 올립니다. ③ 카드에 '같은 부위 합산' 줄과 '🚗 교통사고 치료 N일 포함'이 보입니다. ④ 파일 이름에 '자동차'가 없어도 서류 제목으로 자동차보험 서류를 알아봅니다. 이미 분석한 고객도 다시 열면 새 기준으로 보입니다(교통사고 표시는 다시 분석해야 보입니다).", w: '고객 화면 → 고지항목 탭 → 걸린 진료 보기 → 고지 대상 카드' },
     { id: 57, d: '2026-12-01', ic: '🩺', t: '병력파악: 빠질 수 있던 것 2차 점검', s: "① 서류가 빠졌으면 판정표 맨 위에 먼저 알려 줍니다 — 세부진료(수술·검사)나 처방조제(투약일수)가 없는데도 '고지 없이 가입할 수 있습니다'로만 보이던 것을 '받은 자료만 보면'으로 바꾸고 무엇을 못 봤는지 적습니다. ② 병원에서 직접 지어 준 약(원내조제 · 정신건강의학과 · 의약분업 예외 지역)의 투약일수도 30일 투약에 넣습니다. ③ 용량이나 제약사가 바뀌어 약 이름이 달라져도 같은 성분이면 날수를 합칩니다. ④ 공단 자료에서 진단명을 못 읽은 입원, 진단명 없는 약국 조제도 버리지 않고 올립니다. ⑤ 표가 둘째 쪽부터 시작하는 파일, 날짜가 '2024. 03. 05'처럼 적힌 줄도 읽습니다. ⑥ 건강검진 '질환의심' 소견을 판정 화면에도 올립니다. ⑦ 갑상선 결절·자궁경부 이형성증·심근병증 같은 상병과, 간편심사에서 보험사에 따라 묻는 만성 신장병·파킨슨병은 '확인 필요'로 올립니다. 이미 분석한 고객도 다시 열면 새 기준으로 보입니다.", w: '고객 화면 → 고지항목 탭 (맨 위 노란 띠) · 걸린 진료 보기 → 자료 점검' },
@@ -15307,6 +15318,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var h = x('dvn', '📑', '증권 미전달', b.dvn, 'w') + x('risk', '⚠', '실효 위험', b.risk, 'r') + x('lgone', '⛔', '실효 의심', b.gone, 'r') + x('pay2', '📩', '어제·오늘 입금 알림', b.pay, ''); return h ? '<div class="polb' + (only ? ' one' : '') + '" role="group" aria-label="계약 장부 요약 · 누르면 그 계약만 봅니다">' + h + '</div>' : ''; }
   document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#polBtn')) POL.show({}); });   // ☰ 메뉴 → 📑 계약 · 실효 관리 (2026-11-20)
   document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#dvBtn')) POL.showDv({}); });   // ☰ 메뉴 → 📮 증권 전달 관리 (2026-12-01)
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#impBtn')) openImportAll(); });   // ☰ 메뉴 → 📥 가져오기 · 파일 넣기 (2026-12-01 · "보유계약 리스트 올리는 곳을 모르겠다")
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-polb]'); if (!t) return; if (t.dataset.polb === 'dvn') POL.showDv({}); else POL.show({ f: t.dataset.polb }); });   // 증권 미전달 줄 → 증권 전달 관리(미전달 건수가 같은 화면)
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('[data-lq]'); if (!t) return; var k = t.dataset.lq;
@@ -19475,7 +19487,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 메뉴·환경설정 항목 목록 — ☰ 메뉴 · ⚙ 환경설정 · PC 왼쪽 메뉴 · 🔍 통합 검색이 모두 이 목록 하나를 씀 (2026-11-17 · 목록을 두 군데 두면 한쪽만 고쳐져서)
   function sheetDefs(){
     var MENU = [
-      ['💼 영업', [['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
+      ['💼 영업', [['#impBtn', '📥', '가져오기 · 파일 넣기', '보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣기'], ['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
       ['📚 상품 · 자료', [['#propMenu', '📄', '가입제안서 사진 기록', '사진 여러 장 → 고객별 설계 진행 자동 기록'], ['#coDirBtn', '📇', '보험사 연락처', '지점장·매니저·인콜·청구·모니터링'], ['#piBtn', '🔎', '상품 정보', '담보별 보험사 비교 · 원수사 문자 넣기 · 출처 표시'], ['#fxCalcBtn', '💼', '상담 화면', '같은 돈 비교 · 달러 저축전환 · 원화고정 · 원화 종신 · 연금 · 적금'], ['#mdBtn', '⭐', 'MD’s PICK', '추천 상품 노트'], ['#mdbBtn', '📚', 'MD 백과', '담보별 한도·보험료 비교']]],
       ['🌱 성장 · 소통', [['#mateBtn', '👥', '팀원', mtMenuDesc()], ['#gchip', '🏆', '내 성장', '레벨 · 퀘스트 · 배지'], ['#bugMenu', '🐞', '오류·건의', '오류·불편·아이디어 한 줄 → AI가 고침 (사진 안 보냄)'], /* 2026-11-16: '💡 건의사항'은 같은 화면을 열어 하나로 합침 */ ['#arcBtn', '🏙️', '아케이드 화면', 'AOB9 타워']]]
     ];
@@ -19497,7 +19509,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     // PC 넓은 화면: 왼쪽 메뉴 칸에 늘 펼쳐 둠 (⚙·☰ 안 열어도 보이게 · 2026-11-04) — 위 전화·고객관리·싯플랜·지도 버튼과 겹치는 건 뺌
     if (into) {
       var dup = { '.scm': 1, '#mapBtn': 1 };
-      into.innerHTML = '<button type="button" class="pmfind" data-find="open" title="메뉴 · 고객 검색 (Ctrl + K)">' + FIND.icon + '<b>검색</b><kbd>Ctrl K</kbd></button>' + G.map(function(g){ var l = g[1].filter(function(x){ return !dup[x[0]] && vis(x); }); return l.length ? '<div class="pmh">' + g[0] + '</div>' + l.map(function(x){ return '<button type="button" data-px=\'' + x[0] + '\' title="' + esc(x[3] || x[2]) + '"><i>' + x[1] + '</i><b>' + esc(x[2]) + '</b></button>'; }).join('') : ''; }).join('');
+      into.innerHTML = '<button type="button" class="pmfind" data-find="open" title="메뉴 · 고객 검색 (Ctrl + K)">' + FIND.icon + '<b>검색</b><kbd>Ctrl K</kbd></button>' + G.map(function(g){ var l = g[1].filter(function(x){ return !dup[x[0]] && vis(x); }); return l.length ? '<div class="pmh">' + g[0] + '</div>' + l.map(function(x){ return '<button type="button" data-px=\'' + x[0] + '\' title="' + esc(x[3] || x[2]) + '"><i>' + x[1] + '</i><b>' + esc(x[2]) + '</b></button>'; }).join('') : ''; }).join('') +
+        (IS_DESKTOP && myBuild ? '<div class="pmver" title="PC 프로그램 버전 · 새 버전이 나오면 켤 때 자동으로 받습니다">PC 프로그램 버전 ' + myBuild + (updSt ? ' · ' + updSt : '') + '</div>' : '');   // 2026-12-01: 대표님 PC가 예전 버전에 멈춰 있던 것을 사진으로야 알았다 → 버전을 늘 보이게
       into.querySelectorAll('[data-px]').forEach(function(b){ b.onclick = function(){ sheetGo(b.dataset.px); }; });
       return;
     }
@@ -19513,7 +19526,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('dlgBox').querySelectorAll('[data-fav]').forEach(function(b){ b.onclick = function(){ FIND.go(fav[+b.dataset.fav]); }; });
   }
   // 🔍 통합 검색 (finder.js · 2026-11-17 대표님 요청): 모든 메뉴·환경설정·고객 추가/보기 항목 + 고객 이름을 한 칸에서. 기기 안에서만 찾음
-  var FIND_KW = { '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
+  var FIND_KW = { '#impBtn': '가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
     '#connBtn': '구글 드라이브 동기화 위치 마이크 알림 AI 키 지도 권한 캘린더 통화 자동 정리 녹음 연결', '.sfoot [data-act="ntSet"]': '알림 푸시 생일 갱신 소식', '[data-sync="signout"]': '로그아웃 계정 로그인 구글', '#themeBtn': '다크 라이트 어두운 밝은 테마 화면 색 모드 블랙 화이트 검정 검은 흰색 하얀 까만 가시성 눈부심 야간', '#fullBtn': '전체 화면 풀스크린 태스크바 내비게이션 뒤로가기 홈 단추 숨기기 폴드 게임', '#keysBtn': '키보드 단축키', '#apkBtn': '앱 설치 업데이트 버전 APK 안드로이드 휴대폰', '#bkOut': '백업 저장 내보내기 파일', '#bkIn': '복원 불러오기 백업 파일', '#sample': '예시 샘플 데모 가상', '#lockBtn': '잠금 비밀번호 잠그기', '#privBtn': '개인정보 동의 통계 약관 방침',
     '#admBtn': 'OTP 입장 코드 사용자 발급 정지 관리자', '#annBtn': '공지 공지사항 알림 전체 팀원 모두 안내 방송', '#bioBtn': '지문 얼굴 생체 인증 페이스 아이디 바이오 잠금 해제 비밀번호 없이', '#pnBtn': '패치노트 업데이트 새 기능 새로운 기능 변경 사항 추가 기능 뭐가 바뀌었','#cuBtn': '액션콜 사용 현황 통계 팀원 누가 몇 분 통화 시간 요금 한도 회사 연결 AI 전화', '#teamSetBtn': '팀 서버 앱스 스크립트 코드 업데이트', '[data-nx="setup"]': 'NHC 본사 보장분석부서 연결',
     'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
@@ -20059,8 +20072,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var kpi = [['전체 고객', L.length + '명', 'all'], ['상담 중', st.consult + '명', 'st:consult'], ['계약·관리', (st.contract + st.care) + '명', 'st:contract'], ['오늘·지난 할 일', B.todo.length + '건', 'todo', B.todo.some(function(x){ return x.n < 0; }) ? 'warn' : ''], ['이번 달 체결', deals.length + '건 · ' + won(amt), 'plan'], ['보험사 등록 요청중', regP + '건', 'reg', regP ? 'warn' : '']];
     var recent = L.slice().sort(function(a, b){ return actOf(b) - actOf(a); }).slice(0, 10);
     return '<section class="hd"><div class="hd-top"><div><h2>' + (who ? esc(who) + ', ' : '') + '좋은 하루예요</h2><small>' + dot(t) + ' (' + '일월화수목금토'[wdOf(t)] + ') · 고객 ' + L.length + '명</small></div>' +
-      '<div class="hd-act"><button class="go" type="button" data-hd="new">＋ 신규 고객 <kbd>N</kbd></button>' + (ARC_ON ? '<button class="btn" type="button" data-arc="open">🏙️ 아케이드 화면</button>' : '') + '<button class="btn" type="button" data-hd="plan">🗓 오늘 싯플랜 <kbd>2</kbd></button><button class="btn" type="button" data-nx="week">📊 이번 주 실적</button><button class="btn" type="button" data-hd="keys">⌨ 단축키 <kbd>?</kbd></button></div></div>' +
+      '<div class="hd-act"><button class="go" type="button" data-hd="new">＋ 신규 고객 <kbd>N</kbd></button><button class="btn" type="button" data-hd="imp" title="보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣습니다">📥 가져오기</button>' + (ARC_ON ? '<button class="btn" type="button" data-arc="open">🏙️ 아케이드 화면</button>' : '') + '<button class="btn" type="button" data-hd="plan">🗓 오늘 싯플랜 <kbd>2</kbd></button><button class="btn" type="button" data-nx="week">📊 이번 주 실적</button><button class="btn" type="button" data-hd="keys">⌨ 단축키 <kbd>?</kbd></button></div></div>' +
       '<div class="hd-kpi">' + kpi.map(function(k){ return '<button type="button" class="' + (k[3] || '') + '" data-hd="' + k[2] + '"><small>' + k[0] + '</small><b>' + k[1] + '</b></button>'; }).join('') + '</div>' + polLineHtml() +
+      // 2026-12-01 대표님: "보유계약 리스트 올리는 거 어디다가 해야 하는지 모르겠다" → PC 첫 화면에 '파일 넣기' 한 줄(누르면 파일 고르기 · 창 아무 데나 끌어다 놓아도 됨)
+      (IS_MOBILE ? '' : '<button type="button" class="hd-drop" data-hd="imp"><b>📥 파일은 이 창 아무 데나 끌어다 놓으세요</b><span>종류를 알아보고 맞는 창을 엽니다 · 보유계약 엑셀 · 출금방(카톡 내보내기) · 병력 PDF·zip · 보장분석 · 가입제안서 · 알마인드 · 고객표 엑셀</span><i>📂 파일 고르기</i></button>') +
       '<div class="hd-grid"><div class="hd-col">' + c5Card() + bSec('오늘 할 일 · 지난 할 일', B.todo, '오늘 할 일이 없습니다.') + (B.miss.length ? bSec('📵 부재 — 다시 걸기', B.miss, '') : '') + (B.ref.length ? bSec('🤝 보험금 받은 뒤 — 확인 · 소개 부탁', B.ref, '') : '') + bSec('오늘 만날 수 있는 고객', B.meetToday, '만남 정보에 편한 요일·시간을 넣어 두면 여기에 나옵니다.') + '</div>' +
       '<div class="hd-col"><section class="bsec hd-plan"><h5>오늘 싯플랜 <button type="button" class="lnk2" data-pd="' + t + '">편집</button> <button type="button" class="lnk2" data-route="">🚗 동선 · 이동 시간</button></h5>' + (plan.length ? plan.map(function(x){ return '<div class="hp-r c-' + (x.c || 'k') + '"><i>' + (x.t ? x.t.slice(0, 2) + ':' + x.t.slice(2) : '—') + '</i><span>' + esc(x.x) + '</span></div>'; }).join('') : '<p class="note">오늘 일정이 없습니다. <button type="button" class="lnk2" data-pd="' + t + '">일정 넣기</button></p>') + '</section>' +
       (B.sang.length ? bSec('🎂 상령일 — 보험나이 오르기 전 (14일 안)', B.sang, '') : '') + (B.feast && B.feastList.length ? bSec('🎁 ' + B.feast.name + ' 안부 (' + (B.feast.n === 0 ? '오늘' : 'D-' + B.feast.n) + ') · 계약 고객', B.feastList, '') : '') + (B.anniv.length ? bSec('💐 내 계약 N주년 (7일 안)', B.anniv, '') : '') +
@@ -20071,6 +20086,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-hd]'); if (!b) return; var a = b.dataset.hd;
     if (a === 'new') $('newCust').click(); else if (a === 'keys') openKeys(); else if (a === 'plan') showPlan(); else if (a === 'reg') showReg();
+    else if (a === 'imp') { if (b.classList.contains('hd-drop')) pickFiles('', true).then(importAny); else openImportAll(); }
     else if (a === 'all') { S.filter = 'all'; S.stage = ''; S.ch = ''; S.doc = ''; S.pol = ''; if ($('fStage')) $('fStage').value = ''; if ($('fDoc')) $('fDoc').value = ''; renderList(); $('q').focus(); }
     else if (a === 'todo') { S.filter = 'todo'; renderList(); }
     else if (a.indexOf('st:') === 0) { S.filter = 'all'; S.stage = a.slice(3); if ($('fStage')) $('fStage').value = S.stage; renderList(); }
@@ -21602,18 +21618,50 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     } catch(err){}
   });
   // 🖥 SMemo 백업 ZIP·메모 .txt를 프로그램 화면 아무 곳에 끌어다 놓기 (파일 첨부 칸 밖)
-  ['dragover', 'drop'].forEach(function(ev){ window.addEventListener(ev, function(e){ if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) e.preventDefault(); }); });
-  window.addEventListener('drop', async function(e){
-    var fs = e.dataTransfer && e.dataTransfer.files; if (!fs || !fs.length || e.defaultPrevented && e.target && e.target.closest && e.target.closest('.fdrop,#dlgBox')) return;
+  // 🖱 파일을 프로그램 창 아무 데나 끌어다 놓기 (2026-12-01 대표님: "PC는 병력 파일이든 알마인드든 보유계약이든 보장분석이든 가입제안서든 그냥 던지면 그 파일에 맞는 창이 뜨게")
+  //   종류는 '📥 가져오기'(importAny)와 같은 길로 가른다: 알마인드 .emm → 마인드맵 · 엑셀 → 보유계약이면 계약 장부, 아니면 고객표 · 카톡 내보내기(출금방) → 알림톡 넣기 ·
+  //   연락처 · 일정 · 글 · 보장분석 여러 개 → 고객별로 · 그 밖의 PDF·zip(병력 · 보장분석 · 가입제안서) → 누구 자료인지 찾아 그 고객 병력파악 창으로(못 찾으면 물어봄 `openWhose`)
+  //   창 안에 받는 칸(병력파악 `.fdrop` · 메모에서 등록)이 있으면 그 칸이 받는다. 놓을 수 있다는 것은 끌고 들어올 때 화면 전체 안내(`#dropOv`)로 보여 준다
+  var DROPV = { t: 0, el: null };
+  function dragHasFiles(e){ return !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0); }
+  function dropOv(on){
+    if (!on) { if (DROPV.el) DROPV.el.hidden = true; return; }
     if (!Store.isOpen() || !$('lock').hidden || $('shell').hidden) return;
-    var f = fs[0], nm = f.name || '';
-    if (/\.(ics|vcs)$/i.test(nm)) { var tx0 = await f.text(); await planLoad(); closeDlg(); openCalImport('', icsParse(tx0)); return; }
-    if (/\.txt$/i.test(nm)) { var tx = await f.text(); closeDlg(); openPaste(cleanKakao(tx)); return; }
-    if (/\.(vcf|vcard)$/i.test(nm)) { peopleFiles(fs); return; }
-    if (/\.zip$/i.test(nm)) { var u8 = new Uint8Array(await f.arrayBuffer()); var texts = []; try { texts = await smemoTexts(u8); } catch(er){} if (texts.length) { closeDlg(); openPaste('', null, { u8: u8, name: nm }); return; } }
-    if (S.cur) { openFiles(); takeFiles(fs); return; }
-    toast('고객을 먼저 고른 뒤 끌어다 놓으면 병력파악 파일로 들어갑니다 · SMemo 백업은 ZIP 그대로 놓으세요', 5000);
+    if (!DROPV.el) { var el = document.createElement('div'); el.id = 'dropOv'; el.className = 'dropov'; el.hidden = true; document.body.appendChild(el); DROPV.el = el; }
+    var cur = $('fdrop') && S.cur ? S.cur.name : '';
+    DROPV.el.innerHTML = '<div><b>📥 여기에 놓으세요</b>' + (cur ? '<span>' + esc(cur) + '님 병력파악 파일로 들어갑니다</span>' : '<span>종류를 알아보고 맞는 창을 엽니다</span><small>🩺 병력 PDF · 압축(zip) → 그 고객 병력파악<br>📑 보유계약 엑셀 · 📩 출금방(카톡 내보내기) → 계약 장부<br>🛡 보장분석 PDF · 📄 가입제안서 → 보장분석표 (전)(후)<br>🌳 알마인드 · 👥 고객표 엑셀 · 📇 연락처 · 🗓 일정</small>') + '</div>';
+    DROPV.el.hidden = false;
+  }
+  ['dragenter', 'dragover'].forEach(function(ev){ window.addEventListener(ev, function(e){ if (!dragHasFiles(e)) return; e.preventDefault(); dropOv(true); clearTimeout(DROPV.t); DROPV.t = setTimeout(function(){ dropOv(false); }, 900); }); });
+  window.addEventListener('drop', function(e){ if (dragHasFiles(e)) e.preventDefault(); clearTimeout(DROPV.t); dropOv(false); });
+  window.addEventListener('drop', async function(e){
+    var fs = e.dataTransfer && e.dataTransfer.files; if (!fs || !fs.length) return;
+    if (e.target && e.target.closest && e.target.closest('.fdrop,#dlgBox')) return;   // 창 안의 받는 칸은 그 칸이 받는다
+    if (!Store.isOpen() || !$('lock').hidden || $('shell').hidden) return;
+    var L = [].slice.call(fs), f = L[0], nm = f.name || '';
+    if ($('fdrop')) { takeFiles(L); return; }   // 병력파악 창이 열려 있으면 창 밖에 놓아도 그 창으로
+    if (L.length === 1 && /\.zip$/i.test(nm)) { var u8 = new Uint8Array(await f.arrayBuffer()); var texts = []; try { texts = await smemoTexts(u8); } catch(er){} if (texts.length) { closeDlg(); openPaste('', null, { u8: u8, name: nm }); return; } }   // SMemo 백업 ZIP → 메모에서 고객 등록
+    closeDlg(); window.__dropAsk = Date.now(); importAny(L);
   });
+  // 끌어다 놓은 파일의 주인을 못 찾았을 때: 열려 있는 고객에게 그냥 넣지 않고 물어본다(다른 분 자료로 그 고객의 분석이 바뀌지 않게)
+  function openWhose(fs){
+    var L = S.list.filter(function(c){ return !c.sample && !c.hidden && c.name; }), cur = S.cur && !S.cur.sample && !S.cur.hidden ? S.cur.name : '';
+    openDlg('<h4>📥 누구 자료인가요?</h4><div class="form"><div class="note" style="margin:0">파일 ' + fs.length + '개 <b>' + esc(fs.slice(0, 3).map(function(x){ return x.name || ''; }).join(', ')) + (fs.length > 3 ? ' …' : '') + '</b><br>파일 이름 · 서류 속 이름 · 생년월일 비밀번호로는 어느 고객 자료인지 찾지 못했습니다.</div>' +
+      '<label class="l" for="whN">고객 이름</label><input id="whN" type="text" list="whL" value="' + esc(cur) + '" placeholder="이름을 치면 고객 목록에서 찾습니다" autocomplete="off"><datalist id="whL">' + L.slice(0, 3000).map(function(c){ return '<option value="' + esc(c.name) + '">'; }).join('') + '</datalist>' +
+      '<div class="ferr" id="whE"></div></div>' +
+      '<div class="mrow"><button class="btn lg" type="button" id="whX" style="margin-right:auto">닫기</button><button class="btn lg" type="button" id="whNew">➕ 새 고객으로 등록</button><button class="go" type="button" id="whGo">이 고객에게 넣기</button></div>');
+    $('whX').onclick = closeDlg;
+    $('whNew').onclick = function(){ window.__sharedFiles = fs; closeDlg(); toast('고객을 등록한 뒤 [병력파악]을 누르면 이 파일이 자동으로 들어갑니다', 7000); $('newCust').click(); };
+    $('whGo').onclick = async function(){
+      var n = $('whN').value.replace(/\s+/g, ''), M = L.filter(function(c){ return c.name.replace(/\s+/g, '') === n; });
+      if (!n) { $('whE').textContent = '고객 이름을 넣어 주세요.'; return; }
+      if (!M.length) { $('whE').textContent = '고객 목록에 없는 이름입니다 · [➕ 새 고객으로 등록]을 눌러 주세요.'; return; }
+      var c = M.length === 1 ? M[0] : (S.cur && M.filter(function(x){ return x.id === S.cur.id; })[0]) || null;
+      if (!c) { $('whE').textContent = '같은 이름의 고객이 ' + M.length + '명입니다 · 고객 목록에서 그 고객을 연 뒤 다시 놓아 주세요.'; return; }
+      closeDlg(); if (!S.cur || S.cur.id !== c.id) await openCustomer(c.id);
+      openFiles(); takeFiles(fs).then(autoGo); toast(c.name + '님 자료로 넣었습니다 · 바로 분석합니다');
+    };
+  }
   // 📷 사진 속 글자 읽기 — 휴대폰 안(구글 ML Kit)에서만 읽고, 사진·글자는 어디에도 보내지 않음
   function ocrOn(){ return !!(window.Native && Native.on && Native.aob && Native.aob.ocr); }
   function ocrPick(done){
@@ -21818,7 +21866,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
 
   // ---------- 새 버전 알림 (PC 프로그램) ----------
-  var myBuild = 0;
+  var myBuild = 0, updSt = '';   // updSt: 왼쪽 메뉴 아래 '버전 N · 최신 / 새 버전 확인 못 함' — 업데이트가 조용히 실패해도 눈에 보이게 (2026-12-01)
+  // PC 프로그램은 화면을 프로그램 안에 들고 있다 → 예전에 등록된 화면 캐시(서비스 워커)가 남아 있으면 지운다(고객 자료가 든 IndexedDB는 건드리지 않는다)
+  if (IS_DESKTOP) { try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try { r.unregister(); } catch(e){} }); }).catch(function(){}); if (window.caches && caches.keys) caches.keys().then(function(ks){ ks.forEach(function(k){ if (/^mhs-/.test(k) && k !== 'mhs-share') caches.delete(k); }); }).catch(function(){}); } catch(e){} }
   async function checkUpdate(){
     if (!IS_DESKTOP) return;
     try { myBuild = await window.__TAURI__.core.invoke('app_build'); } catch(e){ return; }
@@ -21826,11 +21876,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (!myBuild) return;
     try {
       var r = await fetch('https://api.github.com/repos/sicrics27-gif/sicrics27-gif.github.io/releases/latest', { cache: 'no-store' });
-      if (!r.ok) return;
+      if (!r.ok) { updSt = '새 버전 확인 못 함'; return; }
       var j = await r.json(), latest = parseInt(String(j.tag_name || '').replace(/\D/g, ''), 10) || 0;
+      updSt = latest > myBuild ? '새 버전 ' + latest + ' 받는 중' : latest ? '최신' : '';
       if (latest > myBuild) gateShow({ title: '새 버전으로 업데이트합니다', body: '지금 ' + myBuild + ' → 최신 ' + latest + '. 몇 초 뒤 자동으로 받아서 프로그램이 다시 켜집니다.', btn: '지금 업데이트', auto: 3000,
         go: async function(b){ b.textContent = '받는 중… (몇 초~1분)'; try { await window.__TAURI__.core.invoke('update_now'); } catch(e){ b.textContent = '다시 시도'; throw new Error('업데이트 실패: ' + String(e && e.message || e) + ' · 다시 시도를 누르세요'); } } });
-    } catch(e){}
+    } catch(e){ if (!updSt) updSt = '새 버전 확인 못 함'; }
   }
   function showUpdate(latest){
     if ($('updBar')) return;
@@ -22169,6 +22220,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     // 고객을 안 골랐거나 다른 고객이 열려 있으면: 파일 이름 → 파일 속 이름 → 생년월일 비밀번호 순서로 고객을 찾아 바로 분석
     toast('공유받은 파일 ' + fs.length + '개 · 누구 자료인지 찾는 중…', 4000);
     whoseFiles(fs).then(async function(cid){
+      var ask = Date.now() - (window.__dropAsk || 0) < 120000; window.__dropAsk = 0;
+      if (!cid && ask) { openWhose(fs); return; }   // PC에 끌어다 놓은 파일: 주인을 못 찾으면 물어본다(2026-12-01)
       if (cid && (!S.cur || S.cur.id !== cid)) await openCustomer(cid);
       if (!S.cur) { window.__sharedFiles = fs; toast('누구 자료인지 찾지 못했습니다 · 고객을 고른 뒤 [병력파악]을 누르면 자동으로 들어갑니다', 7000); return; }
       openFiles(); takeFiles(fs).then(autoGo); toast(S.cur.name + '님 자료로 넣었습니다 · 바로 분석합니다');
@@ -22924,6 +22977,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="919c1d4d861d";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="5c05bffefaee";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
