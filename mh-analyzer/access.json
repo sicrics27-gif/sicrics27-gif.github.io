@@ -171,9 +171,14 @@
    "s": 1,
    "e": "33a85713aac9299c6acc4110",
    "t": "2026-12-01"
+  },
+  "e5cf2e2f5e6ccf518978fdd4": {
+   "s": 1,
+   "e": "7d0e5862e335699a8504aaf9",
+   "t": "2026-12-01"
   }
  },
- "updated": "2026-12-01T01:37:12.732Z",
+ "updated": "2026-12-01T08:37:18.942Z",
  "league": "https://script.google.com/macros/s/AKfycbzINOV21CdEes--kzj0Wj7QA9d12-HGV_D5Z3VhT_Xpfyr2qdUC4umCf6-CS_DEbEDNIA/exec",
  "sched": {
   "2026-11": {
