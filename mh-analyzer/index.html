@@ -10882,6 +10882,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 64, d: '2026-12-03', ic: '📅', t: '문자 보내기에 "상담 예약 확정" — 싯플랜 일정으로 자동', s: "고객에게 문자·카톡을 보낼 때 문구 틀에 '📅 상담 예약 확정'이 생겼습니다. 싯플랜에 그 고객 이름이 든 가장 가까운 일정(오늘부터)을 찾아 날짜·시간·장소를 넣은 상담 예약 확정 문자가 바로 채워집니다. 등록할 때 말고도 전날·당일 다시 보내고 싶을 때 쓰세요. 싯플랜에 일정이 없으면 [📅 상담 약속 잡기]로 바로 잡을 수 있습니다.", w: '고객 화면 → 문자 또는 카톡 → 문구 틀 📅 상담 예약 확정' },
     { id: 63, d: '2026-12-03', ic: '📨', t: 'OTP 요청에 휴대폰 번호 · 승인하면 바로 문자로', s: "OTP를 요청할 때 휴대폰 번호도 적습니다(하이픈은 자동). 관리자가 사용자 관리에서 [승인 · 문자 보내기]를 누르면 OTP가 발급되고, ① 요청한 분의 AOB9 화면이 열려 있으면 OTP가 자동으로 들어가고 ② 휴대폰이면 그 번호와 안내문이 채워진 문자 창이 열려 [보내기]만 누르면 됩니다(카톡도 가능). PC에서는 번호와 안내문을 복사해 휴대폰으로 보내 주세요. 번호는 관리자에게만 보입니다.", w: 'OTP 입력 화면 → 🙋 관리자에게 요청하기 · (관리자) ⚙ → 사용자 관리 → 승인 · 문자 보내기' },
     { id: 62, d: '2026-12-03', ic: '💻', t: 'PC 설치가 막힐 때: 스마트 앱 컨트롤 끄는 안내', s: "윈도우 11에서 PC 프로그램 설치 파일을 열었는데 '추가 정보 → 실행' 없이 '스마트 앱 컨트롤이 차단' 알림만 뜨면, 윈도우의 스마트 앱 컨트롤이 막은 것입니다. 끄는 순서(윈도우 키 → '스마트 앱' 검색 → 끄기 → 예 → 다시 설치)를 PC 설치 안내 페이지에 그림 없이 한 단계씩 적었습니다. 주소: sicrics27-gif.github.io/mh-analyzer/pc.html#sac · OTP를 받을 때 오는 안내문에도 이 주소가 들어 있습니다. 꺼도 백신(Microsoft Defender)은 그대로이고, AOB9을 쓰는 동안은 끈 채로 두세요(다시 켜면 업데이트가 또 막힙니다).", w: 'PC 설치 안내 페이지 아래쪽 · OTP 안내문 · (관리자) ⚙ → 사용자 관리 → 📋 주소 복사' },
     { id: 61, d: '2026-12-03', ic: '📱', t: '회사 DB 연동, 휴대폰으로도', s: "PC 크롬에서만 되던 회사 DB 담기·인수상태 맞추기를 휴대폰 크롬에서도 합니다. ① 고객 탭 ＋ 추가 → 🗂️ 회사 DB → '📱 휴대폰으로 하기'의 [① 북마크 만들기]로 크롬에 'AOB로 복사' 북마크를 한 번 저장합니다. ② [② 회사 DB 열기]로 크롬에서 내 DB 목록 화면까지 들어가 주소창에 'AOB로 복사'를 치고 ★ 북마크를 누르면 모든 리스트를 차례로 담습니다. ③ 끝나면 노란 [📤 AOB9로 보내기] → 공유 창에서 AOB9를 고르면 가져오기 창이 채워져 열립니다(복사·붙여넣기 필요 없음). 크롬에서만 되고, 리스트가 하나만 담기면 크롬 ⋮ → 데스크톱 사이트를 켜고 다시 누릅니다. 담은 고객은 이 휴대폰 안에서 AOB9로만 갑니다.", w: '고객 탭 ＋ 추가 → 🗂️ 회사 DB → 📱 휴대폰으로 하기 · 🔍 "회사 DB 연동"' },
@@ -11915,6 +11916,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '\n\n-상담 예약 확정-\n상담일시 : ' + apptMD(o.d) + ' ' + apptHM(o.t) + '\n상담장소 : ' + [String(o.place || '').trim(), visit].filter(Boolean).join(' ') +
       '\n\n무료로 진행 해드리는 일정이라 정말 필요로 원하시는 고객님들이 상담을 못받으시기 때문에 당일 취소 양해 부탁드립니다\n\n' + apptRel(o.d) + '에 뵙고 꼼꼼하게 점검\n도와 드리겠습니다. ^^\n\n즐거운 하루 보내세요☺️';
   }
+  // 고객 주소 → 특이사항 속 주소 → 다음 할 일 장소 → 지역 (상담 약속 창과 문자 창 '📅 상담 예약 확정'이 같이 씀)
+  function apptPlace(c, nx){
+    var memoAddr = String(c.memo || '').split(/[\/\n·|]/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 4 && s.length <= 60 && /(시|군|구|읍|면|동|리|로|길)\s*\d/.test(s) && !/보험료|만원|원$|\d{2,3}-\d{3,4}-\d{4}|010/.test(s); })[0] || '';
+    var areaFull = String(meetOf(c).area || (c.meet && c.meet.area) || (c.db && c.db.area) || '').trim();
+    if (memoAddr && areaFull) { var a1 = areaFull.split(/\s+/); if (memoAddr.indexOf(a1[a1.length - 1]) < 0 && memoAddr.indexOf(a1[0]) < 0) memoAddr = areaFull + ' ' + memoAddr; }
+    return (c.req && c.req.addr) || memoAddr || (nx && nx.place) || areaFull || '';
+  }
+  // 📅 문자 창의 '상담 예약 확정' (2026-12-03 대표님: "이 상담 예약문자 싯플랜 반영해서 뒤에도 보낼 수 있게 문자 보내는 곳에")
+  //   싯플랜에서 오늘부터 이 고객 이름이 든 가장 가까운 일정 → 날짜·시간·장소(일정 위치 칸 → 고객 주소)로 대표님 양식 문자
+  //   싯플랜에 없으면 고객의 다음 할 일(날짜·시간이 있을 때) · 둘 다 없으면 null
+  function apptFind(c){
+    if (!c || !c.name || !PL.d || !PL.d.days) return null;
+    var nm = String(c.name).replace(/\s+/g, ''), t0 = todayStr(), re;
+    try { re = new RegExp('(^|[^가-힣])' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(님|[^가-힣]|$)'); } catch(e){ return null; }
+    var best = null;
+    Object.keys(PL.d.days).filter(function(d){ return d >= t0; }).sort().some(function(d){
+      var its = (PL.d.days[d].items || []).filter(function(x){ return x && /^\d{4}$/.test(x.t || '') && re.test(String(x.x || '')) && !eduLine(String(x.x || '')); }).sort(function(p, q){ return p.t < q.t ? -1 : 1; });
+      if (d === t0) { var hm = new Date().toTimeString().slice(0, 5).replace(':', ''); its = its.filter(function(x){ return x.t >= hm; }); }   // 오늘 이미 지난 시각은 건너뜀
+      if (its.length) { best = { d: d, t: its[0].t.slice(0, 2) + ':' + its[0].t.slice(2), loc: its[0].loc || '', x: its[0].x, src: 'plan' }; return true; }
+      return false;
+    });
+    if (best) return best;
+    var nx = c.next, m = nx && nx.d && nx.d >= t0 && /^(\d{2}):(\d{2})/.exec(nx.t || '');
+    return m ? { d: nx.d, t: m[1] + ':' + m[2], loc: nx.place || '', x: String(nx.t || '').slice(6), src: 'next' } : null;
+  }
+  function apptTpl(c){
+    var a = apptFind(c); if (!a) return null;
+    var place = a.loc || apptPlace(c, null);
+    var msg = apptMsg({ d: a.d, t: a.t, name: c.name, place: place, where: apptWhere(place), me: fillMe() });
+    return { msg: msg, note: '📅 ' + (a.src === 'plan' ? '싯플랜' : '다음 할 일') + ' ' + apptDay(a.d) + ' ' + apptTime(a.t) + (a.x ? ' · ' + String(a.x).slice(0, 30) : '') + ' 기준으로 채웠습니다' };
+  }
   async function openAppt(c, opt){
     opt = opt || {}; c = c || S.cur; if (!c || c.sample) { if (opt.after) opt.after(); return; }
     await planLoad();
@@ -11924,10 +11956,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var area = String(g.region || (meetOf(c).area || (c.meet && c.meet.area) || '')).trim().split(/\s+/).pop().replace(/(특별시|광역시|시|군|구)$/, '') || '';
     var tag = g.tag || (/^db/.test(chOf(c)) ? 'DB' : c.ref ? '소개' : '');
     // 장소: 붙여 넣은 글 → 주소 → 특이사항 속 주소 → 다음 할 일 장소 → 지역(경남 남해군)  (2026-11-20 대표님: "지역은 왜 빼먹노")
-    var memoAddr = String(c.memo || '').split(/[\/\n·|]/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 4 && s.length <= 60 && /(시|군|구|읍|면|동|리|로|길)\s*\d/.test(s) && !/보험료|만원|원$|\d{2,3}-\d{3,4}-\d{4}|010/.test(s); })[0] || '';
-    var areaFull = String(meetOf(c).area || (c.meet && c.meet.area) || (c.db && c.db.area) || '').trim();
-    if (memoAddr && areaFull) { var a1 = areaFull.split(/\s+/); if (memoAddr.indexOf(a1[a1.length - 1]) < 0 && memoAddr.indexOf(a1[0]) < 0) memoAddr = areaFull + ' ' + memoAddr; }
-    var place0 = g.loc || (c.req && c.req.addr) || memoAddr || (nx && nx.place) || areaFull || g.region || '';
+    var place0 = g.loc || apptPlace(c, nx) || g.region || '';
     await BC.load();
     // 직함이 비어 있으면 명함 직함 → 관리자(대표님)는 '팀장' (2026-11-23 "팀장 명칭 붙여줘야지")
     var bcN = (BC.cur && BC.cur.name) || '', meN = myId().name || bcN || coName() || '', meT = myId().title || (BC.cur && BC.cur.title) || (ROLE.admin ? '팀장' : '');
@@ -13625,9 +13654,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     return null;
   }
   function openMsg(ch, pre){
+    if (!PL.d) { planLoad().then(function(){ openMsg(ch, pre); }, function(){ PL.d = PL.d || {}; openMsg(ch, pre); }); return; }   // 📅 상담 예약 확정은 싯플랜을 읽어야 해서
     var c = S.cur, ph = normPhone(c.phone), kk = ch === 'kakao';
     try { if (!BC.cur && BC.load) BC.load(); } catch(e){}   // 💌 감톡의 내 이름·소속
-    var P = preMsg(pre), MSG_TPL = P ? [[P[0], P[1]]].concat(MSG_TPL0) : MSG_TPL0;
+    var P = preMsg(pre), MSG_TPL = P ? [[P[0], P[1], '', P[2]]].concat(MSG_TPL0) : MSG_TPL0.slice();
+    // 📅 상담 예약 확정 (싯플랜 일정으로 채움 · 2026-12-03) — 일정이 있으면 맨 앞(바로 고른 상태), 없으면 뒤에 두고 누르면 상담 약속 잡기 안내
+    if (pre !== 'appt') { var AT = apptTpl(c), AE = AT ? ['📅 상담 예약 확정', AT.msg, AT.note, '상담 예약 확정'] : ['📅 상담 예약 확정', '', 'none', '상담 예약 확정']; if (AT && !P) MSG_TPL.unshift(AE); else MSG_TPL.splice(P ? 1 : 2, 0, AE); }
+    var tag = (MSG_TPL[0] && MSG_TPL[0][3]) || '';
     openDlg('<h4>' + (kk ? IC.chat : IC.sms) + ' ' + esc(c.name) + '님께 ' + (kk ? '카톡' : '문자') + ' 보내기</h4>' +
       '<div class="tpl" role="group" aria-label="문구 틀">' + MSG_TPL.map(function(t, i){ return '<button type="button" data-tpl="' + i + '"' + (i === 0 ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + t[0] + '</button>'; }).join('') + '</div>' +
       '<textarea id="msgTxt" class="ktxt msgtxt" spellcheck="false">' + esc(fill(MSG_TPL[0][1])) + '</textarea>' +
@@ -13636,9 +13669,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       (IS_MOBILE ? (kk ? '<button class="go kakao" type="button" id="msgGo">' + IC.chat + '카톡으로 보내기</button>' : '<button class="go" type="button" id="msgGo">' + IC.sms + '문자 앱으로 보내기</button>')
         : (kk ? '<button class="btn lg" type="button" id="msgCopy">복사</button>' : '<button class="btn lg" type="button" id="msgCopy">복사</button><button class="btn lg" type="button" id="msgQrB">휴대폰으로 보내기 (QR)</button>') + '<button class="go" type="button" id="msgDone">보냈어요 · 기록</button>') + '</div>', 'wide kbox');
     var ta = $('msgTxt');
-    $('dlgBox').querySelectorAll('[data-tpl]').forEach(function(b){ b.onclick = function(){ ta.value = fill(MSG_TPL[+b.dataset.tpl][1]); $('dlgBox').querySelectorAll('[data-tpl]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); if (!$('msgQr').hidden) drawQr(); ta.focus(); }; });
+    var tplNote = function(e){
+      var nb = $('msgNote'); if (!nb) return;
+      if (e && e[2] === 'none') { nb.innerHTML = '싯플랜에 ' + esc(c.name) + '님 상담 일정이 없습니다 <button type="button" class="btn" id="msgAppt">📅 상담 약속 잡기</button>'; $('msgAppt').onclick = function(){ closeDlg(); openAppt(c); }; }
+      else nb.textContent = e && e[2] ? e[2] : '';
+    };
+    var curE = MSG_TPL[0]; tplNote(curE);
+    $('dlgBox').querySelectorAll('[data-tpl]').forEach(function(b){ b.onclick = function(){ var e = curE = MSG_TPL[+b.dataset.tpl]; ta.value = fill(e[1]); tag = e[3] || ''; tplNote(e); $('dlgBox').querySelectorAll('[data-tpl]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); if (!$('msgQr').hidden) drawQr(); ta.focus(); }; });
     $('msgX').onclick = closeDlg;
-    var log = async function(){ await addNote(kk ? 'kakao' : 'sms', (P && P[2] ? '[' + P[2] + '] ' : '') + (ta.value.trim().slice(0, 300) || (kk ? '카톡 보냄' : '문자 보냄'))); };
+    var log = async function(){ await addNote(kk ? 'kakao' : 'sms', (tag ? '[' + tag + '] ' : '') + (ta.value.trim().slice(0, 300) || (kk ? '카톡 보냄' : '문자 보냄'))); };
     var drawQr = function(){
       var box = $('msgQr'); box.hidden = false;
       try {
@@ -13660,7 +13699,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       box.innerHTML = '<label class="bcon">' + (IS_MOBILE ? '<input type="checkbox" id="msgBc"' + (BC.on ? ' checked' : '') + '>' : '') + '<img src="' + u + '" alt="내 명함"><span><b>🪪 ' + (IS_MOBILE ? '명함 같이 보내기' : '내 명함') + '</b><small>' + esc(BC.who()) + '</small></span></label><button type="button" class="btn ghost" id="msgBcEd">고치기</button>' + (IS_MOBILE ? '' : '<button type="button" class="btn" id="msgBcSv">🖼 명함 저장</button>');
       $('msgBcEd').onclick = function(){ openCardEdit(function(){ openMsg(ch, pre); }); };
       if ($('msgBcSv')) $('msgBcSv').onclick = async function(){ var fl = await BC.file(), a = document.createElement('a'); a.href = URL.createObjectURL(fl); a.download = fl.name; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); };
-      var lab = function(){ var on = useCard(); if ($('msgGo')) $('msgGo').innerHTML = (kk ? IC.chat : IC.sms) + (on ? '명함 붙여 ' + (kk ? '카톡' : '문자') + ' 보내기' : kk ? '카톡으로 보내기' : '문자 앱으로 보내기'); $('msgNote').textContent = on && !kk ? '보낼 앱(메시지)을 고른 뒤 받는 사람을 한 번 고르세요 · ' + phoneTxt(ph) + ' 번호는 복사해 둡니다' : ''; };
+      var lab = function(){ var on = useCard(); if ($('msgGo')) $('msgGo').innerHTML = (kk ? IC.chat : IC.sms) + (on ? '명함 붙여 ' + (kk ? '카톡' : '문자') + ' 보내기' : kk ? '카톡으로 보내기' : '문자 앱으로 보내기'); if (on && !kk) $('msgNote').textContent = '보낼 앱(메시지)을 고른 뒤 받는 사람을 한 번 고르세요 · ' + phoneTxt(ph) + ' 번호는 복사해 둡니다'; else tplNote(curE); };
       if ($('msgBc')) $('msgBc').onchange = function(){ BC.on = this.checked; try { localStorage.setItem('aob_bcon', BC.on ? '1' : '0'); } catch(e){} lab(); };
       lab();
     };
@@ -23055,6 +23094,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="88c471f3aa79";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="c4252918d9a7";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
