@@ -3792,6 +3792,9 @@ ul.mdpts{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(-
 .bcwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 .bcpv{position:sticky;top:0}
 .bcpv img{width:100%;aspect-ratio:12/7;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.18);background:var(--paper);display:block}
+.bcpv img.tall{aspect-ratio:3/5;width:auto;max-width:100%;max-height:min(72vh,640px);margin:0 auto}
+.bcst{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}.bcst span{font-weight:600;color:var(--ink)}
+.bcst button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer}.bcst button[aria-pressed=true]{border-color:var(--gold,#C9A96A);background:color-mix(in srgb,var(--gold,#C9A96A) 18%,var(--paper));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold,#C9A96A) 45%,transparent)}
 .bcform label{display:block;font-size:13px;color:var(--ink2);margin:6px 0}
 .bcform input:not([type=checkbox]){width:100%;box-sizing:border-box}
 .bcform .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -3806,10 +3809,10 @@ ul.mdpts{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(-
 .bcth{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
 .bct{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
 .bct[aria-pressed=true]{outline:3px solid var(--gold,#C9A96A);outline-offset:2px}
-.bcth .bct.navy{background:linear-gradient(135deg,#0E2341,#1F4170)}.bcth .bct.green{background:linear-gradient(135deg,#0F3A2E,#1F5C49)}.bcth .bct.wine{background:linear-gradient(135deg,#3A1424,#682A41)}
+.bcth .bct.navy{background:linear-gradient(135deg,#0E2341,#1F4170)}.bcth .bct.green{background:linear-gradient(135deg,#0F3A2E,#1F5C49)}.bcth .bct.wine{background:linear-gradient(135deg,#3A1424,#682A41)}.bcth .bct.black{background:linear-gradient(135deg,#111214,#2A2C31)}
 .msgcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
 .msgcard .bcon{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
-.msgcard .bcon img{width:96px;aspect-ratio:12/7;border-radius:5px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.msgcard .bcon img{width:auto;max-width:96px;height:56px;object-fit:contain;border-radius:5px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .msgcard .bcon span{display:flex;flex-direction:column;min-width:0}
 .msgcard .bcon small,.msgcard .bcnew small{color:var(--ink2);font-size:12px;font-weight:400}
 .msgcard .bcon input{width:20px;height:20px;flex:none}
@@ -10326,6 +10329,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
   var TH = {
     navy:  { band0: '#0E2341', band1: '#1F4170', acc: '#C9A96A', acc2: '#A8833F', ink: '#13233B', sub: '#5B6472', strip: '#F4F0E6', stripInk: '#4A4F57', paper: '#FFFFFF' },
     green: { band0: '#0F3A2E', band1: '#1F5C49', acc: '#D8B76A', acc2: '#9C7A2E', ink: '#13281F', sub: '#56625C', strip: '#EEF3EE', stripInk: '#45514B', paper: '#FFFFFF' },
+    black: { band0: '#111214', band1: '#2A2C31', acc: '#C9A96A', acc2: '#A8833F', ink: '#15171B', sub: '#5B5F66', strip: '#F2EFE8', stripInk: '#4A4D52', paper: '#FFFFFF' },
     wine:  { band0: '#3A1424', band1: '#682A41', acc: '#E0B98A', acc2: '#A0703E', ink: '#2A1620', sub: '#665A60', strip: '#F5EEEC', stripInk: '#55494E', paper: '#FFFFFF' }
   };
   var FONT = '"IBM Plex Sans KR","Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
@@ -10375,9 +10379,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
   }
   function img(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
 
-  async function draw(c, cv) {
+  async function drawClassic(c, cv) {
     c = c || {}; var T = TH[c.theme] || TH.navy;
-    cv = cv || document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.width = W; cv.height = H;
     var x = cv.getContext('2d');
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { }
     // 바탕
@@ -10444,6 +10448,125 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     if (s2) { x.fillStyle = T.sub; fit(x, s2, MW - 30, 18, '500'); x.fillText(s2, X + 30, SY + 66); }
     return cv;
   }
+
+  // ✨ 고급형 (2026-12-03 대표님: "다른 명함들 참고해서 고급스럽고 멋있게 · 온라인 명함")
+  //   고급 명함들이 공통으로 쓰는 것만 골라 우리 식으로 (특정 명함의 배치·문구는 옮기지 않음):
+  //   짙은 바탕 + 금박 느낌 선 · 얇은 안쪽 테두리와 모서리 꺾쇠 · 큰 얼굴 사진에 금색 이중 테 · 넉넉한 여백 · 자격은 금색 테두리 배지
+  var STYLES = ['lux', 'mobile', 'classic'];
+  var INK = '#F5F1E8', SUB = '#B8B2A6', MUTE = '#8E897F';
+  function goldG(x, x0, y0, x1, y1) { var g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#9A7737'); g.addColorStop(0.42, '#E8CC8E'); g.addColorStop(0.55, '#F8E9C3'); g.addColorStop(0.7, '#D4B06C'); g.addColorStop(1, '#8F6C31'); return g; }
+  function luxBg(x, T, w, h, ox, oy) {
+    var g = x.createRadialGradient(ox, oy, 40, ox, oy, Math.max(w, h) * 1.05); g.addColorStop(0, T.band1); g.addColorStop(0.55, T.band0); g.addColorStop(1, '#050608');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.save(); x.strokeStyle = '#E8CC8E'; x.lineWidth = 1.2;   // 은은한 동심원 무늬
+    for (var r = 230; r < Math.max(w, h) * 1.2; r += 34) { x.globalAlpha = Math.max(0.012, 0.06 - r / 40000); x.beginPath(); x.arc(ox, oy, r, 0, 7); x.stroke(); }
+    x.restore();
+    var m = 26; x.save(); x.strokeStyle = goldG(x, 0, 0, w, h); x.globalAlpha = 0.55; x.lineWidth = 1.4; x.strokeRect(m, m, w - m * 2, h - m * 2); x.restore();
+    x.save(); x.strokeStyle = goldG(x, 0, 0, w, h); x.lineWidth = 3; var L = 38, q = m - 8;   // 모서리 꺾쇠
+    [[q, q, 1, 1], [w - q, q, -1, 1], [q, h - q, 1, -1], [w - q, h - q, -1, -1]].forEach(function (p) { x.beginPath(); x.moveTo(p[0], p[1] + L * p[3]); x.lineTo(p[0], p[1]); x.lineTo(p[0] + L * p[2], p[1]); x.stroke(); });
+    x.restore();
+  }
+  async function luxPhoto(x, c, T, cx, cy, R) {
+    var ph = await img(c.photo);
+    x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 40; x.beginPath(); x.arc(cx, cy, R + 6, 0, 7); x.fillStyle = '#000'; x.fill(); x.restore();
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.closePath(); x.clip();
+    if (ph) { var s = Math.min(ph.width, ph.height), sx = (ph.width - s) / 2, sy = ph.height > ph.width ? (ph.height - s) * 0.22 : 0; x.drawImage(ph, sx, sy, s, s, cx - R, cy - R, R * 2, R * 2); }
+    else { var g = x.createLinearGradient(cx - R, cy - R, cx + R, cy + R); g.addColorStop(0, T.band1); g.addColorStop(1, T.band0); x.fillStyle = g; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.fillStyle = goldG(x, cx - R, cy - R, cx + R, cy + R); x.font = '700 ' + Math.round(R * 0.9) + 'px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(c.name || '?').trim().charAt(0) || '?', cx, cy + 4); }
+    x.restore();
+    x.save(); x.strokeStyle = goldG(x, cx - R, cy - R, cx + R, cy + R); x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, R + 4, 0, 7); x.stroke();
+    x.globalAlpha = 0.45; x.lineWidth = 1.4; x.beginPath(); x.arc(cx, cy, R + 16, 0, 7); x.stroke(); x.restore();
+  }
+  function spaced(x, t, X, y, sp, align) {   // 자간을 벌린 글자 (영문·한글)
+    var chars = String(t).split(''), wsum = chars.reduce(function (a, ch) { return a + x.measureText(ch).width; }, 0) + sp * (chars.length - 1);
+    var sx = align === 'center' ? X - wsum / 2 : X; x.save(); x.textAlign = 'left';
+    chars.forEach(function (ch) { x.fillText(ch, sx, y); sx += x.measureText(ch).width + sp; }); x.restore(); return wsum;
+  }
+  function fitSp(x, t, max, size, weight, sp) { var s = size; for (;;) { x.font = weight + ' ' + s + 'px ' + FONT; var w = String(t).split('').reduce(function (a, ch) { return a + x.measureText(ch).width; }, 0) + sp * (String(t).length - 1); if (w <= max || s <= 14) return s; s -= 1; } }
+  function pillsOf(c) { var L = lics(c), CT = certs(c), a = []; if (L.length) a.push(L.join('·') + ' 설계사'); return a.concat(CT); }
+  // 금색 테두리 배지들을 max 폭 안에서 줄을 바꿔 가며 (align: left|center) → 마지막 줄 아래 y
+  function pills(x, list, X, y, max, align, size) {
+    size = size || 19; x.font = '600 ' + size + 'px ' + FONT; var h = size + 22, gap = 10, rows = [[]], rw = [0];
+    list.forEach(function (t) { var w = Math.min(max, x.measureText(t).width + 50); var k = rows.length - 1; if (rw[k] && rw[k] + gap + w > max) { rows.push([]); rw.push(0); k++; } rows[k].push([t, w]); rw[k] += (rw[k] ? gap : 0) + w; });
+    rows.forEach(function (r, i) {
+      var sx = align === 'center' ? X - rw[i] / 2 : X, yy = y + i * (h + 10);
+      r.forEach(function (p) {
+        x.save(); rr(x, sx, yy, p[1], h, h / 2); x.fillStyle = 'rgba(232,204,142,.08)'; x.fill(); x.strokeStyle = goldG(x, sx, yy, sx + p[1], yy + h); x.lineWidth = 1.5; x.stroke(); x.restore();
+        icon(x, 'ok', sx + 22, yy + h / 2, '#E8CC8E'); x.fillStyle = '#EFE2C2'; x.textAlign = 'left'; fit(x, p[0], p[1] - 46, size, '600'); x.fillText(p[0], sx + 38, yy + h / 2 + size * 0.36);
+        sx += p[1] + gap;
+      });
+    });
+    return list.length ? y + rows.length * (h + 10) - 10 : y;
+  }
+  function rowsOf(c) { var r = []; if (c.phone) r.push(['tel', tel(c.phone), 1]); if (c.kakao) r.push(['chat', '카카오톡 ' + String(c.kakao).trim()]); if (c.email) r.push(['mail', String(c.email).trim()]); if (c.addr) r.push(['pin', String(c.addr).trim()]); return r.slice(0, 4); }
+  function verifyTxt(c) { return [c.reg ? '설계사 등록번호 ' + String(c.reg).trim() : '', c.clean === false ? '' : 'e-클린보험서비스(e-cleanins.or.kr)에서 설계사 조회 가능'].filter(Boolean).join('  ·  '); }
+  function cicon(x, k, cx, cy, r) { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = 'rgba(232,204,142,.1)'; x.fill(); x.strokeStyle = goldG(x, cx - r, cy - r, cx + r, cy + r); x.lineWidth = 1.6; x.stroke(); x.restore(); icon(x, k, cx, cy, '#E8CC8E'); }
+
+  // 가로 고급형 1200×700 — 문자에 붙여 보내는 기본 크기
+  async function drawLux(c, cv) {
+    var T = TH[c.theme] || TH.navy; cv.width = W; cv.height = H; var x = cv.getContext('2d');
+    luxBg(x, T, W, H, 290, 270);
+    var cx = 290, cy = 262, R = 148; await luxPhoto(x, c, T, cx, cy, R);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    var org = String(c.org || '').trim(), ga = String(c.ga || '').trim();
+    if (org) { x.fillStyle = INK; fit(x, org, 400, 32, '700'); x.fillText(org, cx, 498); }
+    if (ga) { x.fillStyle = '#D9BE84'; fit(x, ga, 400, 21, '500'); x.fillText(ga, cx, org ? 534 : 498); }
+    // 가운데 세로 금선 (끝은 흐리게)
+    var vg = x.createLinearGradient(0, 90, 0, 610); vg.addColorStop(0, 'rgba(232,204,142,0)'); vg.addColorStop(0.5, 'rgba(232,204,142,.75)'); vg.addColorStop(1, 'rgba(232,204,142,0)');
+    x.fillStyle = vg; x.fillRect(566, 90, 1.5, 520);
+    // 오른쪽
+    var X = 616, MW = W - X - 72, team = String(c.team || '').trim(), name = String(c.name || '이름').trim(), title = String(c.title || '').trim();
+    var rows = rowsOf(c), P = pillsOf(c), intro = String(c.intro || '').trim();
+    var hTeam = team ? 44 : 0, hName = 96, hRows = rows.length * 56, hIntro = intro ? 46 : 0, hP = P.length ? 54 : 0;
+    var y = Math.max(96, (H - (hTeam + hName + 40 + hRows + hIntro + hP)) / 2 - 10);
+    x.textAlign = 'left';
+    if (team) { x.fillStyle = '#D9BE84'; fitSp(x, team, MW, 21, '600', 4); spaced(x, team, X, y + 18, 4); y += hTeam; }
+    x.fillStyle = INK; var ns = fit(x, name, MW * 0.7, 86, '700'); x.fillText(name, X, y + 76); var nw = x.measureText(name).width;
+    if (title) { x.fillStyle = goldG(x, X + nw, y, X + nw + 160, y + 80); fit(x, title, MW - nw - 22, 34, '600'); x.fillText(title, X + nw + 20, y + 76); }
+    y += hName; x.fillStyle = goldG(x, X, y, X + 90, y + 4); x.fillRect(X, y, 90, 3); y += 40;
+    rows.forEach(function (r) { cicon(x, r[0], X + 22, y + 4, 22); x.fillStyle = r[2] ? INK : '#DCD6CA'; fit(x, r[1], MW - 64, r[2] ? 36 : 23, r[2] ? '700' : '500'); x.fillText(r[1], X + 60, y + (r[2] ? 17 : 12)); y += 56; });
+    if (intro) { x.fillStyle = SUB; x.font = 'italic 500 22px ' + FONT; var ln = wrap(x, '“' + intro + '”', MW, 1); x.fillText(ln[0], X, y + 18); y += hIntro; }
+    if (P.length) pills(x, P, X, y + 4, MW, 'left', 18);
+    var v = verifyTxt(c); if (v) { x.textAlign = 'center'; x.fillStyle = MUTE; fit(x, v, W - 140, 16, '500'); x.fillText(v, W / 2, H - 42); }
+    return cv;
+  }
+  // 세로 온라인 명함 900×1500 — 휴대폰 화면에 꽉 차게
+  async function drawMobile(c, cv) {
+    var VW = 900, VH = 1500, T = TH[c.theme] || TH.navy; cv.width = VW; cv.height = VH; var x = cv.getContext('2d');
+    luxBg(x, T, VW, VH, VW / 2, 360);
+    var team = String(c.team || '').trim(), name = String(c.name || '이름').trim(), title = String(c.title || '').trim(), org = String(c.org || '').trim(), ga = String(c.ga || '').trim();
+    x.textBaseline = 'alphabetic';
+    if (team) { x.fillStyle = '#D9BE84'; fitSp(x, team, VW - 200, 24, '600', 6); spaced(x, team, VW / 2, 118, 6, 'center'); }
+    await luxPhoto(x, c, T, VW / 2, 345, 170);
+    x.textAlign = 'center';
+    x.font = '700 92px ' + FONT; var ns = fit(x, name, VW - 300, 92, '700'), nw = x.measureText(name).width; x.font = '600 36px ' + FONT; var tw = title ? x.measureText(title).width + 18 : 0;
+    var sx = VW / 2 - (nw + tw) / 2; x.textAlign = 'left'; x.fillStyle = INK; x.font = '700 ' + ns + 'px ' + FONT; x.fillText(name, sx, 660);
+    if (title) { x.fillStyle = goldG(x, sx + nw, 600, sx + nw + tw, 660); x.font = '600 36px ' + FONT; x.fillText(title, sx + nw + 18, 660); }
+    x.fillStyle = goldG(x, VW / 2 - 50, 0, VW / 2 + 50, 0); x.fillRect(VW / 2 - 50, 694, 100, 3);
+    x.textAlign = 'center'; var y = 752;
+    if (org) { x.fillStyle = INK; fit(x, org, VW - 200, 34, '700'); x.fillText(org, VW / 2, y); y += 42; }
+    if (ga) { x.fillStyle = '#D9BE84'; fit(x, ga, VW - 200, 23, '500'); x.fillText(ga, VW / 2, y); y += 30; }
+    var P = pillsOf(c); if (P.length) y = pills(x, P, VW / 2, y + 18, VW - 160, 'center', 21) + 10;
+    var rows = rowsOf(c), intro = String(c.intro || '').trim(), v = verifyTxt(c);
+    if (rows.length) {
+      var py = y + 36, rh = 92, ph = rows.length * rh + 20, px = 70, pw = VW - 140;
+      x.save(); rr(x, px, py, pw, ph, 26); x.fillStyle = 'rgba(255,255,255,.045)'; x.fill(); x.strokeStyle = 'rgba(232,204,142,.35)'; x.lineWidth = 1.4; x.stroke(); x.restore();
+      rows.forEach(function (r, i) {
+        var ry = py + 10 + i * rh + rh / 2;
+        if (i) { x.fillStyle = 'rgba(232,204,142,.16)'; x.fillRect(px + 30, py + 10 + i * rh, pw - 60, 1); }
+        cicon(x, r[0], px + 62, ry, 27); x.textAlign = 'left'; x.fillStyle = r[2] ? INK : '#DCD6CA'; fit(x, r[1], pw - 130, r[2] ? 40 : 26, r[2] ? '700' : '500'); x.fillText(r[1], px + 108, ry + (r[2] ? 14 : 9));
+      });
+      y = py + ph;
+    }
+    if (intro) { x.textAlign = 'center'; x.fillStyle = SUB; x.font = 'italic 500 26px ' + FONT; wrap(x, '“' + intro + '”', VW - 200, 2).forEach(function (l, k) { x.fillText(l, VW / 2, y + 62 + k * 38); }); }
+    if (v) { x.textAlign = 'center'; x.fillStyle = MUTE; x.font = '500 18px ' + FONT; wrap(x, v, VW - 140, 2).forEach(function (l, k, a) { x.fillText(l, VW / 2, VH - 58 - (a.length - 1 - k) * 26); }); }
+    return cv;
+  }
+  async function draw(c, cv) {
+    c = c || {}; cv = cv || document.createElement('canvas');
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { }
+    var st = STYLES.indexOf(c.style) >= 0 ? c.style : 'lux';
+    return st === 'mobile' ? drawMobile(c, cv) : st === 'classic' ? drawClassic(c, cv) : drawLux(c, cv);
+  }
   function blob(c) { return draw(c).then(function (cv) { return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); }); }); }
   function url(c) { return draw(c).then(function (cv) { return cv.toDataURL('image/png'); }); }
   // 사진: 정사각으로 잘라 480px JPG (얼굴은 보통 위쪽이라 세로 사진은 위에서 22% 지점 기준)
@@ -10456,7 +10579,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     });
   }
   function ready(c) { return !!(c && String(c.name || '').trim() && String(c.phone || '').replace(/\D/g, '').length >= 9); }
-  root.BizCard = { draw: draw, blob: blob, url: url, photo: photo, tel: tel, ready: ready, THEMES: Object.keys(TH), W: W, H: H };
+  root.BizCard = { draw: draw, blob: blob, url: url, photo: photo, tel: tel, ready: ready, THEMES: Object.keys(TH), STYLES: STYLES, W: W, H: H };
 })(typeof window !== 'undefined' ? window : this);
 
 </script>
@@ -10888,6 +11011,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 66, d: '2026-12-03', ic: '✨', t: '내 명함이 고급스럽게 · 세로 온라인 명함', s: "명함 그림을 짙은 바탕 + 금색 선 디자인으로 바꿨습니다. 모양은 세 가지: ✨ 가로 고급(문자에 붙이기 좋은 크기) · 📱 세로 온라인(휴대폰 화면에 꽉 차게) · 기본(예전 모양). 색에 블랙도 추가됐습니다. 직접 넣은 자격증은 금색 배지로 나옵니다.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 모양 · 색' },
     { id: 65, d: '2026-12-03', ic: '🎓', t: '내 명함에 자격증 직접 넣기', s: "명함의 '설계사 등록'(생명·손해·제3보험) 옆에 보험심사평가사·손해사정사·CFP 같은 자격증을 직접 적어 넣을 수 있습니다. 칸에 적고 [＋ 추가]를 누르면 체크칸으로 붙고, 명함 그림의 자격 배지와 아래 띠에 같이 나옵니다. 빼려면 체크를 풀고 저장하세요.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 설계사 등록 아래 \'자격증 직접 넣기\'' },
     { id: 64, d: '2026-12-03', ic: '📅', t: '문자 보내기에 "상담 예약 확정" — 싯플랜 일정으로 자동', s: "고객에게 문자·카톡을 보낼 때 문구 틀에 '📅 상담 예약 확정'이 생겼습니다. 싯플랜에 그 고객 이름이 든 가장 가까운 일정(오늘부터)을 찾아 날짜·시간·장소를 넣은 상담 예약 확정 문자가 바로 채워집니다. 등록할 때 말고도 전날·당일 다시 보내고 싶을 때 쓰세요. 싯플랜에 일정이 없으면 [📅 상담 약속 잡기]로 바로 잡을 수 있습니다.", w: '고객 화면 → 문자 또는 카톡 → 문구 틀 📅 상담 예약 확정' },
     { id: 63, d: '2026-12-03', ic: '📨', t: 'OTP 요청에 휴대폰 번호 · 승인하면 바로 문자로', s: "OTP를 요청할 때 휴대폰 번호도 적습니다(하이픈은 자동). 관리자가 사용자 관리에서 [승인 · 문자 보내기]를 누르면 OTP가 발급되고, ① 요청한 분의 AOB9 화면이 열려 있으면 OTP가 자동으로 들어가고 ② 휴대폰이면 그 번호와 안내문이 채워진 문자 창이 열려 [보내기]만 누르면 됩니다(카톡도 가능). PC에서는 번호와 안내문을 복사해 휴대폰으로 보내 주세요. 번호는 관리자에게만 보입니다.", w: 'OTP 입력 화면 → 🙋 관리자에게 요청하기 · (관리자) ⚙ → 사용자 관리 → 승인 · 문자 보내기' },
@@ -13757,6 +13881,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="bccadd"><input id="bcCertIn" maxlength="20" placeholder="자격증 직접 넣기 (예: 보험심사평가사)" autocomplete="off"><button type="button" class="btn" id="bcCertAdd">＋ 추가</button></div>' +
       f('bcReg', '설계사 등록번호 (선택)', c.reg, '협회 등록번호') +
       '<label class="chk"><input type="checkbox" id="bcClean"' + (c.clean !== false ? ' checked' : '') + '> e-클린보험서비스 조회 안내 넣기 <small class="note">(고객이 설계사를 직접 확인할 수 있는 협회 서비스)</small></label>' +
+      '<div class="bcst"><span>모양</span>' + [['lux', '✨ 가로 고급'], ['mobile', '📱 세로 온라인'], ['classic', '기본']].map(function(s){ return '<button type="button" class="chip" data-bcs="' + s[0] + '" aria-pressed="' + (s[0] === (c.style || 'lux')) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<div class="bcth"><span>색</span>' + BizCard.THEMES.map(function(t){ return '<button type="button" data-bct="' + t + '" aria-pressed="' + (t === (c.theme || 'navy')) + '" class="bct ' + t + '" title="' + t + '"></button>'; }).join('') + '</div>' +
       '</div></div><div class="mrow"><button class="btn lg" type="button" id="bcX" style="margin-right:auto">닫기</button><button class="btn lg" type="button" id="bcImg">🖼 그림 저장</button><button class="go" type="button" id="bcSave">저장</button></div>', 'wide bcdlg');
     var tm = 0, read = function(){
@@ -13765,8 +13890,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       c.lic = { life: $('bcLife').checked, non: $('bcNon').checked, third: $('bcThird').checked }; c.clean = $('bcClean').checked;
       c.certs = Array.prototype.map.call($('dlgBox').querySelectorAll('[data-cert]:checked'), function(i){ return i.dataset.cert; });   // 체크를 풀면 빠짐
     };
-    var draw = function(){ clearTimeout(tm); tm = setTimeout(async function(){ if (!$('bcName')) return; read(); try { $('bcPv').src = await BizCard.url(c); } catch(e){} }, 150); };
+    var draw = function(){ clearTimeout(tm); tm = setTimeout(async function(){ if (!$('bcName')) return; read(); try { $('bcPv').src = await BizCard.url(c); $('bcPv').classList.toggle('tall', c.style === 'mobile'); } catch(e){} }, 150); };
     $('dlgBox').querySelectorAll('input').forEach(function(i){ i.addEventListener('input', draw); i.addEventListener('change', draw); });
+    $('dlgBox').querySelectorAll('[data-bcs]').forEach(function(b){ b.onclick = function(){ c.style = b.dataset.bcs; $('dlgBox').querySelectorAll('[data-bcs]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); draw(); }; });
     $('dlgBox').querySelectorAll('[data-bct]').forEach(function(b){ b.onclick = function(){ c.theme = b.dataset.bct; $('dlgBox').querySelectorAll('[data-bct]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); draw(); }; });
     // 🎓 자격증 직접 넣기 (2026-12-03 대표님: "설계사 등록에 수기로 별도 자격증 추가해서 저런 식으로 표기") — 체크칸으로 붙고, 풀면 빠짐
     var certAdd = function(){
@@ -23113,6 +23239,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="8f7acbe2bcff";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="664b48b84811";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
