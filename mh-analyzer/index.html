@@ -1278,6 +1278,9 @@ table.ctt .due{color:var(--red);font-weight:700}
 .dbhow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dbhow>div{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.6}
 .dbhow .pb{align-self:flex-start}
+/* 💻 사용자 관리: 스마트 앱 컨트롤 안내 (2026-12-03) */
+.admsac{background:var(--soft);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.admsac .dbbtns{display:flex;gap:6px}
 /* 📱 회사 DB · 휴대폰으로 하기 (2026-12-03) */
 .dbmob{background:var(--soft);border:1.5px solid var(--gold,#C9A96A);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:6px}
 .dbmob ol{margin:0;padding-left:20px}.dbmob .dbbtns{display:flex;gap:6px;flex-wrap:wrap}.dbmob .note{font-size:12px}
@@ -10879,6 +10882,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 62, d: '2026-12-03', ic: '💻', t: 'PC 설치가 막힐 때: 스마트 앱 컨트롤 끄는 안내', s: "윈도우 11에서 PC 프로그램 설치 파일을 열었는데 '추가 정보 → 실행' 없이 '스마트 앱 컨트롤이 차단' 알림만 뜨면, 윈도우의 스마트 앱 컨트롤이 막은 것입니다. 끄는 순서(윈도우 키 → '스마트 앱' 검색 → 끄기 → 예 → 다시 설치)를 PC 설치 안내 페이지에 그림 없이 한 단계씩 적었습니다. 주소: sicrics27-gif.github.io/mh-analyzer/pc.html#sac · OTP를 받을 때 오는 안내문에도 이 주소가 들어 있습니다. 꺼도 백신(Microsoft Defender)은 그대로이고, AOB9을 쓰는 동안은 끈 채로 두세요(다시 켜면 업데이트가 또 막힙니다).", w: 'PC 설치 안내 페이지 아래쪽 · OTP 안내문 · (관리자) ⚙ → 사용자 관리 → 📋 주소 복사' },
     { id: 61, d: '2026-12-03', ic: '📱', t: '회사 DB 연동, 휴대폰으로도', s: "PC 크롬에서만 되던 회사 DB 담기·인수상태 맞추기를 휴대폰 크롬에서도 합니다. ① 고객 탭 ＋ 추가 → 🗂️ 회사 DB → '📱 휴대폰으로 하기'의 [① 북마크 만들기]로 크롬에 'AOB로 복사' 북마크를 한 번 저장합니다. ② [② 회사 DB 열기]로 크롬에서 내 DB 목록 화면까지 들어가 주소창에 'AOB로 복사'를 치고 ★ 북마크를 누르면 모든 리스트를 차례로 담습니다. ③ 끝나면 노란 [📤 AOB9로 보내기] → 공유 창에서 AOB9를 고르면 가져오기 창이 채워져 열립니다(복사·붙여넣기 필요 없음). 크롬에서만 되고, 리스트가 하나만 담기면 크롬 ⋮ → 데스크톱 사이트를 켜고 다시 누릅니다. 담은 고객은 이 휴대폰 안에서 AOB9로만 갑니다.", w: '고객 탭 ＋ 추가 → 🗂️ 회사 DB → 📱 휴대폰으로 하기 · 🔍 "회사 DB 연동"' },
     { id: 60, d: '2026-12-01', ic: '🖱', t: 'PC: 파일을 창에 끌어다 놓으면 알아서 · 가져오기가 메뉴 맨 위', s: "PC에서는 파일을 프로그램 창 아무 데나 끌어다 놓으면 종류를 알아보고 맞는 창이 뜹니다. 보유계약 엑셀 → 계약 리스트 넣기 · 출금방(카톡 내보내기) → 알림톡 넣기 · 병력 PDF·zip · 보장분석 · 가입제안서 → 그 고객 병력파악 창(파일 이름 · 서류 속 이름 · 생년월일로 고객을 찾고, 못 찾으면 '누구 자료인가요?'라고 묻습니다) · 알마인드 · 고객표 엑셀 · 연락처 · 일정. 보유계약 넣는 곳을 찾기 쉽게 ☰ 메뉴(PC 왼쪽 메뉴) 맨 위에 '📥 가져오기 · 파일 넣기'를, PC 첫 화면에 [📥 가져오기]와 '파일은 이 창 아무 데나 끌어다 놓으세요' 줄을 넣었습니다. PC 왼쪽 메뉴 맨 아래에 프로그램 버전이 보입니다.", w: 'PC: 창에 파일 끌어다 놓기 · ☰ 메뉴 → 영업 → 📥 가져오기 · 파일 넣기 · 🔍 "보유계약"' },
     { id: 59, d: '2026-12-01', ic: '📮', t: '증권 전달 관리 — 고객별로 · 전달한 날 · 방법 · 약속', s: "출금방(보험사 알림톡)이나 보유계약 엑셀로 들어온 내 계약을 고객별로 묶어, 증권을 전달했는지 따로 관리합니다. ① 미전달 · 전달 약속 · 전달 완료 · 청약 중 네 칸으로 나눠 보고, 미전달은 계약한 지 며칠째인지 같이 보입니다. ② 노란 [미전달]을 누르면 전달한 날 · 방법(만나서 · 우편·택배 · 모바일) · 메모를 남기고, 초록 [✓ 날짜]를 누르면 고치거나 되돌립니다. 한 고객의 여러 계약은 한 번에 기록합니다. ③ 싯플랜에 '○○○ 증권전달' 일정이 있으면 약속 날짜가 자동으로 붙고, [📅 전달 약속]으로 잡으면 싯플랜 · 캘린더에 들어갑니다. 날짜가 지나면 '전달하셨나요?'라고만 묻습니다(자동으로 전달 처리하지 않음). ④ 기록하면 계약 장부 · 고객 목록 띠 · 고객 화면 · 계약 후 프로세스가 같이 바뀌고 그 고객 기록에 한 줄 남습니다. ⑤ 출금방이 며칠 글까지 반영됐는지 보여 주고 [📩 출금방 다시 넣기]로 바로 최신으로 넣습니다. 청약 중(증권 나오기 전)은 미전달로 세지 않습니다. 이 기기와 본인 구글 드라이브에만 저장됩니다.", w: '☰ 메뉴 → 영업 → 📮 증권 전달 관리 · 고객 화면 → 계약 현황의 증권 단추 · 🔍 "증권 전달"' },
@@ -11311,9 +11315,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 
   // ================= 관리자: 사용자 관리 =================
   var ADM = { id: '__admin' };
+  var PC_SAC = 'https://sicrics27-gif.github.io/mh-analyzer/pc.html#sac';   // 💻 윈도우 11 스마트 앱 컨트롤 끄는 안내 (2026-12-03)
   async function admLoad(){ try { return (await Store.loadData(ADM.id)) || null; } catch(e){ return null; } }
   async function admSave(d){ await Store.saveHead({ id: ADM.id, hidden: true, name: '__admin', status: 'admin', created: d.created || Date.now() }); await Store.saveData(ADM.id, d); }
-  function invite(u){ return '[AOB9 사용 안내]\n' + u.name + '님, AOB9(어센틱 오션브랜치 9팀) 프로그램 OTP입니다.\n\nOTP: ' + u.code + '\n등록할 구글 계정: ' + u.email + '\n\n① 휴대폰 앱 설치 (안드로이드)\nhttps://sicrics27-gif.github.io/mh-analyzer/apk.html\n→ 다운로드 알림 "열기" → "출처를 알 수 없는 앱"이 뜨면 설정에서 허용 → 설치\n· 아이폰은 위 주소를 사파리로 열면 설치 방법이 나옵니다\n\n② PC 프로그램 설치 (윈도우 · 필요할 때만)\nhttps://sicrics27-gif.github.io/mh-analyzer/pc.html\n→ 파란 버튼으로 받아 실행 → "Windows의 PC 보호" 창이 뜨면 \'추가 정보\' → \'실행\'\n\n③ 앱(또는 PC 프로그램)을 열고 위 OTP를 넣은 뒤, 위 구글 계정으로 본인 확인\n④ 잠금 비밀번호를 만들고 시작'; }
+  function invite(u){ return '[AOB9 사용 안내]\n' + u.name + '님, AOB9(어센틱 오션브랜치 9팀) 프로그램 OTP입니다.\n\nOTP: ' + u.code + '\n등록할 구글 계정: ' + u.email + '\n\n① 휴대폰 앱 설치 (안드로이드)\nhttps://sicrics27-gif.github.io/mh-analyzer/apk.html\n→ 다운로드 알림 "열기" → "출처를 알 수 없는 앱"이 뜨면 설정에서 허용 → 설치\n· 아이폰은 위 주소를 사파리로 열면 설치 방법이 나옵니다\n\n② PC 프로그램 설치 (윈도우 · 필요할 때만)\nhttps://sicrics27-gif.github.io/mh-analyzer/pc.html\n→ 파란 버튼으로 받아 실행 → "Windows의 PC 보호" 창이 뜨면 \'추가 정보\' → \'실행\'\n→ \'추가 정보\' 없이 "스마트 앱 컨트롤이 차단" 알림만 뜨면 끄는 방법(2~3분):\nhttps://sicrics27-gif.github.io/mh-analyzer/pc.html#sac\n\n③ 앱(또는 PC 프로그램)을 열고 위 OTP를 넣은 뒤, 위 구글 계정으로 본인 확인\n④ 잠금 비밀번호를 만들고 시작'; }
   async function openAdmin(){
     var d = await admLoad();
     if (!d || !d.token) { admSetup(d); return; }
@@ -11347,6 +11352,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       (!meOk ? '<div class="gapban r">' + IC.warn + '<span>이 기기에 관리자 본인 OTP가 등록되어 있지 않습니다. OTP 사용을 켜기 전에 아래 <b>내 OTP로 등록</b>을 먼저 하세요.</span></div>' : '') +
       '<div class="admadd"><input id="auName" type="text" placeholder="이름 (예: 김오션)"><input id="auMail" type="email" placeholder="구글 계정 (예: ocean@gmail.com)"><button class="go" type="button" id="auGo">OTP 발급</button>' + (!meOk ? '<button class="btn lg" type="button" id="auMe">내 OTP로 등록</button>' : '') + '</div><div class="ferr" id="auErr"></div>' +
       '<div class="tw"><table class="t"><thead><tr><th>이름 · 구글 계정</th><th>OTP</th><th>발급일</th><th>권한</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="5" class="note" style="text-align:center;padding:16px">아직 발급한 OTP가 없습니다.</td></tr>') + '</tbody></table></div>' +
+      '<div class="admsac">💻 PC 설치가 <b>스마트 앱 컨트롤</b>에 막힌 팀원에게는 이 안내를 보내세요 (안내문에도 들어 있습니다) <span class="dbbtns"><button type="button" class="pb" id="admSacOpen">안내 열기</button><button type="button" class="pb gold" id="admSacCp">📋 주소 복사</button></span></div>' +
       '<p class="note">정지는 상대방 프로그램이 열리거나(또는 쓰는 중 30분 안에) 바로 막힙니다. 다시 <b>사용 중</b>으로 바꾸면 같은 OTP로 다시 쓸 수 있습니다. 동료의 고객 자료는 각자 기기·구글 계정에만 있어 관리자도 볼 수 없습니다.</p>' +
       '<div class="mrow"><button class="btn lg" type="button" id="admTokRe" style="margin-right:auto">토큰 바꾸기</button><button class="btn lg" type="button" id="admX2">닫기</button></div>';
     var busy = function(on){ box.querySelectorAll('button,input').forEach(function(x){ x.disabled = on; }); };
@@ -11354,6 +11360,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var run = async function(fn, msg, after){ busy(true); try { await Access.edit(d.token, fn, msg); if (after) await after(); await admSave(d); admDraw(d); } catch(e){ busy(false); $('auErr').textContent = e.message || String(e); } };
     $('admX2').onclick = closeDlg;
     $('admTokRe').onclick = function(){ admSetup(d); };
+    $('admSacOpen').onclick = function(){ openExt(PC_SAC); };
+    $('admSacCp').onclick = function(){ copyText('[AOB9 PC 설치가 막힐 때]\n"스마트 앱 컨트롤이 차단" 알림만 뜨고 설치가 안 되면 아래 안내대로 한 번 끄고 다시 설치하세요 (2~3분)\n' + PC_SAC, 'PC 설치 안내'); };
     var issue = async function(name, mail, self){
       var code = Access.newCode(), ch = await Access.codeHash(code), eh = await Access.mailHash(mail);
       var u = { name: name, email: mail.toLowerCase(), code: code, ch: ch, eh: eh, t: Date.now(), self: !!self };
@@ -23021,6 +23029,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="5210b989be29";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="6637148b6b1a";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>

@@ -10,6 +10,12 @@ h1{text-align:center;font-size:24px;margin:0 0 6px}p.sub{text-align:center;color
 a.dl{display:block;text-align:center;background:linear-gradient(135deg,#4f7dff,#2f5fe0);color:#fff;font-weight:800;font-size:19px;padding:17px;border-radius:16px;text-decoration:none}
 ol{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px 16px 16px 36px;line-height:1.8;font-size:15px;margin:20px 0}
 li+li{margin-top:6px}b{color:#fff}.note{color:#8b93a3;font-size:13px;line-height:1.6;text-align:center}
+.sac{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);scroll-margin-top:12px}
+.sac h2{font-size:20px;margin:0 0 8px}.sac .lead{color:#c9cfdb;font-size:14.5px;line-height:1.7;margin:0}
+.sac .steps li{margin-top:10px}.sac .k{display:inline-block;min-width:22px;text-align:center;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:0 4px;margin-right:4px}
+.sac .alt{margin-top:6px;font-size:13.5px;color:#a9b1c0;background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;line-height:1.6}
+.sac .warn{background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.3);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.75;color:#e6dcc0}
+.sac .share{text-align:center;margin:16px 0 0}.sac button{background:#232838;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}#cpm{color:#8be0a4;font-size:13px}
 </style></head><body><main>
 <img class="ic" src="icon-512.png" alt="">
 <h1>AOB9 PC 프로그램 받기</h1>
@@ -17,16 +23,34 @@ li+li{margin-top:6px}b{color:#fff}.note{color:#8b93a3;font-size:13px;line-height
 <a class="dl" id="dl" href="https://github.com/sicrics27-gif/sicrics27-gif.github.io/releases/latest/download/MH-Analyzer-setup.exe">💻 PC 프로그램 받기 (윈도우)</a>
 <ol>
 <li>받은 <b>MH-Analyzer-setup.exe</b>를 엽니다. (크롬 오른쪽 위 ⬇ 다운로드 목록에서 누르면 됩니다)</li>
-<li>파란 창 <b>“Windows의 PC 보호”</b>가 뜨면 <b>추가 정보</b> 글자 → 아래 <b>실행</b> 버튼.</li>
+<li>파란 창 <b>“Windows의 PC 보호”</b>가 뜨면 <b>추가 정보</b> 글자 → 아래 <b>실행</b> 버튼.<br><small style="color:#ffd27a">‘추가 정보’ 없이 막히면 → <a href="#sac" style="color:#ffd27a">아래 스마트 앱 컨트롤 끄기</a></small></li>
 <li>설치가 끝나면 바탕화면 <b>AOB9</b>을 열고, 관리자에게 받은 <b>OTP</b>를 넣으면 끝입니다.</li>
 </ol>
 <p class="note">처음 한 번만 설치하면 됩니다. 새 버전은 프로그램을 켤 때 자동으로 안내됩니다.<br>휴대폰 앱은 휴대폰에서 이 주소를 열면 자동으로 안내됩니다.</p>
+
+<section id="sac" class="sac">
+<h2>🛡 설치 파일이 막히면 (스마트 앱 컨트롤)</h2>
+<p class="lead">파일을 열었는데 <b>“추가 정보 → 실행”</b> 버튼 없이 <b>“스마트 앱 컨트롤이 … 차단했습니다”</b> 같은 알림만 뜨고 아무것도 안 되면, 윈도우 11의 <b>스마트 앱 컨트롤</b>이 막은 것입니다. 아래처럼 한 번 끄고 다시 설치하세요. (2~3분)</p>
+<ol class="steps">
+<li><span class="k">⊞</span> 키보드의 <b>윈도우 키</b>를 누르고 <b>스마트 앱</b> 이라고 칩니다 → 목록에 나오는 <b>스마트 앱 컨트롤</b>을 누릅니다.
+<div class="alt">검색이 안 되면: <b>시작</b> → <b>설정</b>(톱니바퀴) → <b>개인 정보 및 보안</b> → <b>Windows 보안</b> → <b>앱 및 브라우저 컨트롤</b> → <b>스마트 앱 컨트롤 설정</b></div></li>
+<li>세 가지 <b>켜기 · 평가 · 끄기</b> 중 맨 아래 <b>끄기</b>를 고릅니다.</li>
+<li><b>“이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?”</b> 창이 뜨면 <b>예</b>. 한 번 더 묻는 창이 뜨면 <b>끄기</b>(또는 <b>예</b>).</li>
+<li>받아 둔 <b>MH-Analyzer-setup.exe</b>를 다시 엽니다 → 파란 창 <b>“Windows의 PC 보호”</b>가 뜨면 <b>추가 정보</b> → <b>실행</b>.</li>
+<li>바탕화면 <b>AOB9</b>을 열고 관리자에게 받은 <b>OTP</b>를 넣으면 끝입니다.</li>
+</ol>
+<div class="warn"><b>알아 두세요</b><br>· 스마트 앱 컨트롤은 처음 보는 프로그램을 미리 막는 윈도우 보안 기능입니다. 꺼도 <b>백신(Microsoft Defender)은 그대로</b> 켜져 있습니다.<br>· AOB9을 쓰는 동안은 <b>끈 채로</b> 두세요. 다시 켜면 AOB9 프로그램과 새 버전 업데이트가 또 막힙니다.<br>· 업데이트가 오래된 PC는 한 번 끄면 윈도우를 초기화하기 전까지 다시 켤 수 없을 수 있습니다. (2026년 업데이트를 받은 PC는 같은 화면에서 다시 켤 수 있습니다)<br>· 화면 글자가 조금 달라도 같은 자리의 버튼을 누르면 됩니다. 막히면 화면을 사진 찍어 관리자에게 보내 주세요.</div>
+<p class="share"><button type="button" id="cp">📋 이 안내 주소 복사</button> <span id="cpm"></span></p>
+</section>
 </main>
 <script>
 (function(){
   var ua = navigator.userAgent || '';
-  // 휴대폰에서 열면 휴대폰 앱 안내로
-  if (/Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) { location.replace('apk.html'); return; }
+  // 📋 스마트 앱 컨트롤 안내 주소 복사 (2026-12-03)
+  var U = 'https://sicrics27-gif.github.io/mh-analyzer/pc.html#sac', cp = document.getElementById('cp');
+  if (cp) cp.onclick = function(){ var ok = function(){ document.getElementById('cpm').textContent = '복사했습니다'; }; try { navigator.clipboard.writeText(U).then(ok, function(){ prompt('아래 주소를 복사하세요', U); }); } catch(e){ prompt('아래 주소를 복사하세요', U); } };
+  // 휴대폰에서 열면 휴대폰 앱 안내로 (스마트 앱 컨트롤 안내(#sac)를 보러 온 경우는 그대로 보여 줌)
+  if (location.hash !== '#sac' && (/Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) { location.replace('apk.html'); return; }
   if (/Macintosh|Mac OS X/i.test(ua)) document.getElementById('msg').innerHTML = 'PC 프로그램은 윈도우용만 있습니다.<br>맥에서는 크롬으로 앱 화면을 열어 쓰세요: <a style="color:#9fb6ff" href="./">sicrics27-gif.github.io/mh-analyzer</a>';
 })();
 </script>
