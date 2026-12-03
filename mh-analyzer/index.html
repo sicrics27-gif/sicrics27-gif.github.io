@@ -3800,6 +3800,8 @@ ul.mdpts{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(-
 .bclic{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:8px 0;font-size:13px;color:var(--ink2)}
 .bclic span,.bcth span{font-weight:600;color:var(--ink)}
 .bclic label,.bcform label.chk{display:inline-flex;align-items:center;gap:5px;margin:0}
+.bclic .bccerts{display:contents}
+.bccadd{display:flex;gap:8px;margin:0 0 8px}.bccadd input{flex:1;min-width:0}.bccadd .btn{white-space:nowrap}
 .bcform label.chk{display:flex;flex-wrap:wrap;margin:8px 0}
 .bcth{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
 .bct{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
@@ -10339,6 +10341,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     if (L.life) a.push('생명보험'); if (L.non) a.push('손해보험'); if (L.third) a.push('제3보험');
     return a;
   }
+  // 🎓 직접 넣은 자격증 (2026-12-03 · 예: 보험심사평가사 · 손해사정사)
+  function certs(c) { return (Array.isArray(c.certs) ? c.certs : []).map(function (t) { return String(t || '').trim(); }).filter(Boolean).slice(0, 6); }
   function fit(x, t, max, size, weight) {   // 글자가 길면 줄여서 한 줄에
     var s = size; x.font = weight + ' ' + s + 'px ' + FONT;
     while (s > 14 && x.measureText(t).width > max) { s -= 1; x.font = weight + ' ' + s + 'px ' + FONT; }
@@ -10395,12 +10399,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     var org = String(c.org || '').trim(), ga = String(c.ga || '').trim();
     if (org) { x.fillStyle = '#fff'; fit(x, org, BW - 60, 34, '700'); x.fillText(org, cx, 452); }
     if (ga) { x.fillStyle = T.acc; fit(x, ga, BW - 60, 23, '500'); x.fillText(ga, cx, org ? 492 : 452); }
-    var L = lics(c);
-    if (L.length) {   // 왼쪽 아래 자격 배지
-      var bt = L.join(' · ') + ' 설계사'; x.font = '600 20px ' + FONT; var bw = Math.min(BW - 50, x.measureText(bt).width + 54), bx = cx - bw / 2, by = 596;
+    var L = lics(c), CT = certs(c);
+    var badge = function (bt, by) {   // 왼쪽 아래 자격 배지
+      x.textAlign = 'center'; x.font = '600 20px ' + FONT; var bw = Math.min(BW - 50, x.measureText(bt).width + 54), bx = cx - bw / 2;
       x.save(); rr(x, bx, by, bw, 44, 22); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.6; x.stroke(); x.restore();
       icon(x, 'ok', bx + 24, by + 22, T.acc); x.fillStyle = '#fff'; x.textAlign = 'left'; fit(x, bt, bw - 50, 20, '600'); x.fillText(bt, bx + 40, by + 29);
-    }
+    };
+    if (L.length) badge(L.join(' · ') + ' 설계사', CT.length ? 544 : 596);
+    if (CT.length) badge(CT.join(' · '), L.length ? 600 : 596);
     // 오른쪽
     var X = BW + 62, MW = W - X - 56; x.textAlign = 'left';
     var team = String(c.team || '').trim();
@@ -10431,7 +10437,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     }
     // 아래 띠: 누구나 확인할 수 있는 정보
     var SY = 618; x.fillStyle = T.strip; x.fillRect(BW + 6, SY, W - BW - 6, H - SY);
-    var s1 = (L.length ? L.join('·') + ' 설계사 등록' : '보험 설계사') + (c.reg ? ' · 등록번호 ' + String(c.reg).trim() : '');
+    var s1 = (L.length ? L.join('·') + ' 설계사 등록' : '보험 설계사') + (CT.length ? ' · ' + CT.join(' · ') : '') + (c.reg ? ' · 등록번호 ' + String(c.reg).trim() : '');
     var s2 = c.clean === false ? '' : '설계사 이름으로 e-클린보험서비스(e-cleanins.or.kr)에서 조회할 수 있습니다';
     icon(x, 'ok', X + 10, SY + (s2 ? 30 : 41), T.acc2);
     x.fillStyle = T.stripInk; fit(x, s1, MW - 30, 22, '600'); x.fillText(s1, X + 30, SY + (s2 ? 38 : 49));
@@ -10882,6 +10888,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 65, d: '2026-12-03', ic: '🎓', t: '내 명함에 자격증 직접 넣기', s: "명함의 '설계사 등록'(생명·손해·제3보험) 옆에 보험심사평가사·손해사정사·CFP 같은 자격증을 직접 적어 넣을 수 있습니다. 칸에 적고 [＋ 추가]를 누르면 체크칸으로 붙고, 명함 그림의 자격 배지와 아래 띠에 같이 나옵니다. 빼려면 체크를 풀고 저장하세요.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 설계사 등록 아래 \'자격증 직접 넣기\'' },
     { id: 64, d: '2026-12-03', ic: '📅', t: '문자 보내기에 "상담 예약 확정" — 싯플랜 일정으로 자동', s: "고객에게 문자·카톡을 보낼 때 문구 틀에 '📅 상담 예약 확정'이 생겼습니다. 싯플랜에 그 고객 이름이 든 가장 가까운 일정(오늘부터)을 찾아 날짜·시간·장소를 넣은 상담 예약 확정 문자가 바로 채워집니다. 등록할 때 말고도 전날·당일 다시 보내고 싶을 때 쓰세요. 싯플랜에 일정이 없으면 [📅 상담 약속 잡기]로 바로 잡을 수 있습니다.", w: '고객 화면 → 문자 또는 카톡 → 문구 틀 📅 상담 예약 확정' },
     { id: 63, d: '2026-12-03', ic: '📨', t: 'OTP 요청에 휴대폰 번호 · 승인하면 바로 문자로', s: "OTP를 요청할 때 휴대폰 번호도 적습니다(하이픈은 자동). 관리자가 사용자 관리에서 [승인 · 문자 보내기]를 누르면 OTP가 발급되고, ① 요청한 분의 AOB9 화면이 열려 있으면 OTP가 자동으로 들어가고 ② 휴대폰이면 그 번호와 안내문이 채워진 문자 창이 열려 [보내기]만 누르면 됩니다(카톡도 가능). PC에서는 번호와 안내문을 복사해 휴대폰으로 보내 주세요. 번호는 관리자에게만 보입니다.", w: 'OTP 입력 화면 → 🙋 관리자에게 요청하기 · (관리자) ⚙ → 사용자 관리 → 승인 · 문자 보내기' },
     { id: 62, d: '2026-12-03', ic: '💻', t: 'PC 설치가 막힐 때: 스마트 앱 컨트롤 끄는 안내', s: "윈도우 11에서 PC 프로그램 설치 파일을 열었는데 '추가 정보 → 실행' 없이 '스마트 앱 컨트롤이 차단' 알림만 뜨면, 윈도우의 스마트 앱 컨트롤이 막은 것입니다. 끄는 순서(윈도우 키 → '스마트 앱' 검색 → 끄기 → 예 → 다시 설치)를 PC 설치 안내 페이지에 그림 없이 한 단계씩 적었습니다. 주소: sicrics27-gif.github.io/mh-analyzer/pc.html#sac · OTP를 받을 때 오는 안내문에도 이 주소가 들어 있습니다. 꺼도 백신(Microsoft Defender)은 그대로이고, AOB9을 쓰는 동안은 끈 채로 두세요(다시 켜면 업데이트가 또 막힙니다).", w: 'PC 설치 안내 페이지 아래쪽 · OTP 안내문 · (관리자) ⚙ → 사용자 관리 → 📋 주소 복사' },
@@ -13730,6 +13737,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   BC.def = function(){ var m = myId(); return { name: m.name || coName() || '', title: m.title || '', org: 'AFG 오션지점', team: '', ga: '법인보험대리점(GA) 소속 · 여러 보험사 비교', phone: '', email: '', kakao: '', addr: '', intro: '보험금 청구부터 보장 점검까지 끝까지 챙기겠습니다', lic: { life: true, non: true, third: false }, reg: '', clean: true, theme: 'navy', photo: '' }; };
   BC.who = function(){ var c = BC.cur; return c && c.name ? c.name + (c.title ? ' ' + c.title : '') : ''; };
   BC.file = async function(){ var b = await BizCard.blob(BC.cur); return new File([b], '명함_' + String(BC.cur.name || '').replace(/\s/g, '') + '.png', { type: 'image/png' }); };
+  function bcCertHtml(t){ return '<label><input type="checkbox" data-cert="' + esc(t) + '" checked>' + esc(t) + '</label>'; }
   async function openCardEdit(after){
     await BC.load();
     var c = JSON.parse(JSON.stringify(BC.cur || BC.def())), L = c.lic || (c.lic = {});
@@ -13745,7 +13753,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="frow">' + f('bcEmail', '이메일 (선택)', c.email, 'name@example.com', 'email') + f('bcKakao', '카카오톡 ID (선택)', c.kakao, '') + '</div>' +
       f('bcAddr', '사무실 주소 (선택)', c.addr, '') +
       f('bcIntro', '한 줄 소개 (선택)', c.intro, '') +
-      '<div class="bclic"><span>설계사 등록</span><label><input type="checkbox" id="bcLife"' + (L.life ? ' checked' : '') + '>생명보험</label><label><input type="checkbox" id="bcNon"' + (L.non ? ' checked' : '') + '>손해보험</label><label><input type="checkbox" id="bcThird"' + (L.third ? ' checked' : '') + '>제3보험</label></div>' +
+      '<div class="bclic"><span>설계사 등록</span><label><input type="checkbox" id="bcLife"' + (L.life ? ' checked' : '') + '>생명보험</label><label><input type="checkbox" id="bcNon"' + (L.non ? ' checked' : '') + '>손해보험</label><label><input type="checkbox" id="bcThird"' + (L.third ? ' checked' : '') + '>제3보험</label><span id="bcCerts" class="bccerts">' + (c.certs || []).map(bcCertHtml).join('') + '</span></div>' +
+      '<div class="bccadd"><input id="bcCertIn" maxlength="20" placeholder="자격증 직접 넣기 (예: 보험심사평가사)" autocomplete="off"><button type="button" class="btn" id="bcCertAdd">＋ 추가</button></div>' +
       f('bcReg', '설계사 등록번호 (선택)', c.reg, '협회 등록번호') +
       '<label class="chk"><input type="checkbox" id="bcClean"' + (c.clean !== false ? ' checked' : '') + '> e-클린보험서비스 조회 안내 넣기 <small class="note">(고객이 설계사를 직접 확인할 수 있는 협회 서비스)</small></label>' +
       '<div class="bcth"><span>색</span>' + BizCard.THEMES.map(function(t){ return '<button type="button" data-bct="' + t + '" aria-pressed="' + (t === (c.theme || 'navy')) + '" class="bct ' + t + '" title="' + t + '"></button>'; }).join('') + '</div>' +
@@ -13754,10 +13763,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       var v = function(id){ return ($(id).value || '').trim(); };
       c.name = v('bcName'); c.title = v('bcTitle'); c.phone = v('bcPhone'); c.org = v('bcOrg'); c.team = v('bcTeam'); c.ga = v('bcGa'); c.email = v('bcEmail'); c.kakao = v('bcKakao'); c.addr = v('bcAddr'); c.intro = v('bcIntro'); c.reg = v('bcReg');
       c.lic = { life: $('bcLife').checked, non: $('bcNon').checked, third: $('bcThird').checked }; c.clean = $('bcClean').checked;
+      c.certs = Array.prototype.map.call($('dlgBox').querySelectorAll('[data-cert]:checked'), function(i){ return i.dataset.cert; });   // 체크를 풀면 빠짐
     };
     var draw = function(){ clearTimeout(tm); tm = setTimeout(async function(){ if (!$('bcName')) return; read(); try { $('bcPv').src = await BizCard.url(c); } catch(e){} }, 150); };
     $('dlgBox').querySelectorAll('input').forEach(function(i){ i.addEventListener('input', draw); i.addEventListener('change', draw); });
     $('dlgBox').querySelectorAll('[data-bct]').forEach(function(b){ b.onclick = function(){ c.theme = b.dataset.bct; $('dlgBox').querySelectorAll('[data-bct]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); draw(); }; });
+    // 🎓 자격증 직접 넣기 (2026-12-03 대표님: "설계사 등록에 수기로 별도 자격증 추가해서 저런 식으로 표기") — 체크칸으로 붙고, 풀면 빠짐
+    var certAdd = function(){
+      var ip = $('bcCertIn'), t = String(ip.value || '').replace(/[<>"&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); if (!t) { ip.focus(); return; }
+      var box = $('bcCerts'), had = Array.prototype.some.call(box.querySelectorAll('[data-cert]'), function(i){ if (i.dataset.cert === t) { i.checked = true; return true; } return false; });
+      if (!had) { box.insertAdjacentHTML('beforeend', bcCertHtml(t)); var ni = box.lastElementChild.querySelector('input'); ni.addEventListener('change', draw); }
+      ip.value = ''; draw();
+    };
+    $('bcCertAdd').onclick = certAdd;
+    $('bcCertIn').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); certAdd(); } });
     $('bcPick').onclick = function(){ $('bcFile').click(); };
     $('bcFile').onchange = async function(){ var fl = this.files && this.files[0]; this.value = ''; if (!fl) return; try { c.photo = await BizCard.photo(fl); $('bcNoPh').hidden = false; $('bcPick').textContent = '📷 얼굴 사진 바꾸기'; draw(); } catch(e){ toast(e.message || '사진을 읽지 못했습니다'); } };
     $('bcNoPh').onclick = function(){ c.photo = ''; this.hidden = true; $('bcPick').textContent = '📷 얼굴 사진 넣기'; draw(); };
@@ -23094,6 +23113,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="c4252918d9a7";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="8f7acbe2bcff";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
