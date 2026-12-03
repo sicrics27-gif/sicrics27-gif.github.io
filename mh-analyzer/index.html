@@ -11015,7 +11015,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
-    { id: 67, d: '2026-12-03', ic: '✍️', t: '설계 요청: 요청 한 줄로 보험사별 입력값 자동', s: "고객 화면 진행 탭 → 🧮 설계 요청에서 보험사를 누르면 맨 위에 '요청 한 줄' 칸이 있습니다. '암·뇌·심장 위주로 월 10만 원 안쪽'처럼 적고 [✨ 보험사별 채우기]를 누르면 AI가 병력 요약·기존 보장·MD 백과를 보고 보험사마다 담보·가입금액·납기·만기를 채웁니다. 오른쪽 '⌨️ 전산 입력값'을 [📋 입력값 복사]해 보험사 전산에 붙여 넣고 [설계]만 누르면 됩니다. 앱이 보험사 전산에 접속하지는 않습니다. 고객 정보용 AI 키(본인 유료 키)가 있어야 하고, 이름·생년월일·연락처는 AI로 가지 않습니다. 금액은 AI 제안이라 확인 후 쓰세요.", w: '고객 화면 → 진행 → 🧮 설계 요청 → 보험사' },
     { id: 66, d: '2026-12-03', ic: '✨', t: '내 명함이 고급스럽게 · 세로 온라인 명함', s: "명함 그림을 짙은 바탕 + 금색 선 디자인으로 바꿨습니다. 모양은 세 가지: ✨ 가로 고급(문자에 붙이기 좋은 크기) · 📱 세로 온라인(휴대폰 화면에 꽉 차게) · 기본(예전 모양). 색에 블랙도 추가됐습니다. 직접 넣은 자격증은 금색 배지로 나옵니다.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 모양 · 색' },
     { id: 65, d: '2026-12-03', ic: '🎓', t: '내 명함에 자격증 직접 넣기', s: "명함의 '설계사 등록'(생명·손해·제3보험) 옆에 보험심사평가사·손해사정사·CFP 같은 자격증을 직접 적어 넣을 수 있습니다. 칸에 적고 [＋ 추가]를 누르면 체크칸으로 붙고, 명함 그림의 자격 배지와 아래 띠에 같이 나옵니다. 빼려면 체크를 풀고 저장하세요.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 설계사 등록 아래 \'자격증 직접 넣기\'' },
     { id: 64, d: '2026-12-03', ic: '📅', t: '문자 보내기에 "상담 예약 확정" — 싯플랜 일정으로 자동', s: "고객에게 문자·카톡을 보낼 때 문구 틀에 '📅 상담 예약 확정'이 생겼습니다. 싯플랜에 그 고객 이름이 든 가장 가까운 일정(오늘부터)을 찾아 날짜·시간·장소를 넣은 상담 예약 확정 문자가 바로 채워집니다. 등록할 때 말고도 전날·당일 다시 보내고 싶을 때 쓰세요. 싯플랜에 일정이 없으면 [📅 상담 약속 잡기]로 바로 잡을 수 있습니다.", w: '고객 화면 → 문자 또는 카톡 → 문구 틀 📅 상담 예약 확정' },
@@ -16791,9 +16790,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     openDlg('<h4>🧮 설계 요청 — ' + esc(c.name) + '님</h4><div class="form plform dsform">' +
       '<div class="rqcos" id="dsCo">' + L.map(function(t){ return '<button type="button" data-v="' + esc(t.name) + '" aria-pressed="' + (t.name === T.name) + '">' + esc(t.name) + '</button>'; }).join('') + '<button type="button" id="dsTpl">✏️ 틀 편집</button></div>' +
       '<p class="note" id="dsNote"></p><div id="dsCd"></div>' +
-      '<div class="dsask"><label class="l" for="dsAsk">✍️ 요청 한 줄 <small class="note">(AI가 보험사별 담보·가입금액·납기·만기를 채웁니다)</small></label>' +
+      (ROLE.admin ? '<div class="dsask"><label class="l" for="dsAsk">✍️ 요청 한 줄 <small class="note">(AI가 보험사별 담보·가입금액·납기·만기를 채웁니다)</small></label>' +
         '<div class="dsrow"><input id="dsAsk" type="text" maxlength="300" value="' + esc(r.ask || '') + '" placeholder="예: 암·뇌·심장 위주로 월 10만 원 안쪽"><button type="button" class="go" id="dsAuto">✨ 보험사별 채우기</button></div>' +
-        '<p class="note" id="dsAutoSt">' + (r.aiAt ? '✨ ' + esc(r.aiAt) + ' AI 제안' + (r.aiNote ? ' · ' + esc(r.aiNote) : '') + ' — 금액은 확인 후 쓰세요' : '이름·생년월일·연락처 없이 나이·성별·직업·병력 요약·기존 보장 금액만 본인 고객 정보용 유료 AI로 갑니다') + '</p></div>' +
+        '<p class="note" id="dsAutoSt">' + (r.aiAt ? '✨ ' + esc(r.aiAt) + ' AI 제안' + (r.aiNote ? ' · ' + esc(r.aiNote) : '') + ' — 금액은 확인 후 쓰세요' : '이름·생년월일·연락처 없이 나이·성별·직업·병력 요약·기존 보장 금액만 본인 고객 정보용 유료 AI로 갑니다') + '</p></div>' : '') +
       '<div class="dswrap"><div>' +
         '<div class="rqgrid">' +
           (sexTxt(c.sex) ? '' : '<label><span>성별</span>' + sel('dsSex', r.sex, [['', '선택'], ['남', '남'], ['여', '여']]) + '</label>') +
@@ -16817,7 +16816,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         '<span class="l">보낼 글 미리보기</span><pre class="rqpv selectable" id="dsPv"></pre><div class="dsmiss" id="dsMiss"></div>' +
         '<div class="dsmd" id="dsMd"></div>' +
       '</div></div>' +
-      '<p class="note">' + IC.lock + ' 고객 정보는 이 기기 안에만 암호화 저장되고 NHC로 보내지 않습니다. AI는 ✨ 보험사별 채우기를 누를 때만, 이름 없이 본인 유료 키로 씁니다. 보험사 전산에는 앱이 접속하지 않습니다 — 입력값·글은 직접 붙여 넣습니다.</p></div>' +
+      '<p class="note">' + IC.lock + ' 고객 정보는 이 기기 안에만 암호화 저장되고 NHC로 보내지 않습니다. ' + (ROLE.admin ? 'AI는 ✨ 보험사별 채우기를 누를 때만, 이름 없이 본인 유료 키로 씁니다. ' : '') + '보험사 전산에는 앱이 접속하지 않습니다 — 입력값·글은 직접 붙여 넣습니다.</p></div>' +
       '<div class="mrow rqbtns"><button class="btn lg" type="button" id="dsX" style="margin-right:auto">닫기</button><button class="btn lg" type="button" id="dsSh">💬 공유</button><button class="go" type="button" id="dsCp">📋 복사</button></div>', 'wide');
     var ST = null, save = async function(){ clearTimeout(ST); var C = S.list.find(function(x){ return x.id === c.id; }) || c; C.dsr = r; await Store.saveHead(C); c.dsr = r; if (S.cur && S.cur.id === c.id) S.cur.dsr = r; };
     var later = function(){ clearTimeout(ST); ST = setTimeout(save, 1200); };
@@ -16840,6 +16839,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var add = function(){ var v = $('dsAddL').value.trim(); if (!v) return; var A = covOf(); if (!A.some(function(x){ return x.l === v; })) A.push({ l: v, a: '', on: true }); $('dsAddL').value = ''; DSX.focus = v; drawCov(); draw(); later(); };
     $('dsAdd').onclick = add; $('dsAddL').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); add(); } });
     $('dsMd').addEventListener('click', async function(e){ var t = e.target.closest('[data-mdbgo]'); if (!t) return; await save(); closeDlg(); showMdb(t.dataset.mdbgo); });
+    // 대표님(관리자) 기기에서만 (2026-12-03 대표님: "내꺼만 · 팀원 업데이트 내용에도 보내지 말고")
+    if ($('dsAsk')) {
     $('dsAsk').addEventListener('input', function(){ r.ask = $('dsAsk').value.trim(); later(); });
     $('dsAsk').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('dsAuto').click(); } });
     $('dsAuto').onclick = async function(){
@@ -16854,6 +16855,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         drawCov(); draw(); await save(); toast('보험사 ' + L.length + '곳 입력값을 채웠습니다 · 위 보험사 단추로 바꿔 보세요');
       } catch(e){ st.textContent = '못 만들었습니다: ' + (e && e.message || e) + ' · 담보를 직접 체크해도 됩니다'; }
       finally { bt.disabled = false; } };
+    }
     $('dsInCp').onclick = function(){ copyText($('dsIn').textContent, T.name + ' 입력값'); };
     var mark = function(){ r.sent = r.sent || {}; r.sent[T.name] = todayStr(); };
     $('dsX').onclick = async function(){ await save(); closeDlg(); if (S.cur && S.cur.id === c.id) { var y = window.scrollY; renderCustomer(); window.scrollTo(0, y); } };
@@ -23311,6 +23313,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="f1f383226266";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="ae45281c8daa";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
