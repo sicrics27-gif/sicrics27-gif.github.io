@@ -1278,6 +1278,9 @@ table.ctt .due{color:var(--red);font-weight:700}
 .dbhow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dbhow>div{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.6}
 .dbhow .pb{align-self:flex-start}
+/* 📱 회사 DB · 휴대폰으로 하기 (2026-12-03) */
+.dbmob{background:var(--soft);border:1.5px solid var(--gold,#C9A96A);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:6px}
+.dbmob ol{margin:0;padding-left:20px}.dbmob .dbbtns{display:flex;gap:6px;flex-wrap:wrap}.dbmob .note{font-size:12px}
 .dbform textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);font:13px/1.5 var(--f-body);resize:vertical}
 .sfoot .dbm{grid-column:1/-1;color:#F2B880}
 @media (max-width:720px){.dbhow{grid-template-columns:1fr}.mt-act{margin-left:0}}
@@ -10876,6 +10879,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 61, d: '2026-12-03', ic: '📱', t: '회사 DB 연동, 휴대폰으로도', s: "PC 크롬에서만 되던 회사 DB 담기·인수상태 맞추기를 휴대폰 크롬에서도 합니다. ① 고객 탭 ＋ 추가 → 🗂️ 회사 DB → '📱 휴대폰으로 하기'의 [① 북마크 만들기]로 크롬에 'AOB로 복사' 북마크를 한 번 저장합니다. ② [② 회사 DB 열기]로 크롬에서 내 DB 목록 화면까지 들어가 주소창에 'AOB로 복사'를 치고 ★ 북마크를 누르면 모든 리스트를 차례로 담습니다. ③ 끝나면 노란 [📤 AOB9로 보내기] → 공유 창에서 AOB9를 고르면 가져오기 창이 채워져 열립니다(복사·붙여넣기 필요 없음). 크롬에서만 되고, 리스트가 하나만 담기면 크롬 ⋮ → 데스크톱 사이트를 켜고 다시 누릅니다. 담은 고객은 이 휴대폰 안에서 AOB9로만 갑니다.", w: '고객 탭 ＋ 추가 → 🗂️ 회사 DB → 📱 휴대폰으로 하기 · 🔍 "회사 DB 연동"' },
     { id: 60, d: '2026-12-01', ic: '🖱', t: 'PC: 파일을 창에 끌어다 놓으면 알아서 · 가져오기가 메뉴 맨 위', s: "PC에서는 파일을 프로그램 창 아무 데나 끌어다 놓으면 종류를 알아보고 맞는 창이 뜹니다. 보유계약 엑셀 → 계약 리스트 넣기 · 출금방(카톡 내보내기) → 알림톡 넣기 · 병력 PDF·zip · 보장분석 · 가입제안서 → 그 고객 병력파악 창(파일 이름 · 서류 속 이름 · 생년월일로 고객을 찾고, 못 찾으면 '누구 자료인가요?'라고 묻습니다) · 알마인드 · 고객표 엑셀 · 연락처 · 일정. 보유계약 넣는 곳을 찾기 쉽게 ☰ 메뉴(PC 왼쪽 메뉴) 맨 위에 '📥 가져오기 · 파일 넣기'를, PC 첫 화면에 [📥 가져오기]와 '파일은 이 창 아무 데나 끌어다 놓으세요' 줄을 넣었습니다. PC 왼쪽 메뉴 맨 아래에 프로그램 버전이 보입니다.", w: 'PC: 창에 파일 끌어다 놓기 · ☰ 메뉴 → 영업 → 📥 가져오기 · 파일 넣기 · 🔍 "보유계약"' },
     { id: 59, d: '2026-12-01', ic: '📮', t: '증권 전달 관리 — 고객별로 · 전달한 날 · 방법 · 약속', s: "출금방(보험사 알림톡)이나 보유계약 엑셀로 들어온 내 계약을 고객별로 묶어, 증권을 전달했는지 따로 관리합니다. ① 미전달 · 전달 약속 · 전달 완료 · 청약 중 네 칸으로 나눠 보고, 미전달은 계약한 지 며칠째인지 같이 보입니다. ② 노란 [미전달]을 누르면 전달한 날 · 방법(만나서 · 우편·택배 · 모바일) · 메모를 남기고, 초록 [✓ 날짜]를 누르면 고치거나 되돌립니다. 한 고객의 여러 계약은 한 번에 기록합니다. ③ 싯플랜에 '○○○ 증권전달' 일정이 있으면 약속 날짜가 자동으로 붙고, [📅 전달 약속]으로 잡으면 싯플랜 · 캘린더에 들어갑니다. 날짜가 지나면 '전달하셨나요?'라고만 묻습니다(자동으로 전달 처리하지 않음). ④ 기록하면 계약 장부 · 고객 목록 띠 · 고객 화면 · 계약 후 프로세스가 같이 바뀌고 그 고객 기록에 한 줄 남습니다. ⑤ 출금방이 며칠 글까지 반영됐는지 보여 주고 [📩 출금방 다시 넣기]로 바로 최신으로 넣습니다. 청약 중(증권 나오기 전)은 미전달로 세지 않습니다. 이 기기와 본인 구글 드라이브에만 저장됩니다.", w: '☰ 메뉴 → 영업 → 📮 증권 전달 관리 · 고객 화면 → 계약 현황의 증권 단추 · 🔍 "증권 전달"' },
     { id: 58, d: '2026-12-01', ic: '🚗', t: '교통사고 치료 + 건강보험 치료, 같은 병이면 합쳐서 판정', s: "자동차보험(교통사고) 기본·세부와 건강보험 기본·세부를 같이 넣으면 같은 병은 날수를 합쳐서 봅니다. ① 서류마다 코드 적는 모양이 달라도(S134 · S13.4) 한 카드로 합칩니다. ② 교통사고는 '경추의 염좌(S13.4)', 그 뒤 건강보험은 '경추통(M54.2)'처럼 코드가 달라도 부위(목 · 허리 · 어깨 · 무릎 …)가 같으면 합쳐서, 30일 안 간격으로 이어진 치료가 7일 이상이면 고지, 띄엄띄엄이면 확인으로 올립니다. ③ 카드에 '같은 부위 합산' 줄과 '🚗 교통사고 치료 N일 포함'이 보입니다. ④ 파일 이름에 '자동차'가 없어도 서류 제목으로 자동차보험 서류를 알아봅니다. 이미 분석한 고객도 다시 열면 새 기준으로 보입니다(교통사고 표시는 다시 분석해야 보입니다).", w: '고객 화면 → 고지항목 탭 → 걸린 진료 보기 → 고지 대상 카드' },
@@ -11944,8 +11948,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 
   // ---------- 회사 DB(link.afg.kr) 고객 가져오기 ----------
   var DB_BM = "javascript:(function(){var R=[].slice.call(document.querySelectorAll('tr')).map(function(tr){return [].slice.call(tr.children).map(function(td){return (td.innerText||'').trim().replace(/\\s+/g,' ');}).join('\\t');}).filter(function(r){return /01[016789][-*\\d]{7,11}/.test(r)&&r.split('\\t').length>=4;});if(R.length>=3){var LT=R.join('\\n');var LD=function(){alert('목록에서 '+R.length+'명을 복사했습니다.\\n\\nAOB → 회사 DB 고객 가져오기 → 붙여넣기');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(LT).then(LD,function(){prompt('아래 글을 전체 복사하세요',LT);});else prompt('아래 글을 전체 복사하세요',LT);return;}var L=[];document.querySelectorAll('input,textarea,select').forEach(function(e){var t=(e.type||'').toLowerCase();if(/hidden|file|button|submit|password|search/.test(t))return;var v;if(t==='checkbox'||t==='radio'){if(!e.checked)return;var lb=(e.labels&&e.labels[0]&&e.labels[0].innerText)||(e.parentElement&&e.parentElement.innerText)||e.value||'';v='[선택] '+lb.trim().split('\\n')[0];}else if(e.tagName==='SELECT'){v=e.selectedIndex>=0?e.options[e.selectedIndex].text:'';}else v=e.value;v=String(v||'').trim();if(!v)return;var lab='';for(var p=e.parentElement,i=0;p&&i<4&&!lab;p=p.parentElement,i++){var tx=(p.innerText||'').split('\\n')[0].trim();if(tx&&tx!==v&&tx.length<16&&!/^\\[/.test(tx))lab=tx;}L.push(/^\\[선택\\]/.test(v)?v:(lab?lab+': ':'')+v);});var blk='[AFG-DB]\\n'+L.join('\\n')+'\\n[PAGE]\\n'+document.body.innerText.slice(0,3000);var K='oc9_db_bag',bag;try{bag=JSON.parse(localStorage.getItem(K)||'null');}catch(e){bag=null;}if(!bag||Date.now()-bag.t>12*3600e3)bag={t:Date.now(),b:[]};else if(bag.b.length&&Date.now()-bag.t>30*60e3&&!confirm('전에 모아 둔 고객 '+bag.b.length+'명이 있습니다.\\n이어서 모을까요?\\n(취소를 누르면 비우고 새로 시작)'))bag={t:Date.now(),b:[]};var key=L.slice(0,3).join('|');var dup=bag.b.some(function(x){return x.k===key;});if(!dup)bag.b.push({k:key,v:blk});bag.t=Date.now();try{localStorage.setItem(K,JSON.stringify(bag));}catch(e){}var out=bag.b.map(function(x){return x.v;}).join('\\n[END]\\n');var msg=(dup?'이미 담은 고객입니다.\\n':'담았습니다.\\n')+'지금까지 '+bag.b.length+'명 모임 · 클립보드에 '+bag.b.length+'명 전부 복사됨\\n\\n다 모았으면 AOB9 → 회사 DB 고객 가져오기 → 붙여넣기';var ok=function(){alert(msg);};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(ok,function(){prompt('아래 글을 전체 복사하세요',out);});else prompt('아래 글을 전체 복사하세요',out);})();";
+  // 📱 휴대폰 (2026-12-03 대표님: "회사 DB 사이트 연동 폰으로도"): 크롬에서 같은 북마크로 담고 → [📤 AOB9로 보내기] → 공유 창에서 AOB9 → 이 창이 채워져 열림
+  var DB_MOB = !IS_DESKTOP && !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  var DB_BM_CODE = "javascript:(function(){fetch('https://sicrics27-gif.github.io/mh-analyzer/afgdb-all.js?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(s){(0,eval)(s);}).catch(function(){alert('AOB9 코드를 못 불러왔습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.');});})();";
+  function dbFill(t){ openDbImport(); var ta = $('dbTxt'); if (ta) { ta.value = t; ta.dispatchEvent(new Event('input', { bubbles: true })); } }
+  // 크롬으로 열기 — 앱 안 미리보기 창(주소창 없음)이나 다른 브라우저에서는 북마크를 누를 수 없어서 크롬을 콕 집어 연다
+  function chromeOpen(url){
+    if (!/^https:\/\//.test(url)) return;
+    if (window.Native && Native.on) { natCall('openUrl', { url: 'intent://' + url.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end', pkg: 'com.android.chrome' }).catch(function(){ openExt(url); }); return; }
+    openExt(url);
+  }
+  function dbMobHtml(){
+    if (!DB_MOB) return '';
+    return '<div class="dbmob"><b>📱 휴대폰으로 하기</b><ol class="kkg">' +
+      '<li><b>처음 한 번:</b> [북마크 만들기] → 크롬에 <b>AOB로 복사</b> 북마크 저장</li>' +
+      '<li>[회사 DB 열기] → 크롬에서 <b>내 DB 목록 화면</b>까지 들어가기</li>' +
+      '<li>크롬 <b>주소창</b>을 누르고 <b>AOB로 복사</b>라고 치기 → 아래 목록의 <b>★ AOB로 복사</b> 누르기 (100명에 5분쯤 · 그동안 화면 그대로)</li>' +
+      '<li>끝나면 노란 <b>📤 AOB9로 보내기</b> → 공유 창에서 <b>AOB9</b> → 이 창이 채워져 열리면 <b>가져오기</b></li></ol>' +
+      '<span class="dbbtns"><button type="button" class="pb" id="dbMobBm">① 북마크 만들기</button><button type="button" class="pb gold" id="dbMobGo">② 회사 DB 열기 (크롬)</button></span>' +
+      '<span class="note">크롬에서만 됩니다(삼성 인터넷 X). 리스트가 하나만 담기면 크롬 ⋮ → <b>데스크톱 사이트</b>를 켜고 다시.</span></div>';
+  }
+  function openDbBookmarkMob(){
+    openDlg('<h4>📱 휴대폰 크롬에 "AOB로 복사" 북마크 만들기 (한 번만)</h4><div class="form" style="font-size:14px;line-height:1.75"><ol class="kkg">' +
+      '<li>아래 <b>[코드 복사]</b>를 누릅니다.</li>' +
+      '<li><b>[크롬 열기]</b>를 누르면 크롬에 안내 페이지가 열립니다.</li>' +
+      '<li>크롬 오른쪽 위 <b>⋮</b> → 맨 위 줄의 <b>☆(별)</b>을 누릅니다. 아래에 "북마크에 추가됨"이 잠깐 뜨면 옆의 <b>수정</b>을 누릅니다. (지나가 버렸으면 ⋮ → <b>★</b>를 한 번 더 누르면 수정 화면이 열립니다)</li>' +
+      '<li>이름 칸을 지우고 <b>AOB로 복사</b>, 주소(URL) 칸을 전부 지우고 길게 눌러 <b>붙여넣기</b> → 왼쪽 위 <b>←</b>(저장).</li>' +
+      '<li>끝. 쓸 때는 회사 DB 화면에서 주소창에 <b>AOB로 복사</b>를 치고, 아래 나오는 <b>★ AOB로 복사</b>를 누릅니다.</li></ol>' +
+      '<p class="note">이 북마크는 누를 때마다 최신 AOB9 코드를 받아 쓰므로 다시 만들 필요가 없습니다. 담은 고객은 이 휴대폰 안에서 AOB9로만 갑니다.</p></div>' +
+      '<div class="mrow"><button class="btn lg" type="button" id="bmmBack" style="margin-right:auto">돌아가기</button><button class="btn lg" type="button" id="bmmOpen">크롬 열기</button><button class="go" type="button" id="bmmCopy">코드 복사</button></div>');
+    $('bmmCopy').onclick = function(){ copyText(DB_BM_CODE, '북마크 코드'); };
+    $('bmmOpen').onclick = function(){ chromeOpen('https://sicrics27-gif.github.io/mh-analyzer/bookmark.html#m'); };
+    $('bmmBack').onclick = function(){ openDbImport(); };
+  }
   function openDbImport(){
-    openDlg('<h4>' + IC.user + ' 회사 DB 고객 가져오기</h4><div class="form dbform">' +
+    openDlg('<h4>' + IC.user + ' 회사 DB 고객 가져오기</h4><div class="form dbform">' + dbMobHtml() +
       '<div class="dbhow"><div><b>① 북마크 한 번 (전부)</b><span>DB 사이트 아무 리스트 화면에서 <b>"AOB로 복사"</b> 북마크를 한 번 누르면 모든 리스트의 고객(이름·번호·생년월일·성별·지역·특이사항·인수상태·업체승인·🎧 녹취 단추)과 📮 DB 신청하기·신청현황 표까지 담깁니다 → 끝나면 [📋 AOB9로 복사] → 여기 붙여넣기.</span><span class="dbbtns"><button type="button" class="pb gold" id="dbPage">북마크 만들기 페이지 열기</button><button type="button" class="pb" id="dbHow">사용법</button></span></div>' +
       '<div><b>② 목록 한꺼번에</b><span>DB 목록 화면에서 표시 개수를 크게 하고, 표를 길게 눌러(PC는 드래그) <b>전체 선택 → 복사</b>해서 붙여 넣기. 목록에는 번호가 가려져 있어, 번호는 ①로 한 번 더 넣으면 채워집니다.</span></div></div>' +
       (dbPending().length ? '<div class="dbstrow"><span>🔁 앱에서 바꾼 인수상태 <b>' + dbPending().length + '명</b>이 회사 사이트 반영 대기 중입니다. <b>먼저 [상태 복사]</b>를 누른 뒤 회사 사이트에서 북마크를 누르면, 북마크가 회사 사이트 쪽이 더 오래된 고객만 바꾸고 담아 옵니다.</span><button type="button" class="pb gold" data-act="dbStCopy">🔁 상태 복사</button></div>' : '') +
@@ -11966,7 +12003,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('dbX').onclick = closeDlg;
     $('dbPage').onclick = function(){ openExt('https://sicrics27-gif.github.io/mh-analyzer/bookmark.html'); };
     $('dbHow').onclick = function(){ openDbHow(); };
-    $('dbPaste').onclick = async function(){ try { $('dbTxt').value = await navigator.clipboard.readText(); preview(); } catch(e){ $('dbTxt').focus(); toast('붙여넣기 권한이 없어 직접 길게 눌러 붙여 넣어 주세요'); } };
+    if ($('dbMobBm')) $('dbMobBm').onclick = openDbBookmarkMob;
+    if ($('dbMobGo')) $('dbMobGo').onclick = function(){ chromeOpen(DB_SITE + '/'); };
+    $('dbPaste').onclick = async function(){
+      var t = ''; try { t = await navigator.clipboard.readText(); } catch(e){}
+      if (!t && window.Native && Native.on) { try { t = ((await natCall('clipRead')) || {}).text || ''; } catch(e){} if (t.length >= 20000) toast('글이 길어 앞부분만 들어왔습니다 · 회사 DB 화면의 📤 AOB9로 보내기를 써 주세요', 6000); }
+      if (!t) { $('dbTxt').focus(); toast('붙여넣기 권한이 없어 직접 길게 눌러 붙여 넣어 주세요'); return; }
+      $('dbTxt').value = t; preview();
+    };
     $('dbGo').onclick = async function(){
       var pick = parsed.filter(function(p, i){ var cb = $('dbPrev').querySelector('[data-dbi="' + i + '"]'); return cb && cb.checked; });
       var nNew = 0, nUp = 0, rq = AfgDb.reqOf($('dbTxt').value);
@@ -15330,7 +15374,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 복사해 둔 글을 바로 읽어 등록 창으로 (못 읽으면 빈 붙여넣기 창)
   async function pasteFromClip(){
     var t = ''; try { t = (window.Native && Native.on) ? ((await natCall('clipRead')) || {}).text || '' : await navigator.clipboard.readText(); } catch(e){}
-    if (t && /\[AFG-DB\]/.test(t)) { openDbImport(); var ta = $('dbTxt'); if (ta) { ta.value = t; ta.dispatchEvent(new Event('input', { bubbles: true })); } return; }   // 회사 DB 북마크로 복사한 글 → DB 고객 가져오기 (2026-11-20 하나로 통합)
+    if (t && /\[AFG-DB\]/.test(t)) { dbFill(t); return; }   // 회사 DB 북마크로 복사한 글 → DB 고객 가져오기 (2026-11-20 하나로 통합)
     if (t && POL.isNote(t)) { await POL.takeNote(t, { quiet: true, other: function(){ openPaste(cleanKakao(t)); } }); return; }   // 복사한 글이 보험사 알림톡이면 계약 장부로
     openPaste(t && (parsePeople(t).length || parseLoose(t).length) ? cleanKakao(t) : '');
   }
@@ -19529,7 +19573,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   var FIND_KW = { '#impBtn': '가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
     '#connBtn': '구글 드라이브 동기화 위치 마이크 알림 AI 키 지도 권한 캘린더 통화 자동 정리 녹음 연결', '.sfoot [data-act="ntSet"]': '알림 푸시 생일 갱신 소식', '[data-sync="signout"]': '로그아웃 계정 로그인 구글', '#themeBtn': '다크 라이트 어두운 밝은 테마 화면 색 모드 블랙 화이트 검정 검은 흰색 하얀 까만 가시성 눈부심 야간', '#fullBtn': '전체 화면 풀스크린 태스크바 내비게이션 뒤로가기 홈 단추 숨기기 폴드 게임', '#keysBtn': '키보드 단축키', '#apkBtn': '앱 설치 업데이트 버전 APK 안드로이드 휴대폰', '#bkOut': '백업 저장 내보내기 파일', '#bkIn': '복원 불러오기 백업 파일', '#sample': '예시 샘플 데모 가상', '#lockBtn': '잠금 비밀번호 잠그기', '#privBtn': '개인정보 동의 통계 약관 방침',
     '#admBtn': 'OTP 입장 코드 사용자 발급 정지 관리자', '#annBtn': '공지 공지사항 알림 전체 팀원 모두 안내 방송', '#bioBtn': '지문 얼굴 생체 인증 페이스 아이디 바이오 잠금 해제 비밀번호 없이', '#pnBtn': '패치노트 업데이트 새 기능 새로운 기능 변경 사항 추가 기능 뭐가 바뀌었','#cuBtn': '액션콜 사용 현황 통계 팀원 누가 몇 분 통화 시간 요금 한도 회사 연결 AI 전화', '#teamSetBtn': '팀 서버 앱스 스크립트 코드 업데이트', '[data-nx="setup"]': 'NHC 본사 보장분석부서 연결',
-    'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
+    'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사 회사DB 연동 동기화 북마크 휴대폰 폰', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
     'v:chan': '채널 DB 지인 소개 표 고객관리', 'v:db': 'AFG DB 디비 회사 배분 인수상태 업체승인 AS 반려 DB 사이트 목록 리스트 녹취 듣기', 'v:dbreq': 'DB 신청 신청하기 신청현황 디비 수량 당월 익월 배분 자동배분','v:tree': '알마인드 마인드맵 소개 트리', 'v:pol': '증권 전달 수납 계약 장부 보유계약 미납 연체 최종납입 보험료 실효 실효관리 부활 수금', 'v:sel': '여러 명 선택 한꺼번에 일괄', 'v:dense': '간단히 자세히 줄 간격 촘촘 목록 모양' };
   function finderItems(){
     var D = sheetDefs(), L = [], add = function(id, ic, t, s, g, run, tab){ L.push({ id: id, ic: ic, t: t, s: s || '', g: g, kw: FIND_KW[id.replace(/^px:/, '')] || '', run: run, tab: tab }); };
@@ -22203,7 +22247,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var vcf = fs.filter(function(f){ return /\.(vcf|vcard)$/i.test(f.name || '') || /vcard/i.test(f.type || ''); });
     if (vcf.length) { window.__sharedFiles = fs.filter(function(f){ return vcf.indexOf(f) < 0; }); peopleFiles(vcf); return; }
     if (ics.length) { window.__sharedFiles = fs.filter(function(f){ return ics.indexOf(f) < 0; }); Promise.all(ics.map(function(f){ return f.text(); })).then(async function(a){ var ev = [].concat.apply([], a.map(icsParse)); closeDlg(); await planLoad(); openCalImport('', ev); }); return; }
-    if (txt.length) { window.__sharedFiles = fs.filter(function(f){ return txt.indexOf(f) < 0; }); Promise.all(txt.map(function(f){ return f.text(); })).then(async function(a){ var j = a.join('\n\n'); closeDlg(); if (/BEGIN:VCARD/i.test(j)) { var vl = vcfParse(j); if (vl.length) { openPaste('', null, null, vl); return; } } if (/BEGIN:VEVENT/.test(j)) { await planLoad(); openCalImport('', icsParse(j)); return; } if (POL.isNote(j)) { /* 📩 보험사 알림톡(증권번호·보험료) → 계약 장부 (2026-11-17) */ await POL.takeNote(j, { quiet: true, name: txt[0].name || '', other: function(){ var w = shareWho(j); if (w) openShareNote(w, j); else openPaste(cleanKakao(j)); } }); return; } if (j.length < 600 && ciRaw(j.replace(/\n/g, ' '))) { await planLoad(); openCalImport(j); return; } var who = shareWho(j); if (who) { openShareNote(who, j); return; } openPaste(cleanKakao(j)); }); return; }
+    if (txt.length) { window.__sharedFiles = fs.filter(function(f){ return txt.indexOf(f) < 0; }); Promise.all(txt.map(function(f){ return f.text(); })).then(async function(a){ var j = a.join('\n\n'); closeDlg(); if (/\[AFG-DB\]/.test(j)) { dbFill(j); return; } /* 📱 회사 DB 북마크의 [📤 AOB9로 보내기] (2026-12-03) */ if (/BEGIN:VCARD/i.test(j)) { var vl = vcfParse(j); if (vl.length) { openPaste('', null, null, vl); return; } } if (/BEGIN:VEVENT/.test(j)) { await planLoad(); openCalImport('', icsParse(j)); return; } if (POL.isNote(j)) { /* 📩 보험사 알림톡(증권번호·보험료) → 계약 장부 (2026-11-17) */ await POL.takeNote(j, { quiet: true, name: txt[0].name || '', other: function(){ var w = shareWho(j); if (w) openShareNote(w, j); else openPaste(cleanKakao(j)); } }); return; } if (j.length < 600 && ciRaw(j.replace(/\n/g, ' '))) { await planLoad(); openCalImport(j); return; } var who = shareWho(j); if (who) { openShareNote(who, j); return; } openPaste(cleanKakao(j)); }); return; }
     // 📩 카톡 '대화 내용 내보내기'를 압축 파일(.zip)로 받은 경우: 안의 .txt가 보험사 알림톡이면 계약 장부로 (2026-11-17) · 아니면 아래 흐름 그대로
     var kz = fs.filter(function(f){ return /\.zip$/i.test(f.name || '') && /kakao|카카오|talk/i.test(f.name || '') && !f._nk; });
     if (kz.length) { kz.forEach(function(f){ try { f._nk = 1; } catch(e){} }); POL.noteFiles(kz, { quiet: true }).then(function(hit){ if (hit) window.__sharedFiles = fs.filter(function(f){ return kz.indexOf(f) < 0; }); else sharedIn(); }, function(){ sharedIn(); }); return; }
@@ -22977,6 +23021,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="5c05bffefaee";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="5210b989be29";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>

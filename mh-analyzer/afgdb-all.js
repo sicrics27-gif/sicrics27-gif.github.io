@@ -7,6 +7,19 @@
 (async function () {
   if (window.__aobRun) { alert('이미 담는 중입니다. 오른쪽 위 상자를 보세요.'); return; }
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  // 📱 2026-12-03 대표님: "회사 DB 연동 폰으로도" — 휴대폰 크롬에서도 같은 북마크로 담고, 끝나면 [📤 AOB9로 보내기](공유)로 앱에 바로 넣는다
+  var MOB = /Android|iPhone|iPad/i.test(navigator.userAgent || '') || (window.matchMedia && matchMedia('(pointer:coarse)').matches && innerWidth < 900);
+  var NARROW = innerWidth < 760;
+  var FNAME = 'AOB9-회사DB.txt';
+  function canShareFile(txt) { try { var f = new File([txt], FNAME, { type: 'text/plain' }); return navigator.canShare && navigator.canShare({ files: [f] }) ? f : null; } catch (e) { return null; } }
+  // 공유 창 → AOB9 고르기 → 앱이 '회사 DB 고객 가져오기' 창을 열어 미리 채움 (글은 이 휴대폰 안에서 앱으로만 간다)
+  function shareOut(txt) {
+    var f = canShareFile(txt);
+    if (f) return navigator.share({ files: [f], title: 'AOB9 회사 DB' });
+    if (navigator.share && txt.length < 190000) return navigator.share({ text: txt, title: 'AOB9 회사 DB' });
+    return Promise.reject(new Error('no-share'));
+  }
+  var shareBtn = function (id) { return MOB && navigator.share ? '<button id="' + id + '" style="font-size:17px;font-weight:800;padding:12px 18px;border:0;border-radius:12px;background:#FEE500;color:#191919;cursor:pointer;width:100%;margin-top:6px">📤 AOB9로 보내기</button><div style="font-size:12px;color:#5b6472;margin-top:4px">누르면 뜨는 공유 창에서 <b>AOB9</b>를 고르면 가져오기 창이 바로 열립니다</div>' : ''; };
   var PH = /^01[016789][-*\d]{8,11}$/;
   function phoneEl() { return [].slice.call(document.querySelectorAll('input')).find(function (e) { return PH.test(String(e.value || '').replace(/\s/g, '')); }); }
   function nameVal() { var e = [].slice.call(document.querySelectorAll('input')).find(function (x) { return /^[가-힣]{2,5}$/.test(String(x.value || '').trim()); }); return e ? e.value.trim() : ''; }
@@ -113,6 +126,16 @@
     var dup = bag.b.some(function (x) { return x.k === g.k; }); if (!dup) bag.b.push(g); bag.t = Date.now();
     try { localStorage.setItem(K, JSON.stringify(bag)); } catch (e) {}
     var out1 = bag.b.map(function (x) { return x.v; }).join('\n[END]\n');
+    if (MOB && navigator.share) {   // 휴대폰: 알림창 대신 작은 상자 + [📤 AOB9로 보내기]
+      var mb1 = document.createElement('div');
+      mb1.style.cssText = 'position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;background:#fff;color:#172033;border:2px solid #2F6BFF;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;font:15px/1.6 system-ui,sans-serif';
+      mb1.innerHTML = '<b>' + (dup ? '이미 담은 고객입니다' : '담았습니다') + '</b> · 지금까지 ' + bag.b.length + '명<br><span style="font-size:13px;color:#5b6472">목록 화면에서 누르면 모든 리스트를 한 번에 담습니다</span>' + shareBtn('aobSh1') + '<button id="aobX1" style="margin-top:8px">닫기</button>';
+      document.body.appendChild(mb1);
+      document.getElementById('aobX1').onclick = function () { mb1.remove(); };
+      document.getElementById('aobSh1').onclick = function () { shareOut(out1).then(function () { mb1.remove(); }, function (e) { if (!e || e.name !== 'AbortError') copy(out1, function (ok) { if (!ok) prompt('아래 글을 전체 복사하세요', out1); else alert('공유가 안 돼 복사했습니다 · AOB9 → 회사 DB 고객 가져오기 → 붙여넣기'); }); }); };
+      copy(out1, function () {});
+      return;
+    }
     copy(out1, function (ok) { if (ok) alert((dup ? '이미 담은 고객입니다.\n' : '담았습니다.\n') + '지금까지 ' + bag.b.length + '명 복사됨\n\nAOB9 → 회사 DB 고객 가져오기 → 붙여넣기\n(목록 화면에서 누르면 한 번에 전부 담깁니다)'); else prompt('아래 글을 전체 복사하세요', out1); });
     return;
   }
@@ -120,7 +143,7 @@
   // ── 목록 화면: 전부
   window.__aobRun = 1;
   var box = document.createElement('div');
-  box.style.cssText = 'position:fixed;top:14px;right:14px;z-index:2147483647;width:300px;background:#fff;color:#172033;border:2px solid #2F6BFF;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px;font:14px/1.6 system-ui,"Malgun Gothic",sans-serif';
+  box.style.cssText = (NARROW ? 'position:fixed;top:8px;left:8px;right:8px;' : 'position:fixed;top:14px;right:14px;width:300px;') + 'z-index:2147483647;max-height:80vh;overflow:auto;background:#fff;color:#172033;border:2px solid #2F6BFF;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px;font:14px/1.6 system-ui,"Malgun Gothic",sans-serif';
   document.body.appendChild(box);
   var stop = false;
   var say = function (h) { box.innerHTML = '<b style="font-size:15px">AOB로 복사 · 한 번에 담기</b><div style="margin-top:6px">' + h + '</div>'; };
@@ -139,18 +162,32 @@
   }
   var out = [], seen = {}, nMask = 0, nFail = 0, P = 1, total = 0, prevName = '', menuNow = '';
   // 2026-11-19 대표님: "30명이 전부가 아닐텐데" — 보장리스트Ⅰ·Ⅱ·실버·달러… 왼쪽 메뉴의 모든 '리스트'를 차례로 돈다
-  var menuBtns = function () { return [].slice.call(document.querySelectorAll('button')).filter(function (b) { return b.getBoundingClientRect().left < 300 && /리스트/.test(b.innerText || '') && !/쿠폰/.test(b.innerText || ''); }); };
-  var menus = menuBtns().map(function (b) { return b.innerText.trim(); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+  var sideRe = function (b, re) { return re.test((b.innerText || '').trim()); };
+  // PC: 화면 왼쪽(300px 안)의 메뉴 단추 — 예전 그대로
+  var leftBtns = function (re) { return [].slice.call(document.querySelectorAll('button')).filter(function (b) { return b.getBoundingClientRect().left < 300 && sideRe(b, re); }); };
+  // 📱 휴대폰: 왼쪽 메뉴가 ☰ 서랍 속에 숨어 있으면 서랍을 열고 그 안에서 찾는다
+  var drawerBtns = function (re) { return [].slice.call(document.querySelectorAll('.MuiDrawer-paper button, .MuiDrawer-paper a, .MuiDrawer-paper [role=button], nav button, nav a, aside button, aside a')).filter(function (b) { var r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && sideRe(b, re); }); };
+  async function openDrawer() {
+    var h = [].slice.call(document.querySelectorAll('button,[role=button]')).find(function (b) { var r = b.getBoundingClientRect(); return r.width > 0 && r.top < 140 && (/menu|메뉴|drawer|navigation/i.test(b.getAttribute('aria-label') || '') || b.querySelector('svg[data-testid*="Menu"]')); });
+    if (!h) return false; h.click(); await W(700); return true;
+  }
+  async function closeDrawer() { var bd = document.querySelector('.MuiBackdrop-root'); if (bd) { bd.click(); await W(400); } }
+  async function sideFind(re) { var L = leftBtns(re); if (L.length || !NARROW) return L; L = drawerBtns(re); if (L.length) return L; if (await openDrawer()) L = drawerBtns(re); return L; }
+  async function sideClick(re) { var b = (await sideFind(re))[0]; if (!b) return false; b.click(); return true; }
+  var LIST_RE = /리스트/, esc2 = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var menus = (await sideFind(LIST_RE)).map(function (b) { return b.innerText.trim(); }).filter(function (x, i, a) { return x && !/쿠폰/.test(x) && a.indexOf(x) === i; });
+  if (NARROW && menus.length) await closeDrawer();
+  var noMenu = !menus.length;
   if (!menus.length) menus = [''];
   // 상세 → 목록은 '뒤로 가기' 대신 왼쪽 메뉴를 다시 눌러 돌아온다 (뒤로 가기는 가끔 페이지를 통째로 다시 열어 담던 것이 날아감)
-  async function backTo(p) { var b = menuNow && menuBtns().find(function (x) { return x.innerText.trim() === menuNow; }); if (b) b.click(); else history.back(); await W(600); await waitList(); if (curPage() !== p) { await goPage(p); await waitList(); } }
+  async function backTo(p) { if (!(menuNow && await sideClick(new RegExp('^' + esc2(menuNow) + '$')))) history.back(); await W(600); await waitList(); if (curPage() !== p) { await goPage(p); await waitList(); } }
   // 중간에 화면이 다시 열려도 이어서 담도록 이 탭에만 잠깐 기억 (탭을 닫으면 사라짐)
   try { var SV = JSON.parse(sessionStorage.getItem('aob_all') || 'null'); if (SV && Date.now() - SV.t < 3 * 3600e3 && SV.out && SV.out.length) { out = SV.out; SV.out.forEach(function (v) { seen[v.split('\n').slice(1, 4).join('|')] = 1; }); } } catch (e) {}
   var save = function () { try { sessionStorage.setItem('aob_all', JSON.stringify({ t: Date.now(), out: out })); } catch (e) {} };
   var realRows = function () { return [].slice.call(rowsOf()).filter(function (r) { return r.children.length >= 6; }).length; };
   for (var mi = 0; mi < menus.length && !stop; mi++) {
    menuNow = menus[mi];
-   if (menuNow) { var mb = menuBtns().find(function (b) { return b.innerText.trim() === menuNow; }); if (!mb) continue; mb.click(); await W(2200); await waitList(); }
+   if (menuNow) { if (!(await sideClick(new RegExp('^' + esc2(menuNow) + '$')))) continue; await W(2200); await waitList(); }
    if (!realRows()) continue;
    P = maxPage(); prevName = '';
   for (var p = 1; p <= P && !stop; p++) {
@@ -192,7 +229,7 @@
     var rs = [].slice.call(rowsOf()).map(function (r) { return [].slice.call(r.children).map(function (td) { return (td.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 120); }); }).filter(function (r) { return r.length >= 3; });
     return { head: hd, rows: rs };
   }
-  async function openSide(re) { var b = [].slice.call(document.querySelectorAll('button')).find(function (x) { return x.getBoundingClientRect().left < 300 && re.test((x.innerText || '').trim()); }); if (!b) return false; b.click(); await W(2500); await waitList(); return true; }
+  async function openSide(re) { if (!(await sideClick(re))) { if (NARROW) await closeDrawer(); return false; } await W(2500); await waitList(); return true; }
   if (!stop) {
     try {
       say('DB 신청하기 · 신청현황 표 담는 중…');
@@ -209,14 +246,18 @@
   window.__aobRun = 0;
   var txt = out.join('\n[END]\n') + (req ? '\n[END]\n[AFG-DBREQ]\n' + JSON.stringify(req) : '');
   window.__aobStat = { done: 1, got: out.length, mask: nMask, fail: nFail, menus: menus.length };
+  // 휴대폰에서 왼쪽 리스트 메뉴를 못 찾았으면 지금 보던 리스트만 담긴 것 → 크롬 '데스크톱 사이트'로 다시 하라고 알린다
+  var tipNarrow = NARROW && noMenu ? '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#EEF3FF;font-size:13px">📱 왼쪽 리스트 메뉴를 못 찾아 <b>지금 보던 리스트만</b> 담았습니다. 모든 리스트를 담으려면 크롬 오른쪽 위 <b>⋮ → 데스크톱 사이트</b>를 켜고 다시 눌러 주세요.</div>' : '';
   var fin = function (ok) {
     say('<b>' + out.length + '명</b> 담았습니다' + (nMask ? '<br>· 번호가 가려진 고객 ' + nMask + '명(아직 통화 안 함)은 가려진 번호로 들어가고, 통화 뒤 다시 누르면 번호가 채워집니다' : '') + (nFail ? '<br>· 못 연 고객 ' + nFail + '명' : '') +
+      shareBtn('aobShare') +
       (ok ? '<br><br>✅ 클립보드에 복사됨<br>AOB9 → 고객 탭 ＋ 추가 → 회사 DB 고객 가져오기 → <b>붙여넣기</b>' : '<br><br><button id="aobCopy" style="font-size:16px;font-weight:800;padding:10px 16px;border:0;border-radius:10px;background:#2F6BFF;color:#fff;cursor:pointer">📋 AOB9로 복사</button>') +
-      stSummary() + '<br><button id="aobX" style="margin-top:8px">닫기</button>');
+      tipNarrow + stSummary() + '<br><button id="aobX" style="margin-top:8px">닫기</button>');
     var c = document.getElementById('aobCopy'); if (c) c.onclick = function () { copy(txt, function (k2) { if (k2) fin(true); else prompt('아래 글을 전체 복사하세요', txt); }); };
+    var sh = document.getElementById('aobShare'); if (sh) sh.onclick = function () { shareOut(txt).then(function () { say('<b>' + out.length + '명</b>을 AOB9로 보냈습니다 ✅<br>AOB9에서 <b>가져오기</b>를 누르면 끝입니다.' + stSummary() + '<br><button id="aobX" style="margin-top:8px">닫기</button>'); document.getElementById('aobX').onclick = function () { box.remove(); }; }, function (e) { if (e && e.name === 'AbortError') return; copy(txt, function (k2) { if (k2) fin(true); else prompt('아래 글을 전체 복사하세요', txt); }); }); };
     document.getElementById('aobX').onclick = function () { box.remove(); };
   };
-  if (!out.length) { say('담은 고객이 없습니다. 내 DB 목록 화면에서 다시 눌러 주세요.<br><button id="aobX">닫기</button>'); document.getElementById('aobX').onclick = function () { box.remove(); }; return; }
+  if (!out.length) { say('담은 고객이 없습니다. 내 DB 목록 화면에서 다시 눌러 주세요.' + (NARROW ? '<div style="margin-top:8px;font-size:13px">📱 휴대폰은 크롬 오른쪽 위 <b>⋮ → 데스크톱 사이트</b>를 켜고 다시 눌러 보세요.</div>' : '') + '<br><button id="aobX">닫기</button>'); document.getElementById('aobX').onclick = function () { box.remove(); }; return; }
   // 끝 화면(복사 단추)을 먼저 띄우고, 그다음 저절로 복사를 시도한다 — 저절로 복사가 대답 없이 멈춰도 단추는 남는다
   fin(false);
   copy(txt, function (ok) { if (ok) fin(true); });
