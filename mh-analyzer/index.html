@@ -469,7 +469,7 @@ table.cl td.inp{color:var(--red);font-weight:700}
 .ferr{color:var(--red);font-size:13px;white-space:pre-line}
 .fwarn{background:var(--amber-soft);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:13px;white-space:pre-line}
 
-@media (max-width:900px){
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
   .shell{grid-template-columns:1fr}
   .side{position:static;height:auto;min-height:100dvh}
   .shell.has-c .side{display:none}
@@ -634,7 +634,7 @@ body{font-family:var(--f-body);letter-spacing:-.005em;font-feature-settings:"tnu
 
 /* 메인 */
 .main{padding:26px 34px 56px;gap:18px;max-width:1480px}
-@media (max-width:900px){.main{padding:14px 14px 40px}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.main{padding:14px 14px 40px}}
 .btn{border-radius:10px;border-color:var(--line);background:var(--paper);box-shadow:var(--sh1);transition:border-color .15s,background .15s,color .15s}
 .btn:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
 .btn.lg{height:40px;padding:0 16px;font-size:14px}
@@ -731,7 +731,7 @@ table.cl tr.tot td.g{color:var(--gold-ink)}
 :root .kh-act .go{background:linear-gradient(135deg,#E9D3A4 0%,#C9A465 60%,#B08A4E 100%);color:#1B1408}
 .cvk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative;z-index:1}
 .cvk b{font-size:17px}
-@media (max-width:900px){.khero,.cvhero{grid-template-columns:1fr;padding:20px}.kh-num{font-size:36px}.cvk{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-side>div{flex:1;min-width:0}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.khero,.cvhero{grid-template-columns:1fr;padding:20px}.kh-num{font-size:36px}.cvk{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-side>div{flex:1;min-width:0}}
 .kgen{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--sh1)}
 .kg-l{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
 .kg-l .plan{font-size:13.5px;color:var(--ink2)}.kg-l .plan b{color:var(--ink)}
@@ -959,7 +959,7 @@ table.ht tr.grp td svg{color:var(--gold)}
 .mbox{border-radius:16px;border:0}
 .toast{border-radius:10px;background:#111827}
 
-@media (max-width:900px){.chead{padding-top:2px}.kh-side>div{padding:4px 14px}.kh-side>div:first-child,.cvk>div:nth-child(odd){border-left:0;padding-left:0}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.chead{padding-top:2px}.kh-side>div{padding:4px 14px}.kh-side>div:first-child,.cvk>div:nth-child(odd){border-left:0;padding-left:0}}
 .mono,table.t td.n,table.ht td.n,.klog time,.admbox .mono,.fc-c .mono{font-family:var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:0}
 .admbox .mono{letter-spacing:.02em;font-weight:600}
 
@@ -972,7 +972,7 @@ table.ht tr.grp td svg{color:var(--gold)}
 .side>.clist::-webkit-scrollbar{width:6px}.side>.clist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
 .side>.ssync,.side>.sclip,.side>.sfoot,.side>.slock{position:relative;z-index:1;background:var(--side)}
 @media (max-height:640px){.side{overflow:auto}.side>.clist{flex:0 0 auto;max-height:none;overflow:visible}}
-@media (max-width:900px){.side{overflow:visible}.side>.clist{flex:0 0 auto;overflow:visible;min-height:0}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.side{overflow:visible}.side>.clist{flex:0 0 auto;overflow:visible;min-height:0}}
 /* 사이드바 아래쪽을 한 줄짜리 접이식 메뉴로 */
 .smenu{border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
 .smenu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--side-mute);padding:6px 4px;border-radius:8px}
@@ -1235,7 +1235,7 @@ table.ctt .due{color:var(--red);font-weight:700}
 .sfold{position:absolute;top:2px;right:0;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--side-mute);font-size:15px;cursor:pointer;line-height:1}
 .sfold:hover{color:var(--side-ink);background:rgba(255,255,255,.07)}
 .side.dragging{transition:none;user-select:none;cursor:grabbing}
-@media (min-width:901px){
+@media (min-width:901px) and (hover:hover), (min-width:1101px){
   .shell{transition:grid-template-columns .22s ease}
   .shell.mini{grid-template-columns:68px minmax(0,1fr)}
   .shell.mini .side{padding:16px 8px;cursor:e-resize}
@@ -1255,7 +1255,7 @@ table.ctt .due{color:var(--red);font-weight:700}
   .rl-dot{width:10px;height:10px;border-radius:50%;background:#5ED39A;box-shadow:0 0 0 3px rgba(94,211,154,.2)}
   .rl-dot.run{background:var(--ocean2,#6F9BFF);animation:gpulse 1s ease-in-out infinite}.rl-dot.bad{background:#FF8A80}.rl-dot.off{background:#777;box-shadow:none}
 }
-@media (max-width:900px){.sfold{display:none}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.sfold{display:none}}
 /* ===== 만남 정보 · 카페 · DB 가져오기 ===== */
 .citem .stg.s-db{color:#F2B880}.stg2.s-db{background:rgba(242,184,128,.16);color:#D98A3D}
 .mtbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13.5px;padding:2px 0}
@@ -1310,7 +1310,7 @@ table.ctt .due{color:var(--red);font-weight:700}
 .hstep i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ocean,#2F6BFF);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
 .hstep div{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.65}.hstep span{color:var(--ink2)}
 .sexsel.ch7{flex-wrap:wrap}
-@media (max-width:900px){.bkpi.chk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.bkpi.chk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* ===== 목록 빠른 수정 ===== */
 .citem{position:relative}
 .citem .stg[data-q],.citem .chn[data-q]{cursor:pointer;border-radius:6px;transition:background .12s,box-shadow .12s}
@@ -1396,7 +1396,7 @@ table.ctt .due{color:var(--red);font-weight:700}
 @keyframes xpin{0%{opacity:0;transform:translateY(-10px) scale(.9)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.xppop{animation:none}}
 .rl.lvr b{font-size:14px;font-weight:900;color:#141414;background:linear-gradient(135deg,#E9D2A6,#C9A96A);border-radius:8px;padding:3px 7px}
-@media (max-width:900px){.ggrid{grid-template-columns:1fr}.gstrip{flex-wrap:wrap;gap:10px}.gstrip .gs-m{flex-basis:100%;order:3}.gh-k{grid-template-columns:repeat(2,auto)}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.ggrid{grid-template-columns:1fr}.gstrip{flex-wrap:wrap;gap:10px}.gstrip .gs-m{flex-basis:100%;order:3}.gh-k{grid-template-columns:repeat(2,auto)}}
 .lgbox{background:var(--paper);border:1px solid color-mix(in srgb,#C9A96A 35%,var(--line));border-radius:16px;padding:14px 16px;margin-top:14px}
 .lgbox h5{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:15px}
 .lgt{list-style:none;margin:0;padding:0}
@@ -1454,7 +1454,7 @@ table.act td{vertical-align:top}table.act td small{color:var(--mute)}table.act t
 .dli{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-top:1px dashed var(--line)}.dli span{flex:1}
 .psnap{width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0}
 .calbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-@media (max-width:900px){.pcal{grid-template-columns:1fr}.pmemo{display:none}.pcd{min-height:84px}.pi{font-size:10.5px}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.pcal{grid-template-columns:1fr}.pmemo{display:none}.pcd{min-height:84px}.pi{font-size:10.5px}}
 /* 구글 캘린더 자동 맞추기 */
 .gcbox{border:1px solid var(--line,#dfe3ea);border-radius:12px;padding:10px 12px;background:var(--soft,#f6f8fb)}
 .gch{display:flex;align-items:center;gap:8px}
@@ -1535,7 +1535,7 @@ table.act td{vertical-align:top}table.act td small{color:var(--mute)}table.act t
 .prow.today{background:color-mix(in srgb,#2F6BFF 10%,transparent);box-shadow:inset 3px 0 0 #2F6BFF}
 .pr-i{gap:4px}.pr-i .pi{font-size:13px;padding:4px 8px}.pr-i .pi em{white-space:normal}
 .pempty{color:var(--mute);font-size:12.5px;padding-top:3px}
-@media (max-width:900px){.pcal{grid-template-columns:1fr}.pttl h2{font-size:24px}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.pcal{grid-template-columns:1fr}.pttl h2{font-size:24px}}
 @media (max-width:640px){
   .plhead{flex-wrap:wrap}.plhead .pnav{margin-left:0;width:100%;justify-content:space-between}
   .ph .en{display:none}.ph .ko{display:inline}.ph{letter-spacing:0;font-size:12px;padding:10px 0 8px}
@@ -1547,7 +1547,7 @@ table.act td{vertical-align:top}table.act td small{color:var(--mute)}table.act t
   .pmore{font-size:9.5px;padding:0 3px}
   .plegend small{margin-left:0;width:100%}
 }
-@media (max-width:900px){:root[data-theme="dark"] .side{background:transparent}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){:root[data-theme="dark"] .side{background:transparent}}
 .pttl h2::before{display:none}
 .pi.c-k,.pi.c-r,.pi.c-g,.pi.c-b{color:var(--ink)}
 :root[data-theme="dark"]{background:#1b1d21}
@@ -1575,7 +1575,7 @@ table.act td{vertical-align:top}table.act td small{color:var(--mute)}table.act t
 .citem[aria-current="true"] .cav{box-shadow:0 0 0 2px #fff}
 /* 휴대폰 아래 메뉴 · + 버튼 */
 .tabbar,.fab{display:none}
-@media (max-width:900px){
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
   .shell{grid-template-columns:minmax(0,1fr)}.side{min-width:0;max-width:100vw}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
     padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(18,20,24,.88);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(255,255,255,.08)}
@@ -1611,7 +1611,7 @@ body:has(#dlg:not([hidden])) .tabbar,body:has(#dlg:not([hidden])) .fab,body:has(
 @media (max-width:420px){.msheet{grid-template-columns:1fr 1fr}}
 @media (max-width:340px){.msheet{grid-template-columns:1fr}}
 .msheet button{padding:11px 10px}
-@media (min-width:901px){.cav{width:30px;height:30px;font-size:13px}.citem{column-gap:9px;padding-left:8px}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.cav{width:30px;height:30px;font-size:13px}.citem{column-gap:9px;padding-left:8px}}
 
 /* ===== 화면 크기별 최적화 ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -1644,7 +1644,7 @@ html.narrow .ptool .btn{font-size:12px;padding:0 8px}
 html.narrow .ac-goal{font-size:24px}html.narrow .ac-f div{padding:6px 10px}html.narrow .ac-f b{font-size:17px}
 html.narrow .pcd{min-height:74px}html.narrow .pd{width:20px;height:20px;font-size:11px}
 /* 가로로 눕힌 폰(높이가 낮음): 아래 메뉴를 얇게 */
-@media (max-width:900px) and (max-height:500px){.tabbar button{height:40px;flex-direction:row;gap:6px}.tabbar svg{width:19px;height:19px}.fab{bottom:calc(58px + env(safe-area-inset-bottom))}}
+@media (max-width:900px) and (max-height:500px), (max-width:1100px) and (max-height:500px) and (pointer:coarse) and (hover:none){.tabbar button{height:40px;flex-direction:row;gap:6px}.tabbar svg{width:19px;height:19px}.fab{bottom:calc(58px + env(safe-area-inset-bottom))}}
 /* 고객 목록 줄: 상태(대기·분석완료)와 ⋯ 는 오른쪽 위에 고정 → 좁은 화면에서도 줄이 흐트러지지 않게 */
 .citem{position:relative}
 .citem .r1{padding-right:78px;flex-wrap:wrap}
@@ -1785,7 +1785,7 @@ details.pcard>summary::after{content:"▾";margin-left:auto;color:var(--mute)}de
 .bzdet{border:1px solid rgba(201,169,106,.35);border-radius:14px;background:linear-gradient(135deg,rgba(201,169,106,.12),rgba(201,169,106,.03));padding:10px 12px;margin:10px 0}
 .bzdet>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;font-weight:700}.bzdet>summary::-webkit-details-marker{display:none}.bzdet>summary b{color:#E8C77A}.bzdet>summary small{color:var(--mute);font-weight:500;font-size:12px}
 .bzdet .bzs{margin-top:10px}.bzdet .bzrow{background:rgba(255,255,255,.05)}
-@media (min-width:901px){.phonly{display:none}html.split .phonly{display:block}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.phonly{display:none}html.split .phonly{display:block}}
 .pgbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:stretch;gap:0;width:100%;margin:8px 0 10px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;text-align:left;overflow:hidden}
 .pg-c{display:flex;flex-direction:column;gap:1px;padding:8px 12px;min-width:0;border-right:1px solid var(--line)}.pg-c small{color:var(--mute);font-size:11.5px;font-weight:700;white-space:nowrap}.pg-c b{font-size:17px;line-height:1.25}.pg-c em{font-style:normal;color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg-c .pbar{min-width:0}
 .pgbox>i{align-self:center;padding:0 10px;font-style:normal;color:var(--mute)}
@@ -2011,15 +2011,15 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Consolas,monospace;padding
   .main{padding-left:32px;padding-right:32px}
   .citem .r1 .qmore{opacity:0}.citem:hover .r1 .qmore{opacity:.8}
 }
-@media (min-width:901px){.main>.chead{position:sticky;top:0;z-index:6;margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px;background:linear-gradient(180deg,rgba(14,16,22,.96),rgba(14,16,22,.88));backdrop-filter:blur(8px)}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.main>.chead{position:sticky;top:0;z-index:6;margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px;background:linear-gradient(180deg,rgba(14,16,22,.96),rgba(14,16,22,.88));backdrop-filter:blur(8px)}
 :root[data-theme="light"] .main>.chead{background:rgba(255,255,255,.94)}}
 /* 설정(톱니바퀴) · 왼쪽 메뉴 스크롤 */
 .sgear{position:absolute;top:2px;right:34px;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--side-ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .sgear svg{width:16px;height:16px}.sgear:hover{background:rgba(255,255,255,.08)}
-@media (max-width:900px){.sgear{right:0;width:36px;height:36px;top:0}.sgear svg{width:20px;height:20px}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.sgear{right:0;width:36px;height:36px;top:0}.sgear svg{width:20px;height:20px}}
 .smenu{display:none!important}
 @media (min-width:1180px){.shell:not(.mini) .side>.smenu{display:block!important}}
-@media (min-width:901px) and (max-width:1179px){.side{overflow-y:auto!important}.side>.clist{flex:1 0 300px;min-height:300px}}
+@media (min-width:901px) and (max-width:1179px) and (hover:hover), (min-width:1101px) and (max-width:1179px){.side{overflow-y:auto!important}.side>.clist{flex:1 0 300px;min-height:300px}}
 .side{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 html.split .smenu{display:none!important}
 /* OTP 요청 */
@@ -2215,7 +2215,7 @@ img,svg,a{-webkit-user-drag:none;user-drag:none}
 
 .clipbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(152px + env(safe-area-inset-bottom,0px));z-index:75;width:min(640px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:var(--paper);border:1px solid rgba(79,125,255,.55);box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:14px}
 .clipbar span{flex:1;line-height:1.4}.clipbar .x{border:0;background:none;color:var(--mute);font-size:22px;width:34px;height:34px;cursor:pointer}
-@media (min-width:901px){.clipbar{bottom:24px}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.clipbar{bottom:24px}}
 
 /* 휴대폰 위쪽 시계·카메라 자리와 겹치지 않게 */
 .shell{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
@@ -2383,10 +2383,10 @@ html:has(.modal:not([hidden])),html:has(.modal:not([hidden])) body{overflow:hidd
 .tmx-pop .mpp{padding-right:30px}
 :root[data-theme="light"] .tmx-pop{background:#fff;color:#111;border-color:#dde2ea}
 #tmSrc{font-weight:800}
-@media (min-width:901px){.tmx-pop{left:auto;right:64px;width:320px}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.tmx-pop{left:auto;right:64px;width:320px}}
 
 /* 맨 위 톱니바퀴 · 메뉴 접기 버튼이 위로 튀어나오지 않게 AOB 9 글자와 한 줄로 (2026-11-01) */
-@media (min-width:901px){.sbrand .sgear,.sbrand .sfold{top:4px;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.04)}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.sbrand .sgear,.sbrand .sfold{top:4px;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.04)}}
 @media (min-width:1180px){.shell:not(.mini) .sbrand{display:flex;flex-direction:row;align-items:center;min-height:30px}
   .shell:not(.mini) .sbrand .sgear,.shell:not(.mini) .sbrand .sfold{top:calc(50% + 9px);transform:translateY(-50%)}
   .shell:not(.mini) .sbrand .sfold{right:12px}.shell:not(.mini) .sbrand .sgear{right:48px}}
@@ -2419,13 +2419,13 @@ html .shell .side>.smenu,html .shell:not(.mini) .side>.smenu,html.split .shell .
 .sbrand{padding-left:46px!important;position:relative}
 .sbrand .sgear{left:6px!important;right:auto!important}
 @media (min-width:1180px){.shell:not(.mini) .sbrand{padding-left:56px!important}.shell:not(.mini) .sbrand .sgear{left:14px!important}}
-@media (max-width:900px){.sbrand .sgear{left:0!important;top:2px!important}.sbrand{padding-left:46px!important}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.sbrand .sgear{left:0!important;top:2px!important}.sbrand{padding-left:46px!important}}
 /* ☰ 메뉴 = 화면 오른쪽 위 */
 .topmenu{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:60;width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(24,27,36,.88);color:#eef1f6;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .topmenu svg{width:22px;height:22px}.topmenu:hover{background:rgba(40,45,60,.95)}
 :root[data-theme="light"] .topmenu{background:rgba(255,255,255,.92);color:#1b2030;border-color:#dde2ea}
-@media (min-width:901px){.main{padding-right:76px!important}.main>.chead{margin-right:-76px!important;padding-right:76px!important}}
-@media (max-width:900px){.topmenu{top:calc(env(safe-area-inset-top) + 10px);right:12px;width:40px;height:40px}.shell.has-c~.topmenu,.mdl-on .topmenu{display:none}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.main{padding-right:76px!important}.main>.chead{margin-right:-76px!important;padding-right:76px!important}}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.topmenu{top:calc(env(safe-area-inset-top) + 10px);right:12px;width:40px;height:40px}.shell.has-c~.topmenu,.mdl-on .topmenu{display:none}}
 .mdl-on .topmenu{display:none}
 .shs{margin:0 0 6px}.shs .gst{border-radius:12px}
 .shv{font-size:11.5px;margin-right:8px;align-self:center}
@@ -2446,7 +2446,7 @@ html .shell .side>.smenu,html .shell:not(.mini) .side>.smenu,html.split .shell .
 .lv.warn{color:#C2410C}
 /* 휴대폰: 위 메뉴 숨기기 */
 .stopbar{display:none}
-@media (max-width:900px){
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
   .shell.tophide .side>.sbrand,.shell.tophide .side>.gchip,.shell.tophide .side>#newCust,.shell.tophide .side>.snav{display:none!important}
   .shell.tophide .side{padding-top:12px}
 }
@@ -2642,7 +2642,7 @@ body.rc-on .fbbtn,body.rc-on .tabbar,body.rc-on .fab,body.rc-on .topmenu{display
   :root[data-theme="light"] .pcmenu button:hover{background:rgba(0,0,0,.06)}
 }
 /* 중간 폭(노트북 화면 배율 125~150%): 전화·고객관리·싯플랜·지도·메뉴를 맨 위 한 줄로 → 고객이 많아도 아래로 밀려 가려지지 않음 */
-@media (min-width:901px) and (max-width:1179px){
+@media (min-width:901px) and (max-width:1179px) and (hover:hover), (min-width:1101px) and (max-width:1179px){
   html:not(.split) .shell:not(.mini) .side>.sbrand{order:-5}
   html:not(.split) .shell:not(.mini) .side>.gchip{order:-4}
   html:not(.split) .shell:not(.mini) .side>#newCust{order:-3}
@@ -3141,7 +3141,7 @@ tr.pol-g .pb{height:26px;font-size:12px;margin-left:auto}
 /* ===== 2026-11-17 🔍 통합 검색 · 🧭 진행 현황 · 빠른 거르기 · 고객 줄 간단히 (대표님 요청) ===== */
 /* 🔍 단추: 휴대폰 = ☰ 바로 왼쪽 · PC = ☰ 바로 아래(본문 오른쪽 여백 안) */
 .topmenu.topfind{right:60px}
-@media (min-width:901px){.topmenu.topfind{right:14px;top:calc(env(safe-area-inset-top) + 62px)}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.topmenu.topfind{right:14px;top:calc(env(safe-area-inset-top) + 62px)}}
 /* 검색 창: 글자판이 올라와도 결과가 보이게 화면 위쪽에 붙임 */
 .modal:has(>.mbox.fnd){align-items:flex-start}
 .mbox.fnd{width:min(620px,100%);padding:12px;gap:6px;overflow:hidden}
@@ -3628,7 +3628,7 @@ html.split.is-pc body .fbbtn{bottom:calc(76px + var(--pccut,0px))}   /* PC 창�
   :root[data-theme="light"] .side .pcmenu .pmh{color:var(--side-mute,#5F6878)}
   :root[data-theme="light"] .side .pcmenu button{color:var(--side-ink);background-color:transparent;background-image:initial;border-color:currentcolor}
 }
-@media (min-width: 901px){
+@media (min-width: 901px) and (hover:hover), (min-width:1101px){
   :root[data-theme="light"] .side .rl-brand{color:#111827;background-color:rgba(255,255,255,0.85);background-image:initial;border-color:currentcolor}
   :root[data-theme="light"] .side .rl-brand b{color:var(--ocean2,#0048EB)}
   :root[data-theme="light"] .side .rl{color:var(--side-ink);background-color:rgba(255,255,255,0.8);background-image:initial;border-color:currentcolor}
@@ -3923,7 +3923,7 @@ i.kdx.more[data-kdxmore]{cursor:pointer;color:var(--accent,#2f6fed);border-style
 .ppane.pwork{display:block}
 #ptabAt{position:absolute;width:0;height:0}
 .flowbar:has(+ #ptabAt){margin-bottom:0}
-@media (min-width:901px){.main .ptabs{top:var(--chead-h,0px)}}
+@media (min-width:901px) and (hover:hover), (min-width:1101px){.main .ptabs{top:var(--chead-h,0px)}}
 
 /* ============================================================
    2026-11-25 화면 정리 2번 + 디자인 다듬기 (대표님: "UI 위치·기능 추천해서 고쳐 주고, 조금 더 세련되게 · 가시성은 좋게")
@@ -3958,7 +3958,7 @@ i.kdx.more[data-kdxmore]{cursor:pointer;color:var(--accent,#2f6fed);border-style
 .side .clist>.cgrp{margin:8px 0 2px;padding:6px 12px 5px}
 .side .clist>.lsort+.cgrp,.side .clist>.polb+.cgrp{margin-top:6px}
 /* ③ 휴대폰·폴드 첫 화면 위쪽: 레벨 띠를 따로 한 줄 쓰지 않고 이름 아래 작은 띠로 (회사 이름 줄 자리) · 폴드 두 칸은 오른쪽 첫 화면과 ＋ 추가에 같은 것이 있는 '신규 고객 등록' 큰 단추를 뺌 */
-@media (max-width:900px){
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
   .side>.sbrand:has(+ .gchip:not([hidden])) small{display:none}
   .side>.sbrand:has(+ .gchip:not([hidden])){padding-bottom:40px!important}
   .side>.sbrand+.gchip{align-self:flex-start;width:auto;max-width:calc(100% - 52px);margin:-48px 0 0 46px;padding:3px 12px 3px 4px;border-radius:999px;gap:8px;min-height:28px}
@@ -3967,8 +3967,8 @@ i.kdx.more[data-kdxmore]{cursor:pointer;color:var(--accent,#2f6fed);border-style
   .side>.sbrand+.gchip .gc-t b{font-size:13px}
   .side>.sbrand+.gchip .gc-t i{width:56px;flex:none}
 }
-html.split .side>#newCust{display:none}
-@media (max-width:900px){.side>#newCust{display:none}}       /* 좁은 창(두 칸)도 같음 — 휴대폰은 원래 없음 */
+html.split .side>#newCust{display:none!important}   /* 앞쪽 'html.split #newCust{flex!important}'보다 이기게 (2026-12-04 · 두 칸에서 큰 단추가 계속 보였음) */
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){.side>#newCust{display:none}}       /* 좁은 창(두 칸)도 같음 — 휴대폰은 원래 없음 */
 /* ④ 어두운 화면: 배경 로고가 글자 뒤에서 밝게 비쳐 읽기 어렵던 것 → 은은하게 눌러 주고, 고객 줄에는 옅은 카드 바탕(밝은 화면의 흰 카드와 같은 구조) */
 :root[data-theme="dark"] body{background:linear-gradient(rgba(20,22,26,.6),rgba(20,22,26,.6)),#17191d url(lib/bg-main.jpg) center/cover fixed no-repeat}
 :root[data-theme="dark"] .side .citem{background-color:rgba(255,255,255,.04)}
@@ -8101,6 +8101,28 @@ function HealthUI(root, H) {
     } catch (e) { if (fileId && e.code === 'NOT_FOUND') return upload(null, name, props, body); throw e; }
   }
   async function download(fileId) { return (await api(DRIVE + '/' + fileId + '?alt=media')).text(); }
+  // 🧹 구글 저장공간 (2026-12-04 대표님 캡처: '구글 오류 403 storageQuotaExceeded')
+  //   고객 파일은 한 사람에 하나를 덮어쓰는데, 구글은 덮어쓴 예전 판(revision)을 30일까지 남기고 그 크기도 저장공간에 센다
+  //   → 병력 PDF가 든 고객은 단계·병명 칩만 바뀌어도 통째로 다시 올라가 예전 판이 쌓인다. 앱 전용 숨김 폴더의 우리 파일 예전 판만 지운다(다른 파일은 못 보고 안 건드림).
+  async function revsOf(fileId) { var j = await (await api(DRIVE + '/' + fileId + '/revisions?pageSize=200&fields=revisions(id,size,keepForever)')).json(); return j.revisions || []; }
+  async function pruneOne(fileId) {
+    var rv = await revsOf(fileId), freed = 0, n = 0;
+    for (var i = 0; i < rv.length - 1; i++) { try { await api(DRIVE + '/' + fileId + '/revisions/' + rv[i].id, { method: 'DELETE' }); freed += +(rv[i].size || 0); n++; } catch (e) { if (e.code === 'NEED_LOGIN' || e.code === 'OFFLINE') throw e; } }
+    return { freed: freed, n: n };
+  }
+  async function usage(deep) {
+    var q = null; try { q = (await (await api('https://www.googleapis.com/drive/v3/about?fields=storageQuota')).json()).storageQuota || null; } catch (e) { if (e.code === 'NEED_LOGIN' || e.code === 'OFFLINE') throw e; }
+    var files = [], page = '';
+    do { var r = await api(DRIVE + '?spaces=appDataFolder&pageSize=1000&fields=nextPageToken,files(id,name,size)' + (page ? '&pageToken=' + encodeURIComponent(page) : '')); var j = await r.json(); files = files.concat(j.files || []); page = j.nextPageToken || ''; } while (page);
+    var cur = files.reduce(function (a, f) { return a + (+f.size || 0); }, 0), old = 0, oldN = 0;
+    if (deep) { var big = files.filter(function (f) { return +f.size > 0; }); for (var i = 0; i < big.length; i++) { try { var rv = await revsOf(big[i].id); rv.slice(0, -1).forEach(function (x) { old += +(x.size || 0); oldN++; }); } catch (e) { if (e.code === 'NEED_LOGIN' || e.code === 'OFFLINE') throw e; } } }
+    return { limit: q ? +q.limit || 0 : 0, used: q ? +q.usage || 0 : 0, drive: q ? +q.usageInDrive || 0 : 0, trash: q ? +q.usageInDriveTrash || 0 : 0, aob: cur, files: files.length, old: old, oldN: oldN };
+  }
+  async function prune(onProg) {
+    var files = await listFiles(), freed = 0, n = 0;
+    for (var i = 0; i < files.length; i++) { var r = await pruneOne(files[i].id); freed += r.freed; n += r.n; if (onProg) onProg(i + 1, files.length, freed); }
+    return { freed: freed, n: n, files: files.length };
+  }
 
   // ---------- 동기화 ----------
   var running = null, listeners = [];
@@ -8163,9 +8185,10 @@ function HealthUI(root, H) {
               x = (await Store.rawAll()).find(function (y) { return y.id === x.id; }) || x; } catch (e) { }
           }
           if (x.updated > rup) {
-            var d = x.deleted ? null : await Store.rawData(x.id);
-            await upload(rf ? rf.id : null, 'c_' + x.id + '.json', { u: String(x.updated) }, JSON.stringify({ h: x.head, d: d || null }));
+            var d = x.deleted ? null : await Store.rawData(x.id), body = JSON.stringify({ h: x.head, d: d || null });
+            await upload(rf ? rf.id : null, 'c_' + x.id + '.json', { u: String(x.updated) }, body);
             last[x.id] = x.updated; up++;
+            if (rf && body.length > 200000) pruneOne(rf.id).catch(function () { });   // 큰 파일(병력 PDF 등)을 덮어썼으면 예전 판을 바로 지움 — 저장공간이 쌓이지 않게
           }
         }); });
         await pool(ups, 5);
@@ -8175,6 +8198,12 @@ function HealthUI(root, H) {
         emit(res); return res;
       } catch (e) {
         var r2 = e && e.code === 'NEED_LOGIN' ? { status: 'needLogin' } : (e && e.code === 'OFFLINE' || e instanceof TypeError || !navigator.onLine) ? { status: 'offline' } : { status: 'error', code: e && e.code || '', project: e && e.project || '', message: e && e.message || String(e) };
+        if (r2.status === 'error' && /storageQuotaExceeded|quota has been exceeded/i.test(r2.message)) {
+          r2.code = 'QUOTA';
+          // 가득 찼으면 우리 파일의 예전 판부터 한 번 정리하고 다시 시도 (1시간에 한 번)
+          var lp = +(ss('mhs_prune') || 0);
+          if (Date.now() - lp > 3600000) { ss('mhs_prune', Date.now()); prune().then(function (p) { state.pruned = p; save(); if (p.freed > 0 && Store.isOpen()) setTimeout(run, 2000); }).catch(function () { }); }
+        }
         state.lastErr = r2.message || r2.status; state.lastErrAt = Date.now(); save();
         if (r2.status !== 'needLogin') { clearTimeout(t); t = setTimeout(function () { if (Store.isOpen()) run(); }, r2.status === 'offline' ? 15000 : 45000); }
         emit(r2); return r2;
@@ -8226,9 +8255,9 @@ function HealthUI(root, H) {
   root.Sync = { userEmail: userEmail, loginForEmail: loginForEmail,
     cfg: CFG, supported: supported, isOn: function () { return !!state.on; }, last: function () { return state.last; },
     isDesktop: IS_DESKTOP, isNative: !!NAT, connect: connect, disconnect: disconnect, warm: warm, run: run, soon: soon,
-    loginWeb: loginWeb, on: function (f) { listeners.push(f); }, remoteVault: remoteVault, account: account, hasToken: hasToken, autoRefresh: autoRefresh, useRedirect: useRedirect,
+    loginWeb: loginWeb, on: function (f) { listeners.push(f); }, _emit: emit, remoteVault: remoteVault, account: account, hasToken: hasToken, autoRefresh: autoRefresh, useRedirect: useRedirect,
     authResult: function () { var r = authResult; return r; }, redirectUri: redirectUri,
-    calLogin: calLogin, calOn: calOn, gapi: gapi, drvLogin: drvLogin, drvOn: drvOn, dapi: dapi,
+    calLogin: calLogin, calOn: calOn, gapi: gapi, drvLogin: drvLogin, drvOn: drvOn, dapi: dapi, usage: usage, prune: prune,
     token: token // 팀 서버 본인 확인용 (보험사 연락처 팀 공유 · 2026-11-04)
   };
 })(this);
@@ -11017,6 +11046,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 69, d: '2026-12-04', ic: '📱', t: '폴드 와이드도 폴드8처럼: 두 칸 + 아래 메뉴 줄', s: "화면이 조금 더 넓은 폴드(와이드)를 펼치면 PC 화면처럼 나오던 것을, 폴드8처럼 왼쪽 고객 목록 · 오른쪽 고객 화면 두 칸에 아래 메뉴 줄(싯플랜·고객·전화·지도·메뉴)로 보여 줍니다. 마우스를 쓰는 PC는 그대로입니다.", w: '폴드를 펼치면 자동' },
+    { id: 68, d: '2026-12-04', ic: '🧹', t: '구글 저장공간이 가득 찼을 때: 원인 숫자 · AOB9 예전 판 정리', s: "'구글 오류 403 (storageQuotaExceeded)'가 나면 이유 화면에 구글 계정 전체 사용량과 그중 AOB9가 차지하는 양(지금 자료 · 예전 판)을 숫자로 보여 줍니다. [🧹 AOB9 예전 판 정리]는 AOB9가 남긴 옛 복사본만 지웁니다(지금 자료·메일·사진은 그대로). 가득 차면 앱이 한 번 스스로 정리하고 다시 올리고, 큰 고객 자료를 고칠 때마다 예전 판을 바로 지워 다시 쌓이지 않게 했습니다. 고객 자료는 이 기기에는 그대로 저장돼 있습니다.", w: '⚙ 환경설정 → 🔗 연결 · 권한 → 구글 줄 [이유 보기]' },
     { id: 67, d: '2026-12-04', ic: '📋', t: '"1.성명 : … 2.주민번호 : …" 번호 붙은 인적 양식도 바로 등록', s: "번호를 붙인 인적 양식(1.성명 · 2.주민번호 · 3.휴대폰번호 · 4.통신사 · 5.주소 · 6.직업 · 7.신장/체중)을 붙여 넣으면 이름·성별·생년월일을 찾고, 통신사·주소·직업·키/몸무게는 등록 요청서 칸에 바로 들어갑니다. 메모에 '4. lg' 같은 글이 남지 않습니다.", w: '고객 탭 ＋ 추가 → 📋 붙여넣기' },
     { id: 67, d: '2026-12-04', ic: '🛡', t: '녹음 받아쓰기 전 고객 동의 확인 · 병력 결과 "참고용" 안내', s: "상담 녹음을 글로 바꾸는 기능은 녹음 파일이 외부 업체(리턴제로·OpenAI)로 갑니다. 그래서 이 기기에서 처음 쓸 때 '고객 동의를 받은 녹음만 쓰겠습니까?'를 한 번 묻습니다. [취소]를 누르면 아무것도 보내지 않습니다. 녹음하기 전에 고객에게 녹음과 외부 전송 동의를 꼭 받아 주세요. 병력파악 판정·진료이력·청구·건강 화면 위에는 '참고용 결과 — 최종 판단은 보험사' 안내가 나오고, '진단명 파악 불가'는 '진단명 없는 방문'으로 이름이 바뀌었습니다.", w: '고객 화면 → 상담 기록 → 녹음 / 고객 화면 → 병력파악 탭' },
     { id: 66, d: '2026-12-03', ic: '✨', t: '내 명함이 고급스럽게 · 세로 온라인 명함', s: "명함 그림을 짙은 바탕 + 금색 선 디자인으로 바꿨습니다. 모양은 세 가지: ✨ 가로 고급(문자에 붙이기 좋은 크기) · 📱 세로 온라인(휴대폰 화면에 꽉 차게) · 기본(예전 모양). 색에 블랙도 추가됐습니다. 직접 넣은 자격증은 금색 배지로 나옵니다.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 모양 · 색' },
@@ -15148,7 +15179,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 휴대폰: 목록 위쪽 메뉴(브랜드·레벨·신규 등록·바로가기 칸)를 위로 밀면 숨기고, 맨 위에서 아래로 당기면 다시 보임
   (function(){
     var TOP = { on: false }; try { TOP.on = localStorage.getItem('mhs_tophide') === '1'; } catch(e){}
-    var mob = function(){ return window.innerWidth <= 900; };
+    var mob = function(){ return smallW(); };
     // 버튼·안내 글 없이 밀기만으로 (2026-11-02 대표님: 펼치기/접기 버튼과 아래 안내 글 제거)
     var put = function(on){ TOP.on = !!on; var sh = $('shell'); if (!sh) return; sh.classList.toggle('tophide', TOP.on && mob()); try { localStorage.setItem('mhs_tophide', TOP.on ? '1' : '0'); } catch(e){} };
     var init = function(){ put(TOP.on); };
@@ -15164,10 +15195,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 
   // PC: 왼쪽 메뉴를 왼쪽으로 끌면 접히고(핵심 아이콘만), 오른쪽으로 끌면 펼쳐짐
   // 화면 크기별 배치: 폴드 펼침·작은 태블릿(700~900px)은 목록+내용 두 칸, 380px 이하(폴드 접힘·작은 폰)는 촘촘하게
-  function layoutMode(){ var w = window.innerWidth, r = document.documentElement; r.classList.toggle('split', w >= 700 && w <= 900); r.classList.toggle('narrow', w <= 380); }
+  // 📱 폴드 와이드(펼친 폭 900 넘는 터치 화면)도 폴드8처럼 두 칸 + 아래 메뉴 줄 (2026-12-04 대표님) — 마우스 없는 터치 화면은 1100까지 휴대폰·폴드 화면으로 봄 (style.css의 900 기준도 같이)
+  function touchOnly(){ try { return !!(window.matchMedia && matchMedia('(pointer:coarse) and (hover:none)').matches); } catch(e){ return false; } }
+  function smallW(){ var w = window.innerWidth; return w <= 900 || (w <= 1100 && touchOnly()); }
+  function layoutMode(){ var w = window.innerWidth, r = document.documentElement; r.classList.toggle('split', w >= 700 && smallW()); r.classList.toggle('narrow', w <= 380); }
   layoutMode(); window.addEventListener('resize', function(){ layoutMode(); }); window.addEventListener('orientationchange', function(){ setTimeout(layoutMode, 200); });
   var RAIL = { on: false };
-  function wideScreen(){ return window.innerWidth > 900; }
+  function wideScreen(){ return !smallW(); }
   function setRail(on, quiet){
     RAIL.on = !!on; $('shell').classList.toggle('mini', RAIL.on);
     try { localStorage.setItem('mhs_rail', RAIL.on ? '1' : '0'); } catch(e){}
@@ -15226,7 +15260,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (st.status === 'running') { cls = 'run'; line = '저장하는 중…'; }
     else if (st.status === 'needLogin') { cls = 'bad'; line = '구글 로그인이 필요합니다'; }
     else if (st.status === 'offline') { cls = 'warn'; line = st.soft ? '잠깐 연결이 불안정 · 곧 다시 맞춥니다' : '인터넷 끊김 · 연결되면 올립니다'; }
-    else if (st.status === 'error') { cls = 'bad'; line = st.code === 'API_OFF' ? '구글 드라이브 사용 설정 필요' : st.code === 'CLIENT' ? 'PC 로그인 설정 오류' : '저장 실패 · 45초 뒤 자동 재시도'; }
+    else if (st.status === 'error') { cls = 'bad'; line = st.code === 'API_OFF' ? '구글 드라이브 사용 설정 필요' : st.code === 'CLIENT' ? 'PC 로그인 설정 오류' : st.code === 'QUOTA' ? '구글 저장공간이 가득 참 · 이 기기에는 저장됨' : '저장 실패 · 45초 뒤 자동 재시도'; }
     else line = Sync.last() ? '구글에 저장됨 · ' + timeTxt(Sync.last()) : '구글과 맞추는 중…';
     box.innerHTML = '<div class="gst ' + cls + '"><i></i><span><b>' + line + '</b><small>' + esc(Sync.account() || '') + '</small></span>' +
       (st.status === 'needLogin' ? '<button type="button" data-sync="login">로그인</button>' : st.status === 'error' ? '<button type="button" data-sync="why">이유</button>' : '<button type="button" data-sync="now"' + (st.status === 'running' ? ' disabled' : '') + ' title="지금 맞추기">↻</button>') + '</div>';
@@ -15235,10 +15269,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var st = syncSt || {}, fix = '';
     if (st.code === 'API_OFF') fix = '<div class="fwarn"><b>원인: 구글 클라우드 프로젝트에서 "Google Drive API"가 꺼져 있습니다.</b><br>PC 크롬에서 아래 단추를 눌러 열리는 화면의 파란 <b>사용(Enable)</b> 단추를 한 번 누르면 됩니다. (동기화를 처음 만들 때 쓴 프로젝트가 선택돼 있는지 확인) 1~2분 뒤 ↻를 누르세요.</div><div class="mrow" style="justify-content:flex-start"><button class="go" type="button" id="seOpen">구글 드라이브 API 켜는 화면 열기</button></div>';
     else if (st.code === 'CLIENT') fix = '<div class="fwarn">PC 프로그램의 구글 로그인 설정(클라이언트 비밀값)이 맞지 않습니다. 이 화면을 캡처해서 보내 주세요.</div>';
+    else if (st.code === 'QUOTA' || /storageQuotaExceeded/i.test(st.message || '')) fix = quotaHtml();
     else fix = '<div class="note">잠시 뒤 자동으로 다시 시도합니다. 계속되면 이 화면을 캡처해서 보내 주세요.</div>';
     openDlg('<h4>' + IC.cloud + ' 구글 저장이 안 되는 이유</h4>' + fix + '<div class="note" style="word-break:break-all">자세한 내용: ' + esc(st.message || '') + '</div><div class="mrow"><button class="btn lg" type="button" id="seX">닫기</button><button class="btn lg" type="button" id="seNow">다시 시도</button></div>');
     $('seX').onclick = closeDlg; $('seNow').onclick = function(){ closeDlg(); syncNow(); };
+    if ($('qtBox')) quotaFill();
     if ($('seOpen')) $('seOpen').onclick = function(){ openExt('https://console.cloud.google.com/apis/library/drive.googleapis.com' + (st.project ? '?project=' + st.project : '')); };
+  }
+  // 🧹 구글 저장공간 가득 참 (2026-12-04 대표님 캡처 '구글 오류 403 storageQuotaExceeded')
+  //   고객 자료는 이 기기에는 그대로 저장돼 있고, 구글로 올리는 것만 멈춘 상태. 무료 15GB는 드라이브·지메일·구글 포토가 같이 쓴다.
+  //   ① 숫자로 보여 줌(계정 전체 · 그중 AOB9) ② AOB9가 남긴 예전 판만 지우는 단추 ③ 구글 저장공간 화면 열기
+  function gbTxt(b){ b = +b || 0; return b >= 1e9 ? (b / 1e9).toFixed(1) + 'GB' : b >= 1e6 ? Math.round(b / 1e6) + 'MB' : Math.max(1, Math.round(b / 1e3)) + 'KB'; }
+  function quotaHtml(){
+    return '<div class="fwarn"><b>원인: 이 구글 계정의 저장공간이 가득 찼습니다.</b><br>고객 자료는 <b>이 기기에는 그대로 저장</b>돼 있고, 구글로 올리는 것(다른 기기와 맞추기·백업)만 멈춘 상태입니다. 구글이 주는 무료 15GB는 <b>드라이브 · 지메일 · 구글 포토가 같이</b> 씁니다.</div>' +
+      '<div id="qtBox" class="note" style="margin:8px 0">구글 저장공간을 재는 중…</div>' +
+      '<div class="mrow" style="justify-content:flex-start;flex-wrap:wrap;gap:8px"><button class="go" type="button" id="qtPrune">🧹 AOB9 예전 판 정리</button><button class="btn" type="button" id="qtOpen">구글 저장공간 화면 열기</button></div>' +
+      '<div class="note" style="margin-top:6px">AOB9 예전 판 = 고객 자료를 고칠 때마다 구글이 30일 동안 남겨 두는 옛 복사본입니다. 지워도 지금 자료는 그대로입니다(AOB9가 만든 숨김 폴더 안의 것만 지움 · 메일·사진·다른 파일은 건드리지 않음).</div>';
+  }
+  async function quotaFill(){
+    var box = $('qtBox'), bp = $('qtPrune'), bo = $('qtOpen');
+    if (bo) bo.onclick = function(){ openExt('https://one.google.com/storage'); };
+    if (bp) bp.onclick = async function(){
+      bp.disabled = true; var h0 = bp.textContent; bp.textContent = '정리하는 중…';
+      try { var r = await Sync.prune(function(i, n, f){ bp.textContent = '정리하는 중… ' + i + '/' + n + ' · ' + gbTxt(f); }); toast(r.n ? 'AOB9 예전 판 ' + r.n + '개 · ' + gbTxt(r.freed) + ' 정리했습니다' : '지울 예전 판이 없습니다'); await quotaFill(); if (r.freed) syncNow(); }
+      catch(e){ toast('정리하지 못했습니다: ' + (e && e.message || e)); }
+      bp.disabled = false; bp.textContent = h0;
+    };
+    if (!box) return;
+    try {
+      var u = await Sync.usage(true); if (!box.isConnected) return;
+      var pct = u.limit ? Math.round(u.used / u.limit * 100) : 0, mine = u.aob + u.old;
+      box.innerHTML = (u.limit ? '구글 계정 전체: <b>' + gbTxt(u.used) + ' / ' + gbTxt(u.limit) + '</b> (' + pct + '%) · 드라이브 ' + gbTxt(u.drive) + (u.trash ? ' · 휴지통 ' + gbTxt(u.trash) : '') + '<br>' : '') +
+        '그중 AOB9: 지금 자료 <b>' + gbTxt(u.aob) + '</b> (' + u.files + '개 파일) · 예전 판 <b>' + gbTxt(u.old) + '</b>' + (u.oldN ? ' (' + u.oldN + '개 · 정리하면 비워짐)' : '') +
+        (u.limit && mine < u.used * 0.2 ? '<br><b>AOB9가 차지하는 몫은 적습니다</b> → 지메일 큰 첨부·구글 포토·드라이브 파일·휴지통을 비우거나 저장공간을 늘려야 합니다(아래 [구글 저장공간 화면 열기]).' : u.old ? '<br><b>[🧹 AOB9 예전 판 정리]를 누르면 ' + gbTxt(u.old) + '가 비워집니다.</b>' : '');
+    } catch(e){ if (box.isConnected) box.textContent = '저장공간을 재지 못했습니다(' + (e && e.message || e) + ') · [🧹 AOB9 예전 판 정리]는 그대로 눌러도 됩니다'; }
   }
   var SYNC_FAIL = 0;
   async function syncNow(opts){
@@ -20015,7 +20079,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var kk = await kakaoKey(), lg = ''; try { lg = await League.url(); } catch(e){}
     var ai = BZ.ai || {}, tr = TR.d || {}, trDays = Object.keys(tr.days || {}).length;
     var R = [];
-    R.push({ k: 'sync', ic: '☁️', t: '구글 계정 · 고객 자료 동기화', d: '다른 기기(PC·휴대폰)와 고객 자료를 맞춤 (암호화)', st: !useGoogle() ? ['off', '이 화면에선 못 씀'] : !sOn ? ['off', '꺼짐'] : !sTok || st.status === 'needLogin' ? ['bad', '다시 로그인 필요'] : st.status === 'error' ? ['bad', '오류'] : ['on', '연결됨' + (Sync.last() ? ' · ' + timeTxt(Sync.last()) : '')], b: !useGoogle() ? '' : !sOn ? '연결' : !sTok || st.status === 'needLogin' ? '다시 로그인' : st.status === 'error' ? '이유 보기' : '지금 맞추기' });
+    R.push({ k: 'sync', ic: '☁️', t: '구글 계정 · 고객 자료 동기화', d: '다른 기기(PC·휴대폰)와 고객 자료를 맞춤 (암호화)', st: !useGoogle() ? ['off', '이 화면에선 못 씀'] : !sOn ? ['off', '꺼짐'] : !sTok || st.status === 'needLogin' ? ['bad', '다시 로그인 필요'] : st.status === 'error' ? ['bad', st.code === 'QUOTA' ? '구글 저장공간 가득 참' : '오류'] : ['on', '연결됨' + (Sync.last() ? ' · ' + timeTxt(Sync.last()) : '')], b: !useGoogle() ? '' : !sOn ? '연결' : !sTok || st.status === 'needLogin' ? '다시 로그인' : st.status === 'error' ? '이유 보기' : '지금 맞추기' });
     R.push({ k: 'cal', ic: '🗓', t: '구글 · 삼성 캘린더 (싯플랜)', d: '싯플랜 ↔ 캘린더 자동 양방향 동기화', st: !gcReady() ? ['off', '꺼짐'] : !Sync.isDesktop && !Sync.hasToken() ? ['bad', '다시 로그인 필요'] : g.err ? ['bad', '오류: ' + g.err.slice(0, 30)] : ['on', '켜짐' + (g.last ? ' · ' + timeTxt(g.last) : '')], b: !gcReady() ? '연결' : !Sync.isDesktop && !Sync.hasToken() ? '다시 로그인' : '설정 · 지금 맞추기' });
     R.push({ k: 'geo', ic: '📍', t: '위치 (체크인 · 내 동선)', d: '고객 만날 때 체크인, 지도에 현재 위치', st: permTxt(geo), b: geo === 'granted' ? '' : geo === 'denied' ? '허용 방법' : '허용' });
     R.push({ k: 'mic', ic: '🎙', t: '마이크 (액션콜 음성 인식)', d: '말하면 대본 자막이 따라가고 AI 고객과 통화', st: permTxt(mic), b: mic === 'granted' ? '' : mic === 'denied' ? '허용 방법' : '허용' });
@@ -20582,7 +20646,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       S.cur.applyDate = v; S.cur = await Store.saveHead(S.cur); S.list = await Store.list();
       compute(); renderList(); renderCustomer(); toast(v ? '청약 예정일 ' + dot(v) + ' 기준으로 다시 판정했습니다' : '분석일 기준으로 돌아왔습니다');
     });
-    var st = document.querySelector('.ptab[aria-selected="true"]'); if (st && st.scrollIntoView && window.innerWidth < 900) { var pt = st.parentNode; pt.scrollLeft = Math.max(0, st.offsetLeft - (pt.clientWidth - st.offsetWidth) / 2); }   /* 고른 탭을 가운데로 — 양옆 탭(맨 앞 '진행' 쪽)이 같이 보이게 */
+    var st = document.querySelector('.ptab[aria-selected="true"]'); if (st && st.scrollIntoView && smallW()) { var pt = st.parentNode; pt.scrollLeft = Math.max(0, st.offsetLeft - (pt.clientWidth - st.offsetWidth) / 2); }   /* 고른 탭을 가운데로 — 양옆 탭(맨 앞 '진행' 쪽)이 같이 보이게 */
     var hz = $('hideZero'); if (hz) hz.addEventListener('change', function(){ S.hideZero = this.checked; var y = window.scrollY; renderCustomer(); window.scrollTo(0, y); });
     var ta = $('memoTa');
     if (ta) ta.addEventListener('change', async function(){ S.cur.memo = this.value; await Store.saveHead(S.cur); S.list = await Store.list(); S.cur = S.list.find(function(x){ return x.id === S.cur.id; }) || S.cur; renderList(); toast('메모를 저장했습니다'); });
@@ -23337,6 +23401,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="a63b73ae5ec3";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="011ee1b03111";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
