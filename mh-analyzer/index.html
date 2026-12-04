@@ -11017,6 +11017,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 67, d: '2026-12-04', ic: '📋', t: '"1.성명 : … 2.주민번호 : …" 번호 붙은 인적 양식도 바로 등록', s: "번호를 붙인 인적 양식(1.성명 · 2.주민번호 · 3.휴대폰번호 · 4.통신사 · 5.주소 · 6.직업 · 7.신장/체중)을 붙여 넣으면 이름·성별·생년월일을 찾고, 통신사·주소·직업·키/몸무게는 등록 요청서 칸에 바로 들어갑니다. 메모에 '4. lg' 같은 글이 남지 않습니다.", w: '고객 탭 ＋ 추가 → 📋 붙여넣기' },
     { id: 67, d: '2026-12-04', ic: '🛡', t: '녹음 받아쓰기 전 고객 동의 확인 · 병력 결과 "참고용" 안내', s: "상담 녹음을 글로 바꾸는 기능은 녹음 파일이 외부 업체(리턴제로·OpenAI)로 갑니다. 그래서 이 기기에서 처음 쓸 때 '고객 동의를 받은 녹음만 쓰겠습니까?'를 한 번 묻습니다. [취소]를 누르면 아무것도 보내지 않습니다. 녹음하기 전에 고객에게 녹음과 외부 전송 동의를 꼭 받아 주세요. 병력파악 판정·진료이력·청구·건강 화면 위에는 '참고용 결과 — 최종 판단은 보험사' 안내가 나오고, '진단명 파악 불가'는 '진단명 없는 방문'으로 이름이 바뀌었습니다.", w: '고객 화면 → 상담 기록 → 녹음 / 고객 화면 → 병력파악 탭' },
     { id: 66, d: '2026-12-03', ic: '✨', t: '내 명함이 고급스럽게 · 세로 온라인 명함', s: "명함 그림을 짙은 바탕 + 금색 선 디자인으로 바꿨습니다. 모양은 세 가지: ✨ 가로 고급(문자에 붙이기 좋은 크기) · 📱 세로 온라인(휴대폰 화면에 꽉 차게) · 기본(예전 모양). 색에 블랙도 추가됐습니다. 직접 넣은 자격증은 금색 배지로 나옵니다.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 모양 · 색' },
     { id: 65, d: '2026-12-03', ic: '🎓', t: '내 명함에 자격증 직접 넣기', s: "명함의 '설계사 등록'(생명·손해·제3보험) 옆에 보험심사평가사·손해사정사·CFP 같은 자격증을 직접 적어 넣을 수 있습니다. 칸에 적고 [＋ 추가]를 누르면 체크칸으로 붙고, 명함 그림의 자격 배지와 아래 띠에 같이 나옵니다. 빼려면 체크를 풀고 저장하세요.", w: '☰ 메뉴 → 영업 → 🪪 내 명함 → 설계사 등록 아래 \'자격증 직접 넣기\'' },
@@ -15950,6 +15951,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var r = {}, lines = String(text || '').split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
     lines.forEach(function(l){
       var m;
+      l = l.replace(/^\(?\d{1,2}\s*[.)]\s*(?=[가-힣])/, '').replace(/^(?:주소|자택\s*주소|집\s*주소)\s*[:：]\s*/, '');   // 2026-12-04: '5.주소 : …' 같은 번호·칸 이름 떼기
       if ((m = l.match(/\d{6}\s*-\s*(\d{7})(?!\d)/))) r.rrn2 = m[1];
       if ((m = l.match(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}\s*(.*)$/)) && m[1].trim()) r.tel = m[1].trim().slice(0, 20);
       if (!r.addr && /(시|도|군|구)\s/.test(l) && /(로|길|동|읍|면|리|아파트|호)/.test(l) && !/^\d{6}/.test(l)) r.addr = l.slice(0, 80);
@@ -21817,8 +21819,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     else if (o.ids.length || o.phones.length) { if (nT <= 6) o.name = nameTok(); }
     else if (nT === 1 && plain.length <= 8) o.name = nameTok();
     var rel = !o.ids.length && !lab && /(소개자?|추천인?|지인|배우자|남편|아내|자녀|아들|딸|부모|어머니|아버지)\s*[:：]?/.test(cut);
+    // 📝 인적 양식의 칸 (2026-12-04 대표님: "1.성명 : … 2.주민번호 : … 4.통신사 · 6.직업 · 7.신장/체중" 양식) → 등록 요청서 칸으로 (메모에 '4. lg'처럼 남지 않게)
+    o.req = {};
+    var kv = function(re){ var mm = cut.match(re); if (!mm) return ''; cut = cut.replace(mm[0], ' '); return mm[1].replace(/\s+/g, ' ').trim(); };
+    var tv = kv(/통신사\s*[:：]?\s*([A-Za-z가-힣+ ]{1,12}?)\s*(?=$|[\/,·|])/); if (tv) o.req.tel = /^(lg|엘지|u\+|유플)/i.test(tv) ? 'LG U+' : /^(sk|에스케이)/i.test(tv) ? 'SKT' : /^(kt|케이티)/i.test(tv) ? 'KT' : /알뜰/.test(tv) ? '알뜰폰' : tv;
+    var jv = kv(/직업\s*(?:명|\/\s*직장)?\s*[:：]?\s*(.{1,40}?)\s*$/); if (jv) o.req.job = jv;
+    var hv = kv(/(?:신장\s*\/?\s*체중|키\s*\/?\s*몸무게|신장체중)\s*[:：]?\s*(\d{2,3}(?:\.\d)?\s*(?:cm)?\s*[\/,\s]\s*\d{2,3}(?:\.\d)?\s*(?:kg)?)/i); if (hv) o.req.hw = hv.replace(/\s*(cm|kg)\s*/gi, '').replace(/\s*[,\s]\s*/, '/').replace(/\s*\/\s*/, '/');
+    var dv2 = kv(/운전\s*(?:여부|유무)?\s*[:：]?\s*([가-힣a-zA-Z0-9 ]{1,16})\s*$/); if (dv2) o.req.drive = dv2;
     // 남은 글 (메모용) — 이름·번호·주소·숫자뿐인 줄은 뺌
-    var rest = cut.replace(/(?:성명|이름|성함|고객명?|연락처|전화(?:번호)?|휴대폰|핸드폰|휴대전화|통신사|주민등록번호|주민번호|주민|생년월일|생일|주소)\s*[:：]?/g, ' ');
+    var rest = cut.replace(/(?:성명|이름|성함|고객명?|연락처|전화(?:번호)?|(?:휴대폰|핸드폰|휴대전화)(?:\s*번호)?|통신사|주민등록번호|주민번호|주민|생년월일|생일|주소)\s*[:：]?/g, ' ');
     if (o.name) rest = rest.replace(new RegExp(o.name + '(고객님|고객|님|씨)?'), ' ');
     rest = rest.replace(/\[\s*\]|\(\s*\)|<\s*>/g, ' ').split(/\s+\/\s+|\s*[|·]\s*|^\/\s*|\s*\/$/).map(function(x){ return x.trim(); }).filter(function(x){ return x && !/^[,:：\/-]+$/.test(x) && !/^(남|여|남자|여자|남성|여성)$/.test(x); }).join(' / ').replace(/\s+/g, ' ').replace(/^[\s,:：-]+|[\s,:：-]+$/g, '').trim();
     if (rest && !/^[\d\s.\-\/()*,]*$/.test(rest) && !/^(남|여|남자|여자|남성|여성)$/.test(rest) && !/\d{2,}-\d{2,}-\d{2,}/.test(rest) && !/\d{8,}/.test(rest)) o.rest = rest;
@@ -21837,16 +21846,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function peopleScan(text){
     var lines = [].concat.apply([], String(text || '').replace(/\r/g, '').split('\n').map(function(l){ return ppSplit(l.replace(/\t+/g, '  ')); }));
     var out = [], cur = null, seen = {};
-    var fresh = function(){ return { name: '', birth: '', sex: '', phone: '', addr: '', memo: [], sexHint: '' }; };
+    var fresh = function(){ return { name: '', birth: '', sex: '', phone: '', addr: '', memo: [], sexHint: '', req: {} }; };
     var flush = function(){
       var c = cur; cur = fresh(); if (!c || !c.name || !(c.birth || c.phone)) return;
       var key = c.name + (c.birth || '#' + c.phone); if (seen[key]) { var o = seen[key]; o.phone = o.phone || c.phone; o.addr = o.addr || c.addr; return; }
       var r = { name: c.name, birth: c.birth, sex: c.sex || c.sexHint || '', phone: c.phone, addr: c.addr, memo: c.memo.join(' / ').slice(0, 400) };
+      if (Object.keys(c.req).length) r.req = c.req;
       if (!r.birth) r.loose = true; seen[key] = r; out.push(r);
     };
     cur = fresh();
     lines.forEach(function(raw){
-      var l = String(raw || '').trim();
+      var l = String(raw || '').trim().replace(/^\(?\d{1,2}\s*[.)]\s*(?=[가-힣])/, '');   // '1.성명 :' · '2) 주민번호' 같은 줄 번호 떼기 (날짜 '12.31 상담'은 숫자가 이어지므로 안 건드림)
       if (!l) { if (cur.name && (cur.birth || cur.phone)) flush(); return; }
       var o = ppLine(l), id = o.ids[0];
       if (id && cur.birth) { if (cur.name || !o.name) flush(); else cur = fresh(); } // 두 번째 주민번호·생년월일 = 다음 사람
@@ -21858,6 +21868,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       if (o.phones.length) { if (!cur.phone) cur.phone = o.phones[0]; }
       if (o.addr && !cur.addr) cur.addr = o.addr;
       if (o.sexHint && !cur.sexHint) cur.sexHint = o.sexHint;
+      Object.keys(o.req || {}).forEach(function(k){ if (!cur.req[k]) cur.req[k] = o.req[k]; });
       if (o.rest && cur.memo.length < 12) cur.memo.push(o.rest);
     });
     flush();
@@ -22117,7 +22128,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       var last = null, rawTxt = $('pTxt') ? $('pTxt').value : '';
       var blocks = fromZip ? [] : (PASTE_CHUNKS && PASTE_CHUNKS.length ? PASTE_CHUNKS : (found.length === 1 ? [$('pTxt').value] : $('pTxt').value.split(/\n\s*\n/)));
       var reqFor = function(pp){ var bl = blocks.filter(function(t){ var q = parsePeople(t); return q.length === 1 && q[0].name === pp.name && q[0].birth === pp.birth; })[0]; var r = bl ? parseReq(bl) : null; return r && Object.keys(r).length ? r : null; };
-      for (var i = 0; i < picks.length; i++) { var rq1 = reqFor(picks[i]); if (picks[i].loose && !rq1 && found.length === 1) { var rq2 = parseReq($('pTxt').value); if (rq2 && Object.keys(rq2).length) rq1 = rq2; } if (picks[i].addr && !(rq1 && rq1.addr)) rq1 = Object.assign({}, rq1 || {}, { addr: picks[i].addr }); last = await Store.saveHead(Object.assign({ status: 'wait', name: picks[i].name, sex: picks[i].sex || '', birth: picks[i].birth || '', phone: picks[i].phone || '', memo: picks[i].memo || '', from: picks[i].from || 'memo' }, rq1 ? { req: rq1 } : {})); }
+      for (var i = 0; i < picks.length; i++) { var rq1 = reqFor(picks[i]); if (picks[i].loose && !rq1 && found.length === 1) { var rq2 = parseReq($('pTxt').value); if (rq2 && Object.keys(rq2).length) rq1 = rq2; } if (picks[i].addr && !(rq1 && rq1.addr)) rq1 = Object.assign({}, rq1 || {}, { addr: picks[i].addr }); if (picks[i].req) rq1 = Object.assign({}, picks[i].req, rq1 || {}); last = await Store.saveHead(Object.assign({ status: 'wait', name: picks[i].name, sex: picks[i].sex || '', birth: picks[i].birth || '', phone: picks[i].phone || '', memo: picks[i].memo || '', from: picks[i].from || 'memo' }, rq1 ? { req: rq1 } : {})); }
       PASTE_CHUNKS = null; CLIP.list = []; clipSave(); clipBar();
       S.list = await Store.list(); closeDlg(); renderList();
       toast(picks.length + '명을 등록했습니다');
@@ -23326,6 +23337,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="e796d1513177";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="a63b73ae5ec3";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
