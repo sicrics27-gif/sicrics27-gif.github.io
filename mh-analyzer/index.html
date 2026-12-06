@@ -1776,6 +1776,7 @@ details.pcard>summary::after{content:"▾";margin-left:auto;color:var(--mute)}de
 /* 처리할 고객 업무 */
 .pm-tabs{display:flex;gap:2px;padding:6px 6px 0;border-bottom:1px solid var(--line)}
 .pm-tabs button{flex:1;height:32px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mute);font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.pm-tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;padding:0 4px;min-width:0}.pm-tabs button[data-pmt="todo"]{flex:0 0 auto;padding:0 12px}/* 2026-12-07 주간 점검: PC에서 'SPECIAL MEMO'가 두 줄로 꺾여 아래가 잘림 → 한 줄 */
 .pm-tabs button b{margin-left:3px;color:#C9A96A}.pm-tabs button[aria-pressed="true"]{color:var(--ink);background:var(--soft)}
 .pmemo[data-t="memo"] .pm-todo{display:none}.pmemo[data-t="todo"] textarea{display:none}
 .pm-todo{padding:8px 10px;overflow:auto;max-height:720px;display:flex;flex-direction:column;gap:10px}
@@ -2753,6 +2754,8 @@ html.is-pc .fbbtn,body.is-pc .fbbtn{bottom:16px}
 .phelp{margin-top:6px}.phelp summary{cursor:pointer;font-size:13px;color:var(--mute)}
 .sfoot button[hidden],.snav [hidden],.srail [hidden]{display:none!important}
 @media (min-width:1180px){.shell:not(.mini) .side>.fpanel{grid-area:chan;margin:0 14px 0 26px;overflow:auto;max-height:46vh}}
+/* 2026-12-07 주간 점검: PC 고객 목록 위 빈칸(약 66px) — 'chan' 칸은 거르기 칸을 열었을 때만 쓰므로, 닫혀 있으면 목록을 그 줄부터 */
+@media (min-width:1180px){.shell:not(.mini) .side:not(:has(>.fpanel:not([hidden])))>.clist{grid-row:3/7}}
 /* 📊 익명 통계 참고 (2026-11-04) */
 .anonrec:empty{display:none}.anonrec{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
 .anonh{font-weight:700;font-size:13.5px;margin-bottom:6px}.anonh small{font-weight:400;color:var(--mute)}.anonl{display:flex;flex-wrap:wrap;gap:6px}
@@ -23401,6 +23404,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="011ee1b03111";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="42963ab2457c";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
