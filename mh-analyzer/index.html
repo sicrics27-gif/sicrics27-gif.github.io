@@ -4020,6 +4020,33 @@ html.split .side>#newCust{display:none!important}   /* 앞쪽 'html.split #newCu
 .dsask{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.dsask .note{margin:2px 0 0}
 #dsInW{margin-bottom:10px}#dsInW .btn{margin-top:4px}
 
+/* 🚪 돌방 모드 (2026-12-07 · 대표님 기기만) — 고객에게 보여 주는 화면이라 글자를 크게 · 색은 변수만 */
+.mbox.doordlg{max-width:980px}
+.doordlg .dhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.doordlg .dhead h4{margin:0 auto 0 0}
+.doordlg .drscr{margin:0 0 10px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);font-size:14.5px;line-height:1.6}.doordlg .drscr small{display:block;color:var(--mute);margin-top:4px}
+.doordlg .dintro{padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-align:center}
+.doordlg .dme b{font-size:22px}.doordlg .dme span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.doordlg .dhl{font-size:19px;font-weight:700;margin-top:10px;line-height:1.45}.doordlg .dnote{color:var(--mute);font-size:13.5px;margin-top:6px}
+.doordlg .dsec{font-weight:700;font-size:16px;margin:16px 0 8px}.doordlg .dsec small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
+.doordlg .dcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.doordlg .dcard{flex:0 0 min(86%,420px);scroll-snap-align:start;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-sizing:border-box}
+.doordlg .dc-tag{font-size:12.5px;color:var(--mute)}.doordlg .dcard h5{font-size:21px;margin:6px 0 4px}
+.doordlg .dc-big{font-size:17px;font-weight:700;line-height:1.45;margin-bottom:10px}
+.doordlg .dc-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}.doordlg .dc-ar{align-self:center;font-style:normal;color:var(--mute);font-size:20px}
+.doordlg .dc-st{flex:1 1 30%;min-width:110px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.doordlg .dc-st b{display:block;font-size:15px}.doordlg .dc-st span{display:block;font-size:13.5px;line-height:1.4;margin-top:2px}.doordlg .dc-st em{display:block;font-style:normal;font-size:12.5px;color:var(--gold2,#b8860b);margin-top:3px}
+.doordlg .dc-tip{margin-top:10px;font-size:14.5px;line-height:1.5}
+.doordlg .dc-me{margin-top:8px;font-size:13px;color:var(--mute)}.doordlg .dc-me summary{cursor:pointer}.doordlg .dc-ask,.doordlg .dc-src{margin-top:4px;line-height:1.45}.doordlg .dc-ask b,.doordlg .dc-src b{margin-right:6px;color:var(--ink)}
+.doordlg .dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.doordlg .dtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.doordlg .dtile i{font-style:normal;font-size:22px}.doordlg .dtile b{font-size:15px}.doordlg .dtile small{color:var(--mute);font-size:12px}.doordlg .dtile[aria-pressed="true"]{outline:2px solid var(--gold2,#b8860b)}
+.doordlg .dqr{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+.doordlg .dqr-c{flex:0 0 220px;max-width:100%;background:#fff;padding:8px;border-radius:12px}.doordlg .dqr-c svg{width:100%;height:auto;display:block}
+.doordlg .dqr-t{flex:1 1 220px;font-size:14.5px;line-height:1.5}.doordlg .dqr-t b{font-size:18px}.doordlg .dqr-n,.doordlg .dqr-u,.doordlg .dqr-s{color:var(--mute);font-size:13px;margin-top:4px}.doordlg .dqr-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.doordlg .dform{display:grid;gap:8px}.doordlg .dform input[type=text],.doordlg .dform input:not([type]){font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.doordlg .dpick{display:flex;flex-wrap:wrap;gap:6px}.doordlg .dpick label{display:flex;gap:4px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+.doordlg .dcns{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink)}.doordlg .dferr{color:#d33;font-size:13px;min-height:1em}
+
 </style>
 </head>
 <body>
@@ -4052,7 +4079,7 @@ html.split .side>#newCust{display:none!important}   /* 앞쪽 'html.split #newCu
     <button type="button" class="sct spl" data-pl="open" data-tb="plan"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg><b>싯플랜</b><small>ACFP 목표</small></button>
     <button type="button" class="sct sbr" id="snMap" data-tb="map"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg><b>지도</b><small>고객 지도·내 동선</small></button>
     <button type="button" class="sct smn" id="snMenu" data-tb="more"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>메뉴</b><small>액션콜·DB 가져오기·MD 등</small></button>
-    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="impBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
+    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="impBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="doorBtn" class="mstub" data-door=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
     
     </div>
     <div class="clist" id="clist"></div>
@@ -10754,6 +10781,90 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     return t.replace(/^\s+/, '');
   }
   root.HelpSvc = { groups: G, list: L, get: get, name: name, msg: msg, asOf: '2026-11-25' };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+// 🚪 돌방 모드 (2026-12-07 대표님: "돌방(개척) 때 고객 앞에서 짧고 강렬하게 우리가 하는 일을 설명하고, 도움 줄 수 있는 걸 빠르게 안내해 귀를 여는 기능 ·
+//   준법감시는 지금 못 받으니 그것만 피해서 · 내 화면에만 · 용종 등급·환급금·고지 위반 같은 시각자료")
+// 순수 자료만 — 화면은 ui.js `openDoor`. 기기 밖으로 보내는 것 없음. 관리자(대표님) 기기에서만 열림(ui.js sheetDefs vis).
+// 고객 화면에 넣지 않는 것(광고심의 대상이 될 만한 것): 보험 상품 이름 · 보험사 이름 · 보험료 · 금액 · 비율 · "찾아 드립니다/받아 드립니다" 같은 약속 · 가입 권유.
+//   → 화면 글을 만들 때 `bad()`로 한 번 더 걸러, 걸린 카드는 아예 안 보인다.
+// 손해사정 선: 고객이 스스로 확인 · 청구하도록 '알려 주는 것'까지만. 금액 계산 · 청구 대행 · 보험사와 협상은 넣지 않는다.
+// 시각자료(CARDS)는 판례 · 금융당국 자료 · 법 조문으로 확인한 것만. src에 어디서 확인했는지 적는다(화면 '근거'에 그대로 보임).
+//   지어낸 사례·금액을 '실제 사례'라고 쓰지 않는다. 확인 못 한 말(예: '감기 미고지로 해지')은 넣지 않는다.
+(function (root) {
+  var TILES = ['sum', 'hira', 'card', 'gov', 'nhis', 'all'];
+  var HIRA = {
+    id: 'hira', ic: '🩺', t: '내 진료 기록 보기', nick: '내 진료정보 열람', by: '건강보험심사평가원', kind: 'pub', url: 'https://www.hira.or.kr',
+    what: '최근 5년 병원 진료 · 처방 기록을 본인이 직접 조회 (누리집 또는 「건강e음」 앱)',
+    need: '본인인증(고객 본인 휴대폰) · 누리집 위쪽 「내 진료정보 열람」',
+    warn: '조회는 고객 본인만 할 수 있습니다 · 기록을 보여 주실지는 고객님이 정합니다',
+    src: '데일리팜(2026-05-18 · 심평원 발표: 누리집 www.hira.or.kr · 모바일 앱 건강e음에서 최대 5년 진료 · 처방조제 내역 조회)'
+  };
+  // 🖼 시각자료 — 고객에게 보여 주며 이야기를 여는 카드. big = 큰 글 · flow = 갈래 그림 · tip = 고객이 직접 챙길 것 · ask = 설계사가 던질 질문(작게)
+  var CARDS = [
+    { id: 'polyp', ic: '🔬', tag: '전문가 칼럼 · 분쟁 사례', t: '용종 떼셨어요?',
+      big: '조직검사 결과지의 진단명 한 줄이 진단금을 가를 수 있어요',
+      flow: [['선종', '대장의 양성 혹 (보통 D12)', '수술 담보를 확인'], ['제자리암 · 상피내암', '보통 D01', '유사암 · 소액암 담보를 확인'], ['점막내암', 'C코드가 붙어도 보험사와 다툼이 잦음', '약관의 암 분류를 확인']],
+      tip: '병원에서 조직검사 결과지(병리 보고서) 사본을 꼭 받아 두세요 · 같은 진단도 가입 시기 · 보험에 따라 일반암 · 소액암 · 유사암 분류가 다릅니다',
+      ask: '최근 5년 안에 내시경에서 뭐 떼신 적 있으세요? 결과지 갖고 계세요?',
+      note: '‘고도 이형성(high grade)’ 같은 표현만으로는 판단할 수 없습니다 — 결과지의 진단명 · 질병코드와 약관의 분류표로 확인 (확인 필요)',
+      src: '조세금융신문 전문가칼럼(2026-11 · 손해사정사 「대장점막내암 진단은 대장암으로 볼 수 있나요?」) · 시그널플래너 「대장점막내암은 일반암일까, 유사암일까?」(2026-11-19)' },
+    { id: 'chkop', ic: '🏥', tag: '금융감독원 분쟁 사례', t: '검진 때 뗀 용종도 ‘수술’이에요',
+      big: '건강검진 중에 뗀 용종도 보험에서는 수술로 봅니다',
+      flow: [['받을 때', '수술 담보가 있다면', '청구할 수 있는지 확인'], ['새로 들 때', '알릴 의무 질문에 해당', '빠뜨리면 나중에 보험금을 못 받을 수 있음']],
+      tip: '검진 결과지 · 영수증에 ‘용종 절제’가 있는지 확인해 보세요',
+      ask: '검진 때 용종 떼시고 수술비 청구는 하셨어요?',
+      src: 'YTN(2024-06-13 · 금융감독원 간편보험 분쟁 사례: 건강검진 때 이뤄진 용종 제거도 고지 대상 수술)' },
+    { id: 'notify', ic: '⚠️', tag: '대법원 판례', t: '말 안 한 병력, 병과 상관없어도',
+      big: '알리지 않은 병력이 이번 병과 상관없어도 계약은 해지될 수 있어요',
+      flow: [['가입할 때', '고혈압 진단 · 약을 알리지 않음', ''], ['나중에', '전혀 다른 병(백혈병) 진단', ''], ['결과', '보험금과 별개로 계약 해지는 가능하다고 봄', '대법원']],
+      tip: '‘최근 3개월 안에 진찰 · 검사를 받았나’ 같은 질문에 사실대로 답해야 합니다 · 계약한 지 3년이 지나면 이 이유로는 해지하지 못합니다(상법 제651조)',
+      ask: '가입하실 때 그 무렵 병원 다녀오신 것까지 다 말씀하셨어요?',
+      src: '대법원 판결(국가법령정보센터 판례: 고혈압 진단 · 투약 미고지와 백혈병 사이 인과관계는 없지만 계약 해지 가능) · 법률신문(2025-02-03 · 3개월 이내 진찰 질문에 거짓 답변 → 고지의무 위반) · 상법 제651조 · 제655조' },
+    { id: 'refund', ic: '📉', tag: '금융당국 소비자 경보', t: '‘저축처럼 돌려받는다’고 들으셨나요?',
+      big: '보장받는 보험은 중간에 그만두면 돌려받는 돈이 낸 돈보다 적거나 없을 수 있어요',
+      flow: [['보장성 보험', '위험에 대비하는 보험', '저축 상품이 아님'], ['중도 해지', '해약환급금이 적거나 없을 수 있음', ''], ['무 · 저해지형', '보험료가 싼 대신 환급금이 더 적거나 없음', '']],
+      tip: '가입하신 보험이 보장성인지 저축성인지, 지금 그만두면 얼마를 돌려받는지 보험사 앱 · 증권에서 확인해 보세요',
+      ask: '예전에 ‘나중에 다 돌려받는다’고 듣고 드신 보험 있으세요?',
+      src: '금융감독원 소비자 경보(2024-03-18 · 보장성보험은 중도 해지 시 해약환급금이 적거나 없을 수 있음) · 금융위원회 보도자료(2019-10-23 · 무 · 저해지환급금 상품 소비자 보호)' },
+    { id: 'time', ic: '⏳', tag: '법 조문', t: '병원비 보험금, 기한이 있어요',
+      big: '보험금은 3년 안에 청구하지 않으면 받을 권리가 사라져요',
+      flow: [['기준', '병원에 간 날 · 사고가 난 날부터', ''], ['3년', '지나면 청구권 소멸', '상법 제662조'], ['모아서', '건마다 3년 안이면 한 번에 청구 가능', '']],
+      tip: '서랍 속 영수증 · 진료비 세부내역서를 날짜순으로 모아 보세요 · 서류 없이 청구는 「실손24」',
+      ask: '최근 3년 안에 병원비 청구 안 하고 넘기신 거 있으세요?',
+      src: '상법 제662조(보험금청구권 3년 · 2015-03-12 시행 개정으로 2년 → 3년) · 대법원 판례(기산점 = 보험사고 발생 시)' }
+  ];
+  var HEAD = '공공기관 무료 조회를 같이 해 보실 수 있게 안내해 드리고 있습니다';
+  var NOTE = '보험 가입 권유가 아닙니다 · 조회는 고객님 휴대폰에서 직접 하시고, 결과는 고객님만 보십니다';
+  var SCRIPT = [
+    '안녕하세요, 잠깐 30초만 실례하겠습니다. {소속} {나}입니다.',
+    '오늘은 뭘 팔러 온 게 아니라, 나라에서 무료로 열어 둔 조회 서비스를 알려 드리러 다니고 있습니다.',
+    '예전에 가입하신 보험 중에 안 찾아가신 돈이 있는지, 안 쓴 카드 포인트나 세금 · 건강보험 환급금이 있는지 휴대폰으로 직접 보실 수 있어요.',
+    '이 화면 QR만 찍으시면 공식 사이트로 바로 연결됩니다. 제가 고객님 정보를 받는 건 없습니다.',
+    '그리고 하나만 여쭤볼게요 — 최근에 내시경에서 용종 떼신 적 있으세요? 결과지 한 줄 때문에 받을 수 있는 게 갈리기도 하거든요.',
+    '궁금한 게 생기시면 그때 편하게 연락 주세요.'
+  ];
+  var CONSENT = '이름 · 연락처를 상담 연락 목적으로 담당 설계사의 휴대폰에만 저장합니다. 상담이 끝나거나 요청하시면 바로 지웁니다. 동의하지 않으셔도 됩니다(그 경우 저장하지 않습니다).';
+  var BAD = /(보험료\s*\d|가입\s*권유|가입하세요|추천\s*상품|상품명|찾아\s*드립|받아\s*드립|돌려\s*드립|타\s*드립|무조건|100\s*%|최고|최저|\d[\d,]*\s*(만\s*)?원|\d+\s*%)/;
+  function bad(t) { return BAD.test(String(t || '')); }
+  function cardText(c) { return [c.t, c.big, c.tip].concat((c.flow || []).map(function (f) { return f.join(' '); })).join(' '); }
+  function cards() { return CARDS.filter(function (c) { return c.src && !bad(cardText(c)); }); }
+  function tiles(Help) {
+    var out = [];
+    TILES.forEach(function (id) {
+      var h = id === 'hira' ? HIRA : (Help && Help.get ? Help.get(id) : null);
+      if (!h || h.kind !== 'pub' || !/^https:\/\//.test(h.url || '')) return;
+      if (bad(h.t) || bad(h.what) || bad(h.need)) return;
+      out.push(h);
+    });
+    return out;
+  }
+  function script(org, me) {
+    return SCRIPT.map(function (l) { return l.replace('{소속}', String(org || '').trim()).replace('{나}', String(me || '').trim() || '담당자').replace(/\s+/g, ' ').trim(); });
+  }
+  root.Dolbang = { tiles: tiles, cards: cards, script: script, bad: bad, HEAD: HEAD, NOTE: NOTE, CONSENT: CONSENT, HIRA: HIRA, CARDS: CARDS };
 })(typeof window !== 'undefined' ? window : this);
 
 </script>
@@ -19905,7 +20016,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 메뉴·환경설정 항목 목록 — ☰ 메뉴 · ⚙ 환경설정 · PC 왼쪽 메뉴 · 🔍 통합 검색이 모두 이 목록 하나를 씀 (2026-11-17 · 목록을 두 군데 두면 한쪽만 고쳐져서)
   function sheetDefs(){
     var MENU = [
-      ['💼 영업', [['#impBtn', '📥', '가져오기 · 파일 넣기', '보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣기'], ['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
+      ['💼 영업', [['#impBtn', '📥', '가져오기 · 파일 넣기', '보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣기'], ['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#doorBtn', '🚪', '돌방 모드', '개척 현장: 내 소개 · 시각자료 · 무료 조회 QR · 연락처 (대표님 기기만)'],['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
       ['📚 상품 · 자료', [['#propMenu', '📄', '가입제안서 사진 기록', '사진 여러 장 → 고객별 설계 진행 자동 기록'], ['#coDirBtn', '📇', '보험사 연락처', '지점장·매니저·인콜·청구·모니터링'], ['#piBtn', '🔎', '상품 정보', '담보별 보험사 비교 · 원수사 문자 넣기 · 출처 표시'], ['#fxCalcBtn', '💼', '상담 화면', '같은 돈 비교 · 달러 저축전환 · 원화고정 · 원화 종신 · 연금 · 적금'], ['#mdBtn', '⭐', 'MD’s PICK', '추천 상품 노트'], ['#mdbBtn', '📚', 'MD 백과', '담보별 한도·보험료 비교']]],
       ['🌱 성장 · 소통', [['#mateBtn', '👥', '팀원', mtMenuDesc()], ['#gchip', '🏆', '내 성장', '레벨 · 퀘스트 · 배지'], ['#bugMenu', '🐞', '오류·건의', '오류·불편·아이디어 한 줄 → AI가 고침 (사진 안 보냄)'], /* 2026-11-16: '💡 건의사항'은 같은 화면을 열어 하나로 합침 */ ['#arcBtn', '🏙️', '아케이드 화면', 'AOB9 타워']]]
     ];
@@ -19918,7 +20029,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (IS_MOBILE) SET[1][1] = SET[1][1].filter(function(x){ return x[0] !== '#keysBtn'; });
     if (IS_DESKTOP) { MENU[0][1] = MENU[0][1].filter(function(x){ return x[0] !== '#callBtn'; }); SET[1][1] = SET[1][1].map(function(x){ return x[0] === '#apkBtn' ? ['#apkBtn', '📱', '휴대폰 앱 설치', 'QR로 팀원 휴대폰에 설치'] : x; }); SET[0][1] = SET[0][1].map(function(x){ return x[0] === '#connBtn' ? ['#connBtn', '🔗', '연결 · 설정', '구글·알림·AI·지도 키'] : x; }); }
     var AD = ROLE.admin ? [['#admBtn', '🛡️', '사용자 관리', 'OTP 발급 · 요청 · 정지'], ['#annBtn', '📣', '전체 공지', 'OTP 있는 팀원 모두에게 앱을 열 때 한 번 띄우기'],['#cuBtn', '📞', '액션콜 사용 현황', '팀원별 오늘 · 이번 달 통화 시간 · 한도'], ['#teamSetBtn', '🏆', '팀 서버', '팀원 공유 기능 연결'], ['[data-nx="setup"]', '🏢', 'NHC 본사 연결', '보장분석 · 숫자 보고']] : [];
-    var vis = function(x){ if (x[0] === '#wkMenu') return !!S.list.length; if (x[0] === '#bioBtn') return !!(BIO && BIO.st);   /* 이 기능이 든 앱(시험판)에서만 보임 — 예전 앱 팀원에게는 안 보임 */ if (x[0] === '#propMenu') return ocrOn();   /* 사진 읽기는 휴대폰 앱에서만 됨 */ if (x[0] === '#bugMenu' || x[0] === '#treeMenu') return true; var el = document.querySelector(x[0]); if (!el) return false; if (x[0] === '#gchip' || x[0] === '.scm') return true; return !el.hidden; };
+    var vis = function(x){ if (x[0] === '#wkMenu') return !!S.list.length; if (x[0] === '#doorBtn') return !!ROLE.admin;   /* 🚪 돌방 모드: 2026-12-07 대표님 "아직 내 화면에만" */ if (x[0] === '#bioBtn') return !!(BIO && BIO.st);   /* 이 기능이 든 앱(시험판)에서만 보임 — 예전 앱 팀원에게는 안 보임 */ if (x[0] === '#propMenu') return ocrOn();   /* 사진 읽기는 휴대폰 앱에서만 됨 */ if (x[0] === '#bugMenu' || x[0] === '#treeMenu') return true; var el = document.querySelector(x[0]); if (!el) return false; if (x[0] === '#gchip' || x[0] === '.scm') return true; return !el.hidden; };
     return { MENU: MENU, SET: SET, AD: AD, vis: vis };
   }
   function openSheet(kind, into){
@@ -19944,7 +20055,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('dlgBox').querySelectorAll('[data-fav]').forEach(function(b){ b.onclick = function(){ FIND.go(fav[+b.dataset.fav]); }; });
   }
   // 🔍 통합 검색 (finder.js · 2026-11-17 대표님 요청): 모든 메뉴·환경설정·고객 추가/보기 항목 + 고객 이름을 한 칸에서. 기기 안에서만 찾음
-  var FIND_KW = { '#impBtn': '가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
+  var FIND_KW = { '#doorBtn': '돌방 돌격 방문 개척 현장 영업 소개 시각자료 용종 고지 위반 해지 환급금 QR 무료 조회 대본', '#impBtn':'가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
     '#connBtn': '구글 드라이브 동기화 위치 마이크 알림 AI 키 지도 권한 캘린더 통화 자동 정리 녹음 연결', '.sfoot [data-act="ntSet"]': '알림 푸시 생일 갱신 소식', '[data-sync="signout"]': '로그아웃 계정 로그인 구글', '#themeBtn': '다크 라이트 어두운 밝은 테마 화면 색 모드 블랙 화이트 검정 검은 흰색 하얀 까만 가시성 눈부심 야간', '#fullBtn': '전체 화면 풀스크린 태스크바 내비게이션 뒤로가기 홈 단추 숨기기 폴드 게임', '#keysBtn': '키보드 단축키', '#apkBtn': '앱 설치 업데이트 버전 APK 안드로이드 휴대폰', '#bkOut': '백업 저장 내보내기 파일', '#bkIn': '복원 불러오기 백업 파일', '#sample': '예시 샘플 데모 가상', '#lockBtn': '잠금 비밀번호 잠그기', '#privBtn': '개인정보 동의 통계 약관 방침',
     '#admBtn': 'OTP 입장 코드 사용자 발급 정지 관리자', '#annBtn': '공지 공지사항 알림 전체 팀원 모두 안내 방송', '#bioBtn': '지문 얼굴 생체 인증 페이스 아이디 바이오 잠금 해제 비밀번호 없이', '#pnBtn': '패치노트 업데이트 새 기능 새로운 기능 변경 사항 추가 기능 뭐가 바뀌었','#cuBtn': '액션콜 사용 현황 통계 팀원 누가 몇 분 통화 시간 요금 한도 회사 연결 AI 전화', '#teamSetBtn': '팀 서버 앱스 스크립트 코드 업데이트', '[data-nx="setup"]': 'NHC 본사 보장분석부서 연결',
     'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사 회사DB 연동 동기화 북마크 휴대폰 폰', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
@@ -22390,6 +22501,62 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (focus) setTimeout(function(){ var el = $('hs_' + focus); if (!el) return; el.classList.add('hit'); var dt = el.querySelector('details'); if (dt) dt.open = true; try { el.scrollIntoView({ block: 'center' }); } catch(e){} }, 80);
   }
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-help]'); if (!t) return; openHelp(t.id === 'helpBtn' ? null : S.cur); });
+  // ---------- 🚪 돌방 모드 (dolbang.js · 2026-12-07 대표님: "개척 때 빠르게 우리를 소개하고 니즈를 끌어내는 화면 · 내 화면에만 · 준법감시 걸릴 것은 피해서") ----------
+  // 관리자(대표님) 기기에서만: ☰ 메뉴 → 영업 → 🚪 돌방 모드(#doorBtn · sheetDefs vis가 ROLE.admin일 때만 · 검색도 같은 vis) — 팀원 화면 · 패치노트에는 아직 안 넣음
+  // 고객에게 보이는 것: 내 명함 · 시각자료(판례 · 금융당국 자료로 확인한 것만) · 공공기관 무료 조회 QR(고객이 자기 휴대폰으로 찍어 직접 조회 — 앱은 고객 정보를 받지 않음)
+  // 연락처 남기기: 고객이 동의를 누른 때만 이 기기에 새 고객(채널 '돌방')으로 저장. 금액 계산 · 청구 대행 · 보험사 협상 기능은 넣지 않는다(손해사정 · 변호사법 선).
+  async function openDoor(){
+    if (!ROLE.admin) { toast('아직 대표님 기기에서만 쓰는 기능입니다'); return; }
+    if (!window.Dolbang || !window.HelpSvc) { toast('돌방 화면을 불러오지 못했습니다'); return; }
+    try { await BC.load(); } catch(e){}
+    var D = window.Dolbang, tiles = D.tiles(window.HelpSvc), cards = D.cards(), me = fillMe(), bc = BC.cur || {}, org = String(bc.org || '').trim();
+    var qr = function(url){ try { if (!window.qrcode) return ''; var q = window.qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch(e){ return ''; } };
+    var cardH = function(c, i){
+      return '<section class="dcard" data-dci="' + i + '"><div class="dc-tag">' + c.ic + ' ' + esc(c.tag) + '</div><h5>' + esc(c.t) + '</h5><div class="dc-big">' + esc(c.big) + '</div>' +
+        '<div class="dc-flow">' + (c.flow || []).map(function(f){ return '<div class="dc-st"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span>' + (f[2] ? '<em>' + esc(f[2]) + '</em>' : '') + '</div>'; }).join('<i class="dc-ar">›</i>') + '</div>' +
+        '<div class="dc-tip">✔ ' + esc(c.tip) + '</div>' +
+        '<details class="dc-me"><summary>🗣 설계사용 · 근거</summary><div class="dc-ask"><b>던질 질문</b>' + esc(c.ask) + '</div>' + (c.note ? '<div class="dc-ask"><b>주의</b>' + esc(c.note) + '</div>' : '') + '<div class="dc-src"><b>근거</b>' + esc(c.src) + '</div></details></section>';
+    };
+    var tileH = function(h){ return '<button type="button" class="dtile" data-dq="' + h.id + '"><i>' + h.ic + '</i><b>' + esc(h.t) + '</b><small>' + esc(h.by) + '</small></button>'; };
+    var picks = cards.map(function(c){ return [c.id, c.t.replace(/[?‘’]/g, '')]; }).concat(tiles.map(function(h){ return [h.id, h.t]; }));
+    openDlg('<div class="dhead"><h4>🚪 돌방 모드</h4><button type="button" class="btn" id="dScr">🗣 30초 대본</button><button type="button" class="btn" id="dX">닫기</button></div>' +
+      '<div class="drscr" id="dScrB" hidden>' + D.script(org, me).map(function(l){ return '<div>' + esc(l) + '</div>'; }).join('') + '<small>설계사만 보는 대본입니다 (고객 화면이 아님)</small></div>' +
+      '<div class="dintro" id="dIntro"><div class="dme">' + (bc.name ? '<b>' + esc(BC.who()) + '</b>' + (org ? '<span>' + esc(org) + '</span>' : '') : '<b>' + esc(me) + '</b>') + '</div><div class="dhl">' + esc(D.HEAD) + '</div><div class="dnote">' + esc(D.NOTE) + '</div></div>' +
+      '<div class="dsec">🖼 이런 경우 많으세요? <small>옆으로 넘겨 보여 주세요</small></div><div class="dcards" id="dCards">' + cards.map(cardH).join('') + '</div>' +
+      '<div class="dsec">📱 휴대폰으로 직접 조회 <small>누르면 QR — 고객님 휴대폰 카메라로 찍으세요</small></div><div class="dtiles">' + tiles.map(tileH).join('') + '</div><div class="dqr" id="dQr" hidden></div>' +
+      '<div class="dsec">📝 연락처 남기기 <small>원하실 때만</small></div><div class="dform"><input id="dNm" placeholder="성함" autocomplete="off"><input id="dPh" placeholder="휴대폰 번호" inputmode="tel" autocomplete="off">' +
+      '<div class="dpick">' + picks.map(function(p){ return '<label><input type="checkbox" data-dpk="' + esc(p[1]) + '">' + esc(p[1]) + '</label>'; }).join('') + '</div>' +
+      '<label class="dcns"><input type="checkbox" id="dCns"><span>' + esc(D.CONSENT) + '</span></label><div class="dferr" id="dErr"></div><button type="button" class="go" id="dSave">저장하고 상담 약속 잡기</button></div>', 'wide doordlg');
+    var box = $('dlgBox');
+    $('dX').onclick = closeDlg;
+    $('dScr').onclick = function(){ var b = $('dScrB'); b.hidden = !b.hidden; };
+    box.querySelectorAll('[data-dq]').forEach(function(el){ el.onclick = function(){
+      var id = el.dataset.dq, h = tiles.find(function(x){ return x.id === id; }); if (!h) return; var q = $('dQr');
+      box.querySelectorAll('[data-dq]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === el)); });
+      q.hidden = false; q.innerHTML = '<div class="dqr-c">' + (qr(h.url) || '<span class="note">QR을 만들지 못했습니다</span>') + '</div><div class="dqr-t"><b>' + h.ic + ' ' + esc(h.t) + (h.nick ? ' <small>' + esc(h.nick) + '</small>' : '') + '</b><div>' + esc(h.what) + '</div><div class="dqr-n">준비: ' + esc(h.need) + '</div>' + (h.warn ? '<div class="dqr-n">' + esc(h.warn) + '</div>' : '') + '<div class="dqr-u">' + esc(h.url.replace(/^https:\/\//, '')) + '</div><div class="dqr-b"><button type="button" class="btn" data-dext="' + esc(h.url) + '">이 휴대폰에서 열기 ↗</button><button type="button" class="btn" data-dcp="' + esc(h.url) + '">주소 복사</button></div><div class="dqr-s">출처: ' + esc(h.src) + '</div></div>';
+      q.querySelector('[data-dext]').onclick = function(){ openExt(h.url); }; q.querySelector('[data-dcp]').onclick = function(){ copyText(h.url, '주소'); };
+      try { q.scrollIntoView({ block: 'nearest' }); } catch(e){}
+    }; });
+    $('dPh').oninput = function(){ var d = this.value.replace(/\D/g, '').slice(0, 11); this.value = d.length > 7 ? d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; };
+    $('dSave').onclick = async function(){
+      var nm = $('dNm').value.trim(), ph = normPhone($('dPh').value), err = $('dErr');
+      if (!nm) { err.textContent = '성함을 적어 주세요.'; return; }
+      if (!ph) { err.textContent = '휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)'; return; }
+      if (!$('dCns').checked) { err.textContent = '고객님이 동의를 눌러 주셔야 저장합니다. 동의하지 않으시면 저장하지 않습니다.'; return; }
+      var want = []; box.querySelectorAll('[data-dpk]:checked').forEach(function(x){ want.push(x.dataset.dpk); });
+      var memo = '돌방 ' + todayStr() + (want.length ? ' · 관심: ' + want.join(', ') : '');
+      var h = S.list.find(function(x){ return !x.sample && !x.hidden && !x.deleted && normPhone(x.phone) === ph; });
+      var had = !!h; h = h ? Object.assign({}, h) : { status: 'wait', stage: 'lead', ch: 'door', name: nm };
+      if (!h.name) h.name = nm; h.phone = ph; if (!h.ch) h.ch = 'door';
+      h.memo = h.memo ? h.memo + '\n' + memo : memo;
+      if (!h.consent || !h.consent.at) h.consent = { at: Date.now(), h: false, ver: CNS_VER };
+      h = await Store.saveHead(h); S.list = await Store.list();
+      closeDlg(); await openCustomer(h.id);
+      toast(had ? '같은 번호 고객이 있어 그 고객에 적었습니다' : '돌방 고객으로 등록했습니다');
+      try { openAppt(S.cur); } catch(e){}
+    };
+  }
+  document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-door]'); if (!t) return; openDoor(); });
   function openDocs(){
     var c = S.cur, got = c.docs || {};
     var b = String(c.birth || '');
@@ -23404,6 +23571,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="42963ab2457c";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="f91d2399c902";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
