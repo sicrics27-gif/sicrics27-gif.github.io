@@ -5438,7 +5438,10 @@ function HealthAnalyze(all, checkup, sex) {
 
 function HealthUI(root, H) {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  if (!H || !H.years || !H.years.length) { root.innerHTML = '<div class="empty">건강검진 자료가 없습니다. 공단 "검진결과 한눈에 보기" PDF를 함께 올리면 질병예측 분석이 나옵니다.</div>'; return; }
+  if (!H || !H.years || !H.years.length) {
+    // 수치 표는 없고 결과통보서 소견만 있을 때도 소견은 보여 준다 (2026-12-14 — 예전엔 '자료 없음'으로 소견까지 숨었다)
+    if (H && H.opinion && H.opinion.length) { root.innerHTML = opinion() + '<div class="empty">검진 수치 표는 못 읽었습니다. 공단 "검진결과 한눈에 보기" PDF를 함께 넣으면 해마다 수치와 질병예측이 나옵니다.</div>'; return; }
+    root.innerHTML = '<div class="empty">건강검진 자료가 없습니다. 공단 "검진결과 한눈에 보기" PDF를 함께 올리면 질병예측 분석이 나옵니다.</div>'; return; }
   var cur = H.years[H.years.length - 1];
   function ring(s, tone) {
     var r = 36, C = 2 * Math.PI * r, d = s == null ? 0 : C * s / 100;
@@ -7562,6 +7565,9 @@ function HealthUI(root, H) {
     var hdr = (hrow || []).join('|').replace(/\s/g, '');
     // 칸 이름이 조금 다른 서류(자동차보험 진료내역 등)도 알아본다: 상병코드·상병기호 → 기본진료 · 항목명·행위명 → 세부진료 (2026-12-01)
     var kind = /주상병코드/.test(hdr) ? 'basic' : /코드명/.test(hdr) ? 'detail' : /약품명/.test(hdr) ? 'rx' : /입원\(외래\)일수/.test(hdr) ? 'summary' : /상병.{0,2}(코드|기호)/.test(hdr) ? 'basic' : /항목명|행위명/.test(hdr) ? 'detail' : /요양급여내역/.test(first) ? 'recent' : /결과통보서/.test(first) ? 'checkup' : /한번에\s*보기/.test(first) ? 'checkupAll' : 'unknown';
+    // 2026-12-14 대표님: "건강검진 파일(검진 결과내역 · 결과통보서)을 넣었는데 반영이 안 됐다" — 제목이 '검진 결과내역'처럼 조금 다른 검진 서류는 '인식 불가'로 빠졌다
+    //   → 표 머리글로 다른 서류가 아니고 첫 쪽에 검진 낱말이 있으면 검진 서류로 읽는다(여러 해 표면 checkupAll, 아니면 checkup — take 에서 수치까지 꺼냄)
+    if (kind === 'unknown' && CHK_RE.test(first.replace(/\s+/g, ''))) kind = 'checkup';
     if (kind === 'unknown' && first.replace(/\s/g, '').length < 12 && !t1.rows.length) return { kind: 'unknown', scan: true, doc: doc, rows: [], text: '' };
     var rows = t1.rows.slice(), text = [first];
     for (var i = 2; i <= doc.numPages; i++) {
@@ -7571,29 +7577,53 @@ function HealthUI(root, H) {
       if (kind === 'checkup') text.push((await L.PdfTable.pageText(pg)).join('\n'));
     }
     if (kind === 'checkup') text = [(await L.PdfTable.pageText(p1)).join('\n')].concat(text.slice(1));
+    if (kind === 'checkup' && parseCheckupAll(rows)) kind = 'checkupAll';   // 여러 해 수치 표가 있는 검진 서류
+    if (kind === 'checkupAll' && text.length < 2) { text = [(await L.PdfTable.pageText(p1)).join('\n')]; for (var j = 2; j <= Math.min(doc.numPages, 6); j++) text.push((await L.PdfTable.pageText(await doc.getPage(j))).join('\n')); }
     return { kind: kind, rows: rows, text: text.join('\n'), car: isCar };
   }
+  // 검진 서류 알아보는 낱말 (공백을 뺀 첫 쪽 글에서) — 2026-12-14
+  var CHK_RE = /검진결과(내역|통보서|조회|표)?|결과통보서|건강검진|수검자|검진일(자)?|검진기관/;
+  // 검진 수치 항목 이름 (health.js 와 같은 갈래)
+  var CHK_ITEM = /혈압|혈당|총콜레|콜레스테롤|LDL|HDL|중성지방|^AST|^ALT|감마|크레아티닌|사구체|요단백|체질량|허리|혈색소|^신장$|^키$|체중|^몸무게$/;
   function parseCheckupAll(rows) {
-    var yr = rows.find(function (r) { return r.some(function (c) { return c === '검진년도'; }); });
-    var dt = rows.find(function (r) { return r.some(function (c) { return c === '검진일자'; }); });
+    // 머리 줄: '검진년도'(예전) · '검진연도' · '구분' 칸에 연도가 늘어선 줄 · 날짜만 늘어선 줄 (2026-12-14: '검진년도' 글자가 꼭 같을 때만 읽었다)
+    var isY = function (c) { return /^`?\d{2}$|^(19|20)\d{2}(년)?$/.test(String(c).trim()); }, isD = function (c) { return /^(19|20)\d{2}[.\-\/]\s?\d{1,2}[.\-\/]\s?\d{1,2}\.?$/.test(String(c).trim()); };
+    var yr = rows.find(function (r) { return r.some(function (c) { return /^검진\s*(년|연)도$/.test(c); }); }) || rows.find(function (r) { return r.filter(isY).length >= 1 && r.some(function (c) { return /^(검진\s*)?(년도|연도|구분|항목)$/.test(String(c).trim()); }); });
+    var dt = rows.find(function (r) { return r.some(function (c) { return /^검진\s*일(자)?$/.test(String(c).trim()); }); });
+    if (!yr && dt && dt.filter(isD).length) yr = dt.map(function (c) { return isD(c) ? String(c).trim().slice(0, 4) : c; });
     if (!yr) return null;
     var cols = [];
-    yr.forEach(function (c, i) { var m = c.match(/^`?(\d{2})$/); if (m) cols.push({ i: i, y: '20' + m[1] }); });
+    yr.forEach(function (c, i) { var t = String(c).trim().replace(/년$/, ''), m = t.match(/^`?(\d{2})$/), m4 = t.match(/^((19|20)\d{2})$/); if (m) cols.push({ i: i, y: '20' + m[1] }); else if (m4) cols.push({ i: i, y: m4[1] }); });
+    if (!cols.length) return null;
     var items = {};
     rows.forEach(function (r) {
       var label = r.find(function (c) { return c; }); if (!label) return;
       var li = r.indexOf(label);
-      if (/검진년도|검진일자|항목|유의사항/.test(label)) return;
+      if (/검진\s*(년|연)도|검진\s*일|^항목$|^구분$|유의사항/.test(label)) return;
       var vals = {}; var any = false;
       cols.forEach(function (c) { if (c.i > li && r[c.i]) { vals[c.y] = r[c.i]; any = true; } });
       if (any) items[label] = { vals: vals, unit: r[r.length - 2] && !/^\d/.test(r[r.length - 2]) ? r[r.length - 2] : '' };
     });
-    var years = cols.filter(function (c) { return dt && dt[c.i]; }).map(function (c) { return { y: c.y, d: dt[c.i] }; });
+    var used = function (c) { return Object.keys(items).some(function (k) { return items[k].vals[c.y]; }); };
+    var years = cols.filter(function (c) { return dt ? !!dt[c.i] : used(c); }).map(function (c) { return { y: c.y, d: dt ? dt[c.i] : '' }; });
+    if (!years.length) return null;
     return { years: years, items: items };
+  }
+  // 한 해짜리 검진 서류(결과통보서 · 검진 결과내역)에서 수치 꺼내기 → 한눈에 보기와 같은 모양(한 해) (2026-12-14)
+  //   예전엔 결과통보서에서 '▷ 소견' 줄만 읽어 수치가 하나도 안 들어갔고, 건강 탭은 여러 해 표가 없으면 '자료 없음'이었다
+  function oneYear(rows, text, date) {
+    var items = {}, isV = function (v) { v = String(v || '').trim(); return /^(\d{1,3}(\.\d+)?)(\s*\/\s*\d{1,3})?$/.test(v.replace(/\s*(mmHg|mg\/dL|U\/L|g\/dL|cm|kg|kg\/㎡|㎏|mL\/min.*)$/i, '')) || /^(음성|양성|약양성|\(?[-+±]{1,4}\)?)$/.test(v); };
+    var put = function (label, v) { label = String(label).replace(/\s+/g, ''); if (!CHK_ITEM.test(label) || items[label]) return; items[label] = { vals: { y: String(v).trim() }, unit: '' }; };
+    (rows || []).forEach(function (r) { for (var i = 0; i < r.length - 1; i++) { var lab = String(r[i] || '').replace(/\s+/g, ''); if (!lab || !CHK_ITEM.test(lab)) continue; for (var j = i + 1; j < Math.min(r.length, i + 4); j++) if (isV(r[j])) { put(lab, r[j]); break; } } });
+    String(text || '').split('\n').forEach(function (l) { var m = /^\s*([가-힣A-Za-z()·\s]{1,16}?)\s*[:：]?\s+((\d{1,3}(\.\d+)?)(\s*\/\s*\d{1,3})?|음성|양성|약양성)\b/.exec(l); if (m) put(m[1], m[2]); });
+    var ks = Object.keys(items); if (ks.length < 3) return null;   // 수치가 셋도 안 나오면 이 모양이 아님 — 지어내지 않는다
+    var d = String(date || '').replace(/\s/g, ''), y = (/(19|20)\d{2}/.exec(d) || [new Date().getFullYear() + ''])[0];
+    ks.forEach(function (k) { items[k].vals = (function (o) { var r = {}; r[y] = o.y; return r; })(items[k].vals); });
+    return { years: [{ y: y, d: d }], items: items, one: 1 };
   }
   function parseCheckup(text) {
     var out = { date: '', judge: '', lines: [] };
-    var m = text.match(/검진일\s*([\d.]+)/); if (m) out.date = m[1];
+    var m = text.match(/검\s*진\s*일\s*(?:자)?\s*[:：]?\s*((?:19|20)\d{2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{1,2})/); if (m) out.date = m[1].replace(/\s+/g, '');   // 글자 사이가 띄어 읽혀도 (2026-12-14)
     var lines = text.split('\n'), res = [];
     for (var i = 0; i < lines.length; i++) {
       var l = lines[i].trim();
@@ -7716,8 +7746,10 @@ function HealthUI(root, H) {
           var nm = r.rows.find(function (x) { return x.indexOf('성명') >= 0; }); if (nm) meta.name = nm.filter(function (c) { return c; })[1] || meta.name;
           var rr = r.rows.map(function (x) { return x.join(' '); }).join(' ').match(/\d{6}-([1-8])/); if (rr) meta.sex = /[1357]/.test(rr[1]) ? 'M' : 'F';
         }
-        if (r.kind === 'checkupAll') { var ca = parseCheckupAll(r.rows); if (ca && (!isPhoto || !meta.checkupAll)) meta.checkupAll = ca; }
-        if (r.kind === 'checkup') { var rr2 = (r.text || '').match(/\d{6}-([1-8])/); if (rr2 && !meta.sex) meta.sex = /[1357]/.test(rr2[1]) ? 'M' : 'F'; var cu = parseCheckup(r.text); if (isPhoto && meta.checkup) { meta.checkup.lines = meta.checkup.lines.concat(cu.lines); if (!meta.checkup.date) meta.checkup.date = cu.date; if (!meta.checkup.name) meta.checkup.name = cu.name; } else meta.checkup = cu; if (meta.checkup.name && !meta.name) meta.name = meta.checkup.name; }
+        if (r.kind === 'checkupAll') { var ca = parseCheckupAll(r.rows); if (ca && (!isPhoto || !meta.checkupAll)) meta.checkupAll = ca; if (r.text && /▷|소견|판정/.test(r.text) && !meta.checkup) { var cuA = parseCheckup(r.text); if (cuA.lines.length) meta.checkup = cuA; } }
+        if (r.kind === 'checkup') { var rr2 = (r.text || '').match(/\d{6}-([1-8])/); if (rr2 && !meta.sex) meta.sex = /[1357]/.test(rr2[1]) ? 'M' : 'F'; var cu = parseCheckup(r.text); if (isPhoto && meta.checkup) { meta.checkup.lines = meta.checkup.lines.concat(cu.lines); if (!meta.checkup.date) meta.checkup.date = cu.date; if (!meta.checkup.name) meta.checkup.name = cu.name; } else meta.checkup = cu; if (meta.checkup.name && !meta.name) meta.name = meta.checkup.name;
+          // 결과통보서·결과내역 한 해 수치 → 여러 해 표(한눈에 보기)가 없을 때만 그 자리에 (2026-12-14)
+          if (!meta.checkupAll || meta.checkupAll.one) { var oy = parseCheckupAll(r.rows || []) || oneYear(r.rows, r.text, cu.date); if (oy && (!meta.checkupAll || (oy.years[0] && meta.checkupAll.years[0] && oy.years[0].y > meta.checkupAll.years[0].y))) meta.checkupAll = oy; } }
     }
     if (input.tuyak) input.rx = A.mergeRx(input.rx || [], input.tuyak);
     var coverage = meta.covList && L.Coverage ? L.Coverage.merge(meta.covList) : null; delete meta.covList;
@@ -7726,7 +7758,7 @@ function HealthUI(root, H) {
     return { photo: photo, coverage: coverage, proposals: proposals, propOnly: !!proposals && !coverage && !medical && !Object.keys(input).length, medical: medical, covOnly: !!coverage && !medical && !Object.keys(input).length, input: input, meta: meta, states: states, needPw: needPw, sheetPw: sheetPw, sheetWhy: sheetWhy, ok: medical || !!coverage || !!proposals };
   }
 
-  var api = { ingest: ingest, sniff: sniff, isImg: isImg, pwList: pwList, KIND_LABEL: KIND_LABEL };
+  var api = { ingest: ingest, sniff: sniff, isImg: isImg, pwList: pwList, KIND_LABEL: KIND_LABEL, parseCheckupAll: parseCheckupAll, oneYear: oneYear, CHK_RE: CHK_RE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ingest = api;
 })(this);
 
@@ -11268,6 +11300,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 73, d: '2026-12-14', ic: '🛡️', t: '보장분석 여러 명 한 번에: 파일 이름 상관없이 끌어다 놓기·여러 개 고르기', s: "메리츠·KB 보장분석 PDF를 여러 개 한꺼번에 끌어다 놓거나(PC) 골라도(휴대폰) PDF 속 이름·생년월일로 고객을 찾아 각자 넣습니다. 예전엔 파일 이름에 '보장분석'이 있어야만 나눠 넣었고, 아니면 한 고객 창에 같이 들어갔습니다. 못 찾은 파일은 끝에 고객을 고르거나 새로 등록합니다.", w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 고객 탭 ＋ 추가 → 🛡️ 보장분석' },
+    { id: 72, d: '2026-12-14', ic: '🩺', t: '건강검진 파일이 반영 안 되던 것: 검진 결과내역 · 결과통보서 · 검진만 따로 더하기', s: "제목이 '검진 결과내역'인 건강검진 PDF는 알아보지 못해 조용히 빠졌고, 결과통보서는 소견만 읽어 건강 분석 탭에 '자료 없음'으로 나왔습니다. 이제 두 서류 모두 수치(혈압·혈당·콜레스테롤 등)와 소견을 읽어 건강 분석 탭에 보여 줍니다. 이미 분석한 고객은 건강검진 PDF만 넣어도 병원 자료는 그대로 두고 검진만 더해집니다.", w: '고객 화면 → 병력파악(파일 첨부) → 건강검진 PDF만 넣고 분석 시작 → 건강 분석 탭' },
     { id: 71, d: '2026-12-14', ic: '🩺', t: '고지 결과: 최초진단을 맨 위에 · 간편은 약 변경만 · 병력 줄 간단히', s: "3개월 이내 진료는 🆕 처음 진단받은 병이 맨 위에 나오고, 병마다 최초진단 날짜·병원이 붙습니다. 간편(유병자) 상품은 원래 다니던 병으로 같은 약을 받은 통원은 고지에서 빼고(📌 몇 건 뺐는지는 한 줄로 남김) 약이 새로 생기거나 늘어난 것만 💊로 보여 줍니다. 고지 대상 카드와 '결과 정리 복사' 글은 '없음' 줄을 빼고 병마다 몇 줄로 줄였습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기' },
     { id: 70, d: '2026-12-14', ic: '⚡', t: '병력파악이 멈춘 것처럼 보이던 것: 화면을 붙잡지 않고 읽기 · 진행 표시', s: "[분석 시작]을 누르면 PDF를 읽는 동안 화면이 통째로 멈춰 오래 걸리던 것을 고쳤습니다. PDF는 화면 뒤에서 읽고, 단추에 '읽는 중 2/7 · 40%'처럼 몇 번째 파일을 얼마나 읽었는지, 그다음 '판정표 만드는 중…'이 보입니다.", w: '고객 화면 → 병력파악(파일 첨부) → 분석 시작' },
     { id: 69, d: '2026-12-04', ic: '📱', t: '폴드 와이드도 폴드8처럼: 두 칸 + 아래 메뉴 줄', s: "화면이 조금 더 넓은 폴드(와이드)를 펼치면 PC 화면처럼 나오던 것을, 폴드8처럼 왼쪽 고객 목록 · 오른쪽 고객 화면 두 칸에 아래 메뉴 줄(싯플랜·고객·전화·지도·메뉴)로 보여 줍니다. 마우스를 쓰는 PC는 그대로입니다.", w: '폴드를 펼치면 자동' },
@@ -21498,7 +21532,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 
   // ================= 건강 분석 =================
   function renderHealth(box){
-    if (!S.HP || !S.HP.years.length) { box.innerHTML = '<div class="empty">건강검진 자료가 없습니다. 공단 <b>건강검진 결과 한눈에 보기</b> PDF를 넣고 다시 분석하면 질병예측을 볼 수 있습니다.</div>'; return; }
+    if (!S.HP || (!S.HP.years.length && !(S.HP.opinion || []).length)) { box.innerHTML = '<div class="empty">건강검진 자료가 없습니다. 공단 <b>건강검진 결과 한눈에 보기</b> PDF를 넣고 다시 분석하면 질병예측을 볼 수 있습니다.</div>'; return; }
     box.innerHTML = '<div class="hbar"><span class="note">공단 건강검진 수치 기반 · 의학적 진단이 아닌 참고 자료</span><button class="btn lg pri sp" type="button" data-dl="health">' + IC.save + '질병예측 리포트 저장</button></div><div id="hpBox" class="hp"></div>';
     HealthUI($('hpBox'), S.HP);
   }
@@ -21770,7 +21804,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     return docShell(S.cur.name + ' 병력분석 리포트(' + V.p.title + ')', body, script);
   }
   function buildHealthReport(){
-    var head = '<div class="prbar"><button class="btn pri" onclick="window.print()">인쇄</button></div><header class="rhead"><div class="eyebrow">질병예측 리포트 · 건강검진</div><h2>' + esc(S.cur.name) + ' 고객님 건강상태 분석</h2><div class="rmeta"><div>작성일<b class="mono">' + todayStr() + '</b></div><div>검진 연도<b class="mono">' + S.HP.years.map(function(y){ return y.y; }).join(', ') + '</b></div></div></header>' +
+    var head = '<div class="prbar"><button class="btn pri" onclick="window.print()">인쇄</button></div><header class="rhead"><div class="eyebrow">질병예측 리포트 · 건강검진</div><h2>' + esc(S.cur.name) + ' 고객님 건강상태 분석</h2><div class="rmeta"><div>작성일<b class="mono">' + todayStr() + '</b></div><div>검진 연도<b class="mono">' + (S.HP.years.map(function(y){ return y.y || y; }).join(', ') || S.HP.checkDate || '-') + '</b></div></div></header>' +
       '<div class="note">국민건강보험공단 건강검진 수치를 바탕으로 한 통계적 참고 자료이며, 의학적 진단을 대신하지 않습니다.</div><div id="hp" class="hp"></div>';
     var script = '<script>var H=' + jsonSafe(S.HP) + ';' + HealthUI.toString() + ';HealthUI(document.getElementById("hp"),H);<\/script>';
     return docShell(S.cur.name + ' 질병예측 리포트(건강검진)', head, script);
@@ -22967,7 +23001,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var xl = fs.filter(function(f){ return POL.isSheetName(f) && !f._np; });
     if (xl.length) { xl.forEach(function(f){ try { f._np = 1; } catch(e){} }); POL.take(xl, true).then(function(hit){ if (hit) window.__sharedFiles = []; else sharedIn(); }, function(){ sharedIn(); }); return; }
     // 보험사 고객등록 서류(동의서 등) PDF → 팩스로 보내기 창 (2026-11-09)
-    var cvs = fs.filter(function(f){ return covIsName(f.name); });
+    // 🛡️ 보장분석 여러 명: 파일 이름에 '보장분석'이 없어도(고객 이름·날짜로 저장한 파일) PDF 첫 쪽을 들여다보고 알아본다 (2026-12-14 대표님 "보장분석표 한 번에 드래그앤드롭·첨부 · 각 고객 이름 알아서 찾아 반영")
+    //   예전엔 이름에 '보장분석'이 없으면 여러 명 파일이 한 고객의 병력파악 창으로 같이 들어갔다
+    if (!$('fdrop') && fs.length >= 2 && fs.some(function(f){ return !f._cp; })) { fs.forEach(function(f){ try { f._cp = 1; } catch(e){} }); covPeekAll(fs).then(function(){ sharedIn(); }, function(){ sharedIn(); }); return; }
+    var cvs = fs.filter(function(f){ return covIsName(f.name) || f._cv; });
     if (cvs.length >= 2 && !$('fdrop')) { window.__sharedFiles = fs.filter(function(f){ return cvs.indexOf(f) < 0; }); toast('보장분석 ' + cvs.length + '개 · 고객별로 나눠 넣는 중…', 4000); covBatch(cvs); return; }
     var fax = fs.filter(function(f){ return /고객\s*등록|등록\s*신청|동의서|팩스|fax/i.test(f.name || ''); });
     if (fax.length) { window.__sharedFiles = fs.filter(function(f){ return fax.indexOf(f) < 0; }); openFaxSend(fax); return; }
@@ -23095,7 +23132,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="note"><button type="button" class="lnk2" id="fDocs">' + IC.doc + ' 서류를 아직 안 받았다면: 사이트 바로가기</button></div>' +
       (S.data && S.DD ? '<div class="prevrec">지난 병력파악 · 자료 조회 <b>' + dot(S.DD.asOf) + '</b> · 마지막 진료 ' + dot(S.DD.last) + ' · 분석 ' + dot(S.DD.analyzed) + '</div>' : '') +
       ((function(){ var mi = hxMiss(c); return mi && mi.length ? '<div class="fneed" style="display:block">📋 지난 병력파악에서 빠진 자료: <b>' + esc(mi.map(function(x){ return x[1]; }).join(' · ')) + '</b><br><small>이번에 같이 넣거나, 결과 화면 \'자료 점검\'에서 받음·해당 없음으로 체크하세요.</small></div>' : ''; })()) +
-      (S.data && !S.data.covOnly ? '<div class="fwarn">병원 자료를 넣으면 이전 분석 결과를 새 자료로 바꿉니다. 필요한 파일을 모두 다시 넣어 주세요.<br><b>보장분석 PDF만</b> 넣으면 병원 자료는 그대로 두고 보장 현황만 바꿉니다.</div>' : '') +
+      (S.data && !S.data.covOnly ? '<div class="fwarn">병원 자료를 넣으면 이전 분석 결과를 새 자료로 바꿉니다. 필요한 파일을 모두 다시 넣어 주세요.<br><b>보장분석 PDF만</b> 넣으면 병원 자료는 그대로 두고 보장 현황만 바꿉니다. <b>건강검진 PDF만</b> 넣으면 건강검진만 더합니다.</div>' : '') +
       '<div class="ferr" id="ffErr"></div><div class="fchoice" id="fChoice" hidden></div><div class="mrow"><button class="btn lg" type="button" id="fClear" style="margin-right:auto">모두 빼기</button><button class="btn lg" type="button" id="fCancel2">닫기</button><button class="go" type="button" id="fGo">분석 시작</button></div>', 'wide fbox');
     drawFiles('');
     if ((window.__sharedFiles || []).length) { var sf = window.__sharedFiles; window.__sharedFiles = []; setTimeout(function(){ takeFiles(sf); }, 50); }
@@ -23144,6 +23181,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     contAfterCov();
     function contAfterCov(){
     if (R.covOnly || R.propOnly) { finishCoverage(R.coverage, R.proposals); return; }
+    // 건강검진 PDF만 넣었을 때: 병원 자료(이전 분석)는 그대로 두고 검진만 더한다 (2026-12-14 대표님 "건강검진 첨부했는데 반영 안 됨 · 나머지 고객도 반영")
+    if (!Object.keys(R.input || {}).length && !R.coverage && (R.meta.checkupAll || R.meta.checkup) && S.data && !S.data.covOnly && S.data.input) { finishCheckupOnly(R); return; }
     var go = function(excluded){
       var nd = dataDates({ input: R.input, base: todayStr() });
       if (S.data && S.DD && S.DD.asOf && nd.asOf && nd.asOf < S.DD.asOf) {
@@ -23559,6 +23598,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (!c1.length && cv.birth) c1 = L0.filter(function(x){ return x.birth === cv.birth && (!nm || x.name.replace(/\s/g, '')[0] === nm[0]); });
     return c1;
   }
+  // 파일 속을 보고 보장분석인지 (첫 쪽 글 · 잠긴 PDF는 모름 → 그대로 둠) — 이 기기 안에서만
+  var COV_TXT = /보장\s*분석|님의\s*건강을\s*위한|보험\s*가입\s*현황|보장\s*현황/, NOT_COV = /주상병코드|요양급여|결과통보서|코드명|약품명/;
+  async function covPeek(u){
+    var k = Ingest.sniff(u);
+    if (k === 'zip') { try { var z = await JSZip.loadAsync(u, { decodeFileName: decodeName }), ns = Object.keys(z.files).filter(function(n){ return !z.files[n].dir && !/__MACOSX|\/\._/.test(n); }); for (var i = 0; i < Math.min(ns.length, 3); i++) { var iu = await z.files[ns[i]].async('uint8array'); if (Ingest.sniff(iu) === 'pdf' && await covPeek(iu)) return true; } } catch(e){} return false; }
+    if (k !== 'pdf') return false;
+    var tk = L.pdfjsLib.getDocument({ data: u.slice(0), isEvalSupported: false }), hit = false;
+    try { var doc = await tk.promise, t = (await L.PdfTable.pageText(await doc.getPage(1))).join(' '); t = t.replace(/\s+/g, ''); hit = COV_TXT.test(t) && !NOT_COV.test(t); } catch(e){}
+    try { tk.destroy(); } catch(e){}
+    return hit;
+  }
+  async function covPeekAll(fs){
+    for (var i = 0; i < fs.length; i++) { var f = fs[i]; if (covIsName(f.name)) continue; if (!/pdf|zip/i.test((f.type || '') + ' ' + (f.name || ''))) continue;
+      try { var u = f.data || new Uint8Array(await f.arrayBuffer()); if (await covPeek(u)) f._cv = 1; } catch(e){} }
+  }
   async function covRead(f){
     var R = null; try { R = await Ingest.ingest(L, [f], '', null); } catch(e){}
     if (R && R.coverage) return R.coverage;
@@ -23633,10 +23687,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   async function openCovBatch(){
     var inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true; inp.accept = 'application/pdf,.pdf,.zip,application/zip';
     inp.onchange = function(){ var fs = [].slice.call(inp.files || []); if (fs.length) covBatch(fs); };
-    openDlg('<h4>🛡️ 보장분석 한꺼번에 넣기</h4><div class="form"><p class="note" style="margin:0 0 8px">메리츠·KB 보장분석 PDF를 <b>여러 개 한 번에</b> 고르세요(zip도 됩니다). PDF 속 이름·생년월일로 고객을 찾아 각자 넣습니다.</p>' +
-      '<p class="note">휴대폰: 파일 선택 창 → <b>구글 드라이브</b> → 보장분석 폴더 → 파일 하나를 <b>길게 눌러</b> 여러 개 선택(또는 ⋮ → 모두 선택) → 선택.<br>폴더 전체를 다시 골라도 <b>새로 바뀐 고객만</b> 반영되고 나머지는 건너뜁니다.</p></div>' +
-      '<div class="mrow"><button class="btn lg" type="button" id="cbX0">닫기</button><button class="go" type="button" id="cbPick">📂 파일 고르기</button></div>');
-    $('cbX0').onclick = closeDlg; $('cbPick').onclick = function(){ closeDlg(); inp.click(); };
+    openDlg('<h4>🛡️ 보장분석 한꺼번에 넣기</h4><div class="form"><p class="note" style="margin:0 0 8px">메리츠·KB 보장분석 PDF를 <b>여러 명 것을 한 번에</b> 넣으세요(zip도 됩니다). 파일 이름은 상관없고, PDF 속 이름·생년월일로 고객을 찾아 각자 넣습니다.</p>' +
+      '<label class="fdrop" id="cbDrop" for="cbIn"><b>' + (IS_DESKTOP || matchMedia('(hover:hover)').matches ? '여기에 파일을 끌어다 놓거나 눌러서 고르기' : '눌러서 파일 여러 개 고르기') + '</b><small>PDF · zip 여러 개</small><input id="cbIn" type="file" multiple hidden accept="application/pdf,.pdf,.zip,application/zip"></label>' +
+      '<p class="note">휴대폰: 파일 선택 창 → <b>구글 드라이브</b> → 보장분석 폴더 → 파일 하나를 <b>길게 눌러</b> 여러 개 선택(또는 ⋮ → 모두 선택) → 선택.<br>PC: 폴더에서 여러 개를 골라(Ctrl+A) 이 칸이나 프로그램 아무 데나 끌어다 놓아도 됩니다.<br>폴더 전체를 다시 넣어도 <b>새로 바뀐 고객만</b> 반영되고 나머지는 건너뜁니다. 누구인지 못 찾은 파일은 끝에 고객을 고르거나 새로 등록합니다.</p></div>' +
+      '<div class="mrow"><button class="btn lg" type="button" id="cbX0">닫기</button></div>');
+    $('cbX0').onclick = closeDlg;
+    var go = function(list){ var fs = [].slice.call(list || []); if (!fs.length) return; closeDlg(); toast('보장분석 ' + fs.length + '개 · 고객별로 나눠 넣는 중…', 4000); covBatch(fs); };
+    $('cbIn').addEventListener('change', function(){ go(this.files); });
+    var dz = $('cbDrop');
+    ['dragenter', 'dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('on'); }); });
+    ['dragleave', 'drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('on'); }); });
+    dz.addEventListener('drop', function(e){ e.stopPropagation(); if (e.dataTransfer && e.dataTransfer.files) go(e.dataTransfer.files); });
+    void inp;
   }
   async function finishCoverage(cv, props){
     var gfs = FILES.slice();
@@ -23660,6 +23722,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     box.scrollIntoView({ block: 'nearest' });
   }
   function hideChoice(){ var box = $('fChoice'); if (box) { box.hidden = true; box.innerHTML = ''; } }
+  async function finishCheckupOnly(R){
+    var d = S.data, m = d.meta = d.meta || {}, kinds = m.kinds = m.kinds || {};
+    if (R.meta.checkupAll) { m.checkupAll = R.meta.checkupAll; kinds.checkupAll = 1; }
+    if (R.meta.checkup) { m.checkup = R.meta.checkup; kinds.checkup = 1; }
+    if (R.meta.sex && !m.sex) m.sex = R.meta.sex;
+    d.files = (d.files || []).concat(FILES.map(function(f){ return { name: f.name, kind: (R.states[f.name] || {}).kind || '' }; }));
+    compute();
+    if (!S.cur.sample) { await Store.saveData(S.cur.id, d); await updateHeadSummary(); }
+    closeDlg(); S.tab = 'health'; renderList(); renderCustomer();
+    toast('건강검진을 더했습니다 · 병원 자료 분석은 그대로입니다');
+  }
   async function finishAnalysis(R, excluded){
     // 판정 계산은 잠깐 화면을 붙잡으므로, 그 전에 '판정표 만드는 중'을 먼저 그려 둔다 (2026-12-14 — 예전엔 단추가 '분석 시작'으로 돌아간 채 멈춰 보였다)
     var fb = $('fGo'); if (fb) { fb.disabled = true; fb.textContent = '판정표 만드는 중…'; }
@@ -23744,6 +23817,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="d62c4728f5a8";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="7750a7945a2d";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
