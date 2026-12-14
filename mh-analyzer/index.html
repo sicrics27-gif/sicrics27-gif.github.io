@@ -4074,6 +4074,8 @@ tr.m3keep td{opacity:.75}
 .dv-copy span{color:var(--ink2);font-size:13px;line-height:1.5;flex:1;min-width:200px}
 .dv-copy small{color:var(--mute)}
 .dv-copy .dv-cpb{display:flex;gap:8px;flex-wrap:wrap}
+/* 💬 문자·카톡 보내기 창 아래 단추 (2026-12-14 주간 점검): 좁은 화면(PC 창을 좁히거나 폴드)에서 '닫/기'·'복/사'처럼 글자가 세로로 쪼개지던 것 → 글자는 한 줄로, 넘치면 다음 줄로 */
+@media (max-width:560px){.kbox .mrow{flex-wrap:wrap}.kbox .mrow>button{white-space:nowrap}.kbox .mrow>#msgDone{flex:1 1 100%}}
 
 </style>
 </head>
@@ -9667,11 +9669,11 @@ var Policy = (function () {
   // 📋 증권 미전달 목록 글 (2026-12-14 대표님: "증권 미전달한 것들 비서한테 고객명 · 보험사 · 증권번호 정리해서 보내야 하는데 병력파악처럼 버튼 하나로 복사")
   //   한 줄에 한 계약 '보험사   증권번호   계약자' (대표님이 보내 주신 모양 그대로 · 칸 사이 빈칸 3개) · 계약자 가나다 → 그 안에서 계약일 순
   //   o = { today, which: 'main'(석 달 넘은 예전 계약 빼고 · 기본) | 'old'(석 달 넘은 것만) | 'all', key: 계약자 열쇠(한 고객만) }
-  // 2026-12-14 오후 대표님: "이름 묶어서 — 김미영 메리츠 / 증권번호 증권번호" · "손해사 · 생명사 따로 붙여넣기"
+  // 2026-12-14 오후 대표님: "이름 묶어서 — 홍길동 메리츠 / 증권번호 증권번호" · "손해사 · 생명사 따로 붙여넣기"
   //   → 고객 이름 · 보험사마다 한 묶음: 첫 줄 '고객명 보험사', 다음 줄 증권번호를 빈칸으로 이어서, 묶음 사이 빈 줄
   //   o.kind = '손해' | '생명' | '' (엑셀의 생보/손보 칸 → 없으면 보험사 이름으로 · kindOfCo)
   function dvKind(x) { var k = String(x.kind || ''); return /생/.test(k) ? '생명' : /손/.test(k) ? '손해' : kindOfCo(x.co); }
-  function noOrd(a, b) {   // 증권번호 순서: 앞부분 글자 → 끝 숫자 크기 (6AFHL-8700 < 6AFHL-18383)
+  function noOrd(a, b) {   // 증권번호 순서: 앞부분 글자 → 끝 숫자 크기 (TEST-8700 < TEST-18383)
     var m = String(a).match(/^(.*?)(\d+)$/), n = String(b).match(/^(.*?)(\d+)$/);
     if (m && n && m[1] === n[1]) return (+m[2]) - (+n[2]);
     return String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0;
@@ -11346,7 +11348,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
-    { id: 77, d: '2026-12-14', ic: '📋', t: '증권 미전달 복사: 손해보험사 · 생명보험사 따로 · 고객별 묶음', s: "증권 전달 관리 맨 위 [📋 손해보험사 복사] · [📋 생명보험사 복사] · [📋 전체]. 고객 · 보험사마다 '김미영 메리츠화재' 다음 줄에 증권번호를 이어서 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
+    { id: 77, d: '2026-12-14', ic: '📋', t: '증권 미전달 복사: 손해보험사 · 생명보험사 따로 · 고객별 묶음', s: "증권 전달 관리 맨 위 [📋 손해보험사 복사] · [📋 생명보험사 복사] · [📋 전체]. 고객 · 보험사마다 '홍길동 메리츠화재' 다음 줄에 증권번호를 이어서 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 76, d: '2026-12-14', ic: '📋', t: '증권 미전달 목록 버튼 하나로 복사', s: "증권 전달 관리 맨 위 [📋 미전달 목록 복사]를 누르면 '보험사   증권번호   고객명'이 한 줄씩 복사됩니다. 비서·담당자에게 그대로 붙여 넣으면 됩니다. 고객 카드의 [📋 복사]는 그 고객 것만, 석 달 넘은 예전 계약은 🗄 묶음에서 따로 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 75, d: '2026-12-14', ic: '👥', t: '고객 맞추기 정확도 · 같은 사람 한 명으로 · 없는 고객은 자동 등록', s: "보장분석·병력 파일을 넣을 때 생년월일 적는 모양이 달라도(1976-03-18 · 19760318) 같은 사람으로 찾고, 고객 목록에 없는 사람은 PDF 속 이름·생년월일로 새로 등록해 바로 넣습니다('누구인지 못 찾음' 없음). 이름이 없거나 가려진 파일은 넘깁니다. 이름이 같고 번호가 같거나 생년월일이 한 자리만 다른 고객은 한 명으로 합칩니다.", w: '＋ 추가 → 📥 가져오기 · 파일 넣기 / PC 끌어다 놓기' },
     { id: 74, d: '2026-12-14', ic: '📥', t: '모든 파일을 한 곳에서: 섞어 넣어도 종류·고객별로 차례로', s: '병력 PDF·투약이력·건강검진·가입제안서·보장분석·보유계약·출금방·고객표·알마인드를 한꺼번에 넣어도 종류와 고객을 알아서 나눠 하나씩 차례로 넣습니다(앞 창을 닫거나 분석이 끝나면 다음). 여러 고객의 병력 파일도 고객마다 따로 분석합니다.', w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 휴대폰: ＋ 추가 → 📥 가져오기 · 파일 넣기' },
@@ -22917,7 +22919,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="cinfo"><button type="button" data-cv="' + esc(c.name) + '" data-cl="이름">이름 <b>' + esc(c.name) + '</b> 복사</button>' +
       '<button type="button" data-cv="' + esc(b) + '" data-cl="생년월일 8자리">생년월일 <b>' + esc(b) + '</b> 복사</button>' +
       '<button type="button" data-cv="' + esc(b.slice(2)) + '" data-cl="생년월일 6자리">6자리 <b>' + esc(b.slice(2)) + '</b> 복사</button>' +
-      '<span class="cph"><input id="cPhone" inputmode="tel" placeholder="고객 휴대폰 (저장 안 함)" autocomplete="off"><button type="button" id="cPhoneCp">복사</button></span></div>' +
+      // 2026-12-14 주간 점검: 고객 화면에 이미 저장된 번호를 여기서 또 쳐야 했음 → 저장된 번호로 미리 채움(다른 번호로 고쳐 쓸 수 있음)
+      '<span class="cph"><input id="cPhone" inputmode="tel" placeholder="고객 휴대폰 (저장 안 함)" autocomplete="off" value="' + esc(String(c.phone || '').replace(/[^\d]/g, '')) + '"><button type="button" id="cPhoneCp">복사</button></span></div>' +
       '<div class="dlist">' + DOCS.map(function(d, i){
         return '<div class="ditem' + (got[d.id] ? ' on' : '') + '"><div class="dh"><label class="dck"><input type="checkbox" data-doc="' + d.id + '"' + (got[d.id] ? ' checked' : '') + '><span>' + (i + 1) + '. ' + esc(d.t) + '</span></label>' +
           '<button type="button" class="btn pri" data-ext="' + esc(d.url) + '">사이트 열기 ↗</button>' + (d.alt ? '<button type="button" class="btn" data-ext="' + esc(d.alt.url) + '">' + esc(d.alt.t) + ' ↗</button>' : '') + '</div>' +
@@ -24040,6 +24043,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="23e394b65d85";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="e4a41e6b7ae3";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
