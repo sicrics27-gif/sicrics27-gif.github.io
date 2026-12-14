@@ -4064,6 +4064,10 @@ html.split .side>#newCust{display:none!important}   /* 앞쪽 'html.split #newCu
 .brief.m3keep{opacity:.8;text-align:left}
 tr.m3keep td{opacity:.75}
 .m3kd{margin-top:10px}.m3kd>summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:6px 0}
+/* 📥 가져오기 · 파일 넣기: 끌어다 놓는 칸 (2026-12-14) — .go 금색 단추 모양을 덮고 점선 칸으로 */
+.impall .iadrop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 16px;height:auto;white-space:normal;border:2px dashed var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:14px;min-height:150px;justify-content:center}
+.impall .iadrop b{font-size:16px}.impall .iadrop small{font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.55}
+.impall .iadrop.on{background:var(--accent);color:#fff}.impall .iadrop.on small{color:#fff}
 
 </style>
 </head>
@@ -9986,6 +9990,8 @@ var Policy = (function () {
       if (!quiet) C.toast('계약 리스트를 찾지 못했습니다 · "증권번호", "계약자" 칸이 있는 엑셀인지 확인해 주세요');
       return false;
     }
+    // 넣기 창을 띄우지 않고 계약 리스트 엑셀인지만 (📥 한 곳에서 모든 파일 · 2026-12-14)
+    async function test(f) { try { return !!sheets(await bytes(f)); } catch (e) { return false; } }
     async function pick() { var fs = await C.pickFiles('.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel', false); if (fs && fs.length) await take(fs); }
     function openPreview(file, p) {
       var hint = asOfHint(file.name) || (file.mod ? ymd(new Date(file.mod)) : '') || C.today();
@@ -10284,7 +10290,7 @@ var Policy = (function () {
       return '<div class="pccard"><div class="pch"><b>📑 회사 계약 ' + L.length + '건</b><small>' + (act.length ? '월 ' + fmt(prem) + '원' : '') + (d.asOf ? ' · ' + dot(d.asOf) + ' 보유계약 기준' : '') + '</small>' + (needN ? '<button type="button" class="pb dvgo" data-dvall="' + esc(norm(name)) + '" data-dvins="1">✓ 증권 전달 기록' + (needN > 1 ? ' ' + needN + '건' : '') + '</button>' : '') + '<button type="button" class="pb" data-polname="' + esc(name) + '">장부에서 보기</button></div>' + rows + '</div>';
     }
     async function synced() { await load(); await recon(); if (C.isView() && $('dlg').hidden) draw(true); relist(); }
-    return { show: show, showDv: showDv, dvRec: dvRecName, mode: function () { return P.mode; }, pick: pick, take: take, isNote: isNote, takeNote: takeNote, noteFiles: noteFiles, pickNote: pickNote, chip: chip, card: card, synced: synced, isSheetName: isSheetName, info: info, sum: sum, markName: markName };
+    return { show: show, showDv: showDv, dvRec: dvRecName, mode: function () { return P.mode; }, pick: pick, take: take, test: test, isNote: isNote, takeNote: takeNote, noteFiles: noteFiles, pickNote: pickNote, chip: chip, card: card, synced: synced, isSheetName: isSheetName, info: info, sum: sum, markName: markName };
   }
 
   return { ID: ID, parse: parse, isList: isList, asOfHint: asOfHint, blank: blank, apply: apply, merge: merge, setDv: setDv, dvBoard: dvBoard, noteFresh: noteFresh, DV_HOW: DV_HOW, wipe: wipe, stats: stats, recent: recent, noteMine: noteMine, view: view, aoa: aoa, pageHtml: pageHtml, bodyHtml: bodyHtml, previewHtml: previewHtml, noteParse: noteParse, noteApply: noteApply, findFinal: findFinal, linkPre: linkPre, stale: stale, isEml: isEml, mimeLeaves: mimeLeaves, leafIsText: leafIsText, bin: bin, setHolder: setHolder, coSame: coSame, EV_T: EV_T, inactive: inactive, needDv: needDv, unpaid: unpaid, behind: behind, lapse: lapse, ymd: ymd, ym: ym, ui: ui };
@@ -11300,6 +11306,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 75, d: '2026-12-14', ic: '👥', t: '고객 맞추기 정확도 · 같은 사람 한 명으로 · 없는 고객은 자동 등록', s: "보장분석·병력 파일을 넣을 때 생년월일 적는 모양이 달라도(1976-03-18 · 19760318) 같은 사람으로 찾고, 고객 목록에 없는 사람은 PDF 속 이름·생년월일로 새로 등록해 바로 넣습니다('누구인지 못 찾음' 없음). 이름이 없거나 가려진 파일은 넘깁니다. 이름이 같고 번호가 같거나 생년월일이 한 자리만 다른 고객은 한 명으로 합칩니다.", w: '＋ 추가 → 📥 가져오기 · 파일 넣기 / PC 끌어다 놓기' },
+    { id: 74, d: '2026-12-14', ic: '📥', t: '모든 파일을 한 곳에서: 섞어 넣어도 종류·고객별로 차례로', s: '병력 PDF·투약이력·건강검진·가입제안서·보장분석·보유계약·출금방·고객표·알마인드를 한꺼번에 넣어도 종류와 고객을 알아서 나눠 하나씩 차례로 넣습니다(앞 창을 닫거나 분석이 끝나면 다음). 여러 고객의 병력 파일도 고객마다 따로 분석합니다.', w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 휴대폰: ＋ 추가 → 📥 가져오기 · 파일 넣기' },
     { id: 73, d: '2026-12-14', ic: '🛡️', t: '보장분석 여러 명 한 번에: 파일 이름 상관없이 끌어다 놓기·여러 개 고르기', s: "메리츠·KB 보장분석 PDF를 여러 개 한꺼번에 끌어다 놓거나(PC) 골라도(휴대폰) PDF 속 이름·생년월일로 고객을 찾아 각자 넣습니다. 예전엔 파일 이름에 '보장분석'이 있어야만 나눠 넣었고, 아니면 한 고객 창에 같이 들어갔습니다. 못 찾은 파일은 끝에 고객을 고르거나 새로 등록합니다.", w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 고객 탭 ＋ 추가 → 🛡️ 보장분석' },
     { id: 72, d: '2026-12-14', ic: '🩺', t: '건강검진 파일이 반영 안 되던 것: 검진 결과내역 · 결과통보서 · 검진만 따로 더하기', s: "제목이 '검진 결과내역'인 건강검진 PDF는 알아보지 못해 조용히 빠졌고, 결과통보서는 소견만 읽어 건강 분석 탭에 '자료 없음'으로 나왔습니다. 이제 두 서류 모두 수치(혈압·혈당·콜레스테롤 등)와 소견을 읽어 건강 분석 탭에 보여 줍니다. 이미 분석한 고객은 건강검진 PDF만 넣어도 병원 자료는 그대로 두고 검진만 더해집니다.", w: '고객 화면 → 병력파악(파일 첨부) → 건강검진 PDF만 넣고 분석 시작 → 건강 분석 탭' },
     { id: 71, d: '2026-12-14', ic: '🩺', t: '고지 결과: 최초진단을 맨 위에 · 간편은 약 변경만 · 병력 줄 간단히', s: "3개월 이내 진료는 🆕 처음 진단받은 병이 맨 위에 나오고, 병마다 최초진단 날짜·병원이 붙습니다. 간편(유병자) 상품은 원래 다니던 병으로 같은 약을 받은 통원은 고지에서 빼고(📌 몇 건 뺐는지는 한 줄로 남김) 약이 새로 생기거나 늘어난 것만 💊로 보여 줍니다. 고지 대상 카드와 '결과 정리 복사' 글은 '없음' 줄을 빼고 병마다 몇 줄로 줄였습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기' },
@@ -15759,7 +15767,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (pickContactsOk()) A.push(['add:pick', '📇 연락처에서 고르기', '휴대폰 연락처 · 고른 사람만']);
     A.push(['add:vcf', '📇 연락처 파일', '.vcf · 메모 .txt · SMemo .zip']);
     // 2026-11-20 대표님: 가져오기를 하나로 — 📥 가져오기(파일 무엇이든 · 붙여넣기)가 맨 위, 종류별 항목은 그 아래 '종류를 골라서'(검색에도 그대로 나옴)
-    A.unshift(['add:all', '📥 가져오기', '엑셀 · 알마인드 · 보유계약 · 연락처 · 보장분석 PDF · 알림톡 · 회사 DB 글 — 무엇이든 알아서']);
+    A.unshift(['add:all', '📥 가져오기 · 파일 넣기', '병력 · 가입제안서 · 보장분석 · 보유계약 · 출금방 · 고객표 · 알마인드 — 여러 고객 것을 섞어 넣어도 알아서']);
     return [A, [['add:db', '🗂️ 회사 DB', 'AFG DB 사이트'], ['add:xlsx', '📊 엑셀', '고객표 .xlsx'], ['add:emm', '🧠 알마인드', '.emm 마인드맵'], ['add:cov', '🛡️ 보장분석', '메리츠·KB PDF 여러 명 한 번에'], ['add:pol', '📑 보유계약 엑셀', '회사 전산에서 내려받은 엑셀 넣기'], ['add:note', '📩 보험사 알림톡', '카톡 입금·체결 알림 → 증권번호·보험료를 계약 장부에'], ['add:reg', '🏢 보험사 고객등록', '보험사별 등록 현황']]];
   }
   function addGo(v){
@@ -15932,8 +15940,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   //   파일은 무엇이든 고르면 종류를 보고 알아서: 알마인드 .emm → 마인드맵 · 엑셀 → 회사 보유계약이면 계약 장부, 아니면 고객표 · 연락처 .vcf · 일정 .ics ·
   //   카톡 내보내기(알림톡) · 보장분석·병력 PDF/zip → 고객 찾아 넣기 (공유 → AOB9와 같은 길 sharedIn) / 붙여넣기는 회사 DB 북마크 글 · 알림톡 · 메모 · 카톡 글
   function openImportAll(){
-    openDlg('<h4>📥 가져오기</h4><div class="form"><div class="impall">' +
-      '<button type="button" class="go" id="iaFile"><b>📂 파일 고르기</b><small>엑셀 고객표 · 회사 보유계약 엑셀 · 알마인드(.emm) · 연락처(.vcf) · 보장분석·병력 PDF · 카톡 알림톡 내보내기 — 무엇이든 고르면 알아서 나눠 넣습니다 (여러 개도 됨)</small></button>' +
+    var pc = IS_DESKTOP || matchMedia('(hover:hover)').matches;
+    openDlg('<h4>📥 가져오기 · 파일 넣기</h4><div class="form"><div class="impall">' +
+      '<label class="go fdrop iadrop" id="iaFile" for="iaIn"><b>📂 ' + (pc ? '여기에 파일을 끌어다 놓거나 눌러서 고르기' : '파일 고르기 (여러 개 · 섞어도 됨)') + '</b><small>🩺 병력 PDF·zip · 투약이력 엑셀 · 건강검진 · 📄 가입제안서 · 🛡 보장분석 · 📑 보유계약 엑셀 · 📩 출금방(카톡 내보내기) · 👥 고객표 엑셀 · 🌳 알마인드 · 📇 연락처 — <b>여러 고객 것을 한꺼번에</b> 넣어도 종류와 고객을 알아서 나눠 차례로 넣습니다</small><input id="iaIn" type="file" multiple hidden></label>' +
       '<button type="button" class="btn lg" id="iaPaste"><b>📋 붙여넣기</b><small>회사 DB 북마크로 복사한 글 · 보험사 알림톡 · 메모 · 카톡 글</small></button>' +
       '</div><p class="note">회사 DB 고객은 DB 사이트에서 "AOB로 복사" 북마크를 누른 뒤 여기 [📋 붙여넣기]. <button type="button" class="lnk2" id="iaBm">북마크 만들기 페이지</button></p>' +
       '<div class="safe">' + IC.lock + '<span>파일은 이 기기 안에서만 읽고, 잠금 비밀번호로 암호화해 저장합니다.</span></div></div>' +
@@ -15941,24 +15950,128 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('iaX').onclick = closeDlg;
     $('iaPaste').onclick = function(){ closeDlg(); pasteFromClip(); };
     $('iaBm').onclick = function(){ closeDlg(); openDbImport(); var b = $('dbPage'); if (b) b.click(); };
-    $('iaFile').onclick = function(){ closeDlg(); pickFiles('', true).then(importAny); };
+    var ia = function(list){ var fs = [].slice.call(list || []); if (!fs.length) return; closeDlg(); importAny(fs); };
+    $('iaIn').addEventListener('change', function(){ ia(this.files); });
+    var dz = $('iaFile');
+    ['dragenter', 'dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('on'); }); });
+    ['dragleave', 'drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('on'); }); });
+    dz.addEventListener('drop', function(e){ e.stopPropagation(); if (e.dataTransfer && e.dataTransfer.files) ia(e.dataTransfer.files); });
+  }
+  // 📥 한 곳에서 모든 파일 (2026-12-14 대표님: "보장분석뿐 아니라 첨부해야 하는 모든 파일 · PC는 드래그앤드롭 · 모바일은 한 군데서 · 병력 · 보유계약 · 가입제안서 · 보장분석 등등")
+  //   예전엔 섞어 넣으면 첫 종류(엑셀·알마인드·보장분석 …)만 처리되고 나머지는 버려졌고, 여러 고객의 병력 파일은 한 고객에게 몰리거나 '누구 자료인가요?'로 멈췄다.
+  //   이제 파일마다 종류와 주인을 먼저 가른 뒤(이 기기 안에서만) 차례로 처리한다 — 앞 창을 닫거나 분석이 끝나면 다음 것.
+  //   보유계약 엑셀 → 계약 장부 · 출금방/알림톡 → 계약 장부 · 고객표 엑셀 · 알마인드 · 연락처 · 일정 · 글 · 팩스 서류 →
+  //   보장분석 PDF(여러 명) → 고객별로 · 병력 PDF·zip·투약이력 엑셀·건강검진·가입제안서·사진 → 고객별로 묶어 차례로 분석 · 주인 모르는 것 → 마지막에 물어봄
+  var IMQ = { on: false, more: [], later: [] };
+  function dlgOpen(){ var d = $('dlg'); return !!(d && !d.hidden); }
+  function dlgIdle(){ return new Promise(function(res){ var t0 = Date.now(), seen = dlgOpen();
+    (function w(){ var o = dlgOpen(); if (o) seen = true; if (!o && (seen || Date.now() - t0 > 2500)) { setTimeout(res, 250); return; } setTimeout(w, 300); })(); }); }
+  function sharedDirect(sub){ window.__sharedFiles = sub; sharedIn.direct = true; try { sharedIn(); } finally { sharedIn.direct = false; } }
+  var HX_SHEET = /약품|성분|투약|처방|조제|복용|진료/;
+  async function sheetKind(f){
+    // 보유계약(증권번호·계약자) · 투약이력(약 이름 · 잠긴 엑셀) · 그 밖은 고객표
+    try { if (await POL.test(f)) return 'pol'; } catch(e){}
+    if (/투약|먹는\s*약|약품|처방|진료/.test(f.name || '')) return 'hx';
+    var u; try { u = f.data || new Uint8Array(await f.arrayBuffer()); } catch(e){ return 'cust'; }
+    if (!/\.csv$/i.test(f.name || '') && window.XLSX) { try { var wb = XLSX.read(u, { type: 'array', sheetRows: 12 }), ws = wb.Sheets[wb.SheetNames[0]]; var t = XLSX.utils.sheet_to_csv(ws); if (HX_SHEET.test(t) && !/연락처|휴대폰|전화/.test(t)) return 'hx'; } catch(e){ if (Ingest.sniff(u) === 'sheet' && u[0] === 0xD0) return 'hx'; } }   // 열리지 않는 옛 형식(CFB) = 생년월일로 잠긴 투약이력
+    return 'cust';
+  }
+  async function sortFiles(fs, tick){
+    var nm = function(f){ return f.name || ''; }, G = { pol: [], note: [], cust: [], emm: [], vcf: [], ics: [], txt: [], fax: [], cov: [], hx: [] };
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], n = nm(f); if (tick) tick(i, fs.length);
+      if (/\.emm$/i.test(n)) G.emm.push(f);
+      else if (/\.(vcf|vcard)$/i.test(n) || /vcard/i.test(f.type || '')) G.vcf.push(f);
+      else if (/\.(ics|vcs)$/i.test(n) || /calendar/i.test(f.type || '')) G.ics.push(f);
+      else if (/^text\/plain/.test(f.type || '') || /\.txt$/i.test(n)) G.txt.push(f);
+      else if (POL.isSheetName(f) || /\.(xlsx|xls|xlsm|csv)$/i.test(n)) G[await sheetKind(f)].push(f);
+      else if (!/\.[a-z0-9]{2,5}$/i.test(n) || /rfc822|message/i.test(f.type || '') || (/\.zip$/i.test(n) && /kakao|카카오|talk/i.test(n))) G.note.push(f);   // 카톡 내보내기(드라이브의 메일 모양 · zip)
+      else if (/고객\s*등록|등록\s*신청|동의서|팩스|fax/i.test(n) && /\.pdf$/i.test(n)) G.fax.push(f);
+      else if (covIsName(n)) G.cov.push(f);
+      else { var cv = false; if (/pdf|zip/i.test((f.type || '') + ' ' + n)) { try { cv = await covPeek(f.data || new Uint8Array(await f.arrayBuffer())); } catch(e){} } (cv ? G.cov : G.hx).push(f); }
+    }
+    return G;
+  }
+  // 잠기지 않은 PDF 첫 쪽의 '성명 홍길동 … 650303-2' → { name, birth, sex } (이 기기 안에서만 · 못 읽으면 null)
+  async function pdfWho(f){
+    if (!/\.pdf$/i.test(f.name || '') && !/pdf/i.test(f.type || '')) return null;
+    var u = f.data || new Uint8Array(await f.arrayBuffer()); if (Ingest.sniff(u) !== 'pdf') return null;
+    var tk = L.pdfjsLib.getDocument({ data: u.slice(0), isEvalSupported: false }), t = '';
+    try { var doc = await tk.promise; t = (await L.PdfTable.pageText(await doc.getPage(1))).join(' '); } catch(e){} try { tk.destroy(); } catch(e){}
+    t = t.replace(/\s+/g, '');
+    var m = t.match(/(?:수검자성명|성명|이름|수진자명|환자명)[:：]?([가-힣]{2,4}?)(?=주민|생년|성별|수검|검진|연락|전화|주소|나이|\(|\d|[^가-힣]|$)/); if (!m || /^(고객|본인|대상)/.test(m[1])) return null;
+    var r = t.match(/(\d{2})(\d{2})(\d{2})-?([1-4])/), o = { name: m[1], birth: '', sex: '' };
+    if (r && +r[2] >= 1 && +r[2] <= 12 && +r[3] >= 1 && +r[3] <= 31) { o.birth = (+r[4] > 2 ? '20' : '19') + r[1] + r[2] + r[3]; o.sex = +r[4] % 2 ? 'M' : 'F'; }
+    return o;
   }
   async function importAny(fs){
     fs = [].slice.call(fs || []); if (!fs.length) return;
-    var nm = function(f){ return f.name || ''; };
-    var emm = fs.filter(function(f){ return /\.emm$/i.test(nm(f)); });
-    if (emm.length) { openEmmImport(); $('emFile').onchange.call({ files: [emm[0]] }); return; }
-    var xl = fs.filter(function(f){ return POL.isSheetName(f) || /\.(xlsx|xls|csv)$/i.test(nm(f)); });
-    if (xl.length) {
-      var hit = false; try { hit = await POL.take(xl, true); } catch(e){}
-      if (!hit) { openXlsxImport(); $('xlFile').onchange.call({ files: [xl[0]] }); }
-      var rest = fs.filter(function(f){ return xl.indexOf(f) < 0; }); if (rest.length) { window.__sharedFiles = rest; setTimeout(sharedIn, 600); }
-      return;
+    if (IMQ.on) { IMQ.more = IMQ.more.concat(fs); toast('앞의 파일을 넣는 중입니다 · 끝나면 이어서 ' + fs.length + '개를 넣습니다', 4000); return; }
+    IMQ.on = true; window.__dropAsk = 0;
+    try {
+      toast('파일 ' + fs.length + '개 · 종류를 알아보는 중…', 4000);
+      var G = await sortFiles(fs, function(i, n){ if (n > 3 && i && i % 3 === 0) toast('파일 종류 알아보는 중… ' + i + ' / ' + n, 3000); });
+      // 카톡 내보내기 중 알림톡이 아닌 것은 병력 쪽으로(메일 모양 서류일 수 있음)
+      if (G.note.length) { var nh = false; try { nh = await POL.noteFiles(G.note, { quiet: true }); } catch(e){} if (!nh) G.hx = G.hx.concat(G.note.filter(function(f){ return /\.(zip|pdf)$/i.test(f.name || ''); })); else await dlgIdle(); }
+      // 병력 쪽 파일을 고객별로 묶기 (파일 이름 → PDF 속 이름 → 고객별 생년월일 비밀번호) · 앞에서 찾은 고객부터 견줘 본다
+      var by = {}, order = [], who = [];
+      for (var h = 0; h < G.hx.length; h++) {
+        if (G.hx.length > 1) toast('누구 자료인지 찾는 중… ' + (h + 1) + ' / ' + G.hx.length, 3000);
+        var cid = ''; try { cid = await whoseFiles([G.hx[h]], order); } catch(e){}
+        if (!cid) { who.push(G.hx[h]); continue; }
+        if (!by[cid]) { by[cid] = []; order.push(cid); } by[cid].push(G.hx[h]);
+      }
+      // 고객 목록에 없는 사람의 서류: PDF 속 '성명'·주민번호 앞자리로 새로 등록해서 넣는다 (2026-12-14 대표님 "없는 고객은 새로 등록해서 파일 첨부") · 이름을 못 읽으면 마지막에 물어봄
+      var mkd = {};
+      for (var w2 = 0; w2 < who.length; w2++) {
+        var pi = null; try { pi = await pdfWho(who[w2]); } catch(e){}
+        if (!pi) continue;
+        var ex = covMatch({ name: pi.name, birth: pi.birth, sex: pi.sex }), nid = ex.length === 1 ? ex[0].id : '';
+        if (!nid) { var mk2 = pi.name + '|' + pi.birth; if (!mkd[mk2]) { var nc2 = await Store.saveHead({ status: 'wait', stage: 'consult', name: pi.name, sex: pi.sex || '', birth: pi.birth || '', memo: '', from: 'files' }); mkd[mk2] = nc2.id; S.list = await Store.list(); } nid = mkd[mk2]; }
+        if (!by[nid]) { by[nid] = []; order.push(nid); } by[nid].push(who[w2]); who[w2] = null;
+      }
+      who = who.filter(Boolean); var newHx = Object.keys(mkd).length; if (newHx) { S.list = await Store.list(); renderList(); }
+      // 사진은 주인을 못 찾으면 같이 넣은 병력 파일의 고객이 한 명일 때 그 고객 것으로 (종이 서류 사진은 이름을 못 읽는 경우가 많음)
+      if (order.length === 1) { var ph = who.filter(function(f){ return /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|heic)$/i.test(f.name || ''); }); if (ph.length) { by[order[0]] = by[order[0]].concat(ph); who = who.filter(function(f){ return ph.indexOf(f) < 0; }); } }
+      var nmOf = function(id){ var c = S.list.find(function(x){ return x.id === id; }); return c ? c.name : ''; };
+      var sum = [];
+      if (order.length) sum.push('🩺 병력 ' + order.length + '명(' + order.map(nmOf).slice(0, 3).join(', ') + (order.length > 3 ? ' 외' : '') + ')' + (newHx ? ' · 🆕 새로 등록 ' + newHx + '명' : ''));
+      if (G.cov.length) sum.push('🛡 보장분석 ' + G.cov.length + '개');
+      if (G.pol.length) sum.push('📑 보유계약 ' + G.pol.length);
+      if (G.cust.length) sum.push('👥 고객표 ' + G.cust.length);
+      if (G.emm.length) sum.push('🌳 알마인드 ' + G.emm.length);
+      if (G.vcf.length + G.ics.length + G.txt.length) sum.push('📇 연락처·일정·글 ' + (G.vcf.length + G.ics.length + G.txt.length));
+      if (G.fax.length) sum.push('📠 팩스 서류 ' + G.fax.length);
+      if (who.length) sum.push('❓ 주인 모름 ' + who.length);
+      var steps = (G.pol.length ? 1 : 0) + (G.cust.length ? 1 : 0) + G.emm.length + (G.vcf.length ? 1 : 0) + (G.ics.length ? 1 : 0) + (G.txt.length ? 1 : 0) + (G.fax.length ? 1 : 0) + (G.cov.length ? 1 : 0) + order.length + (who.length ? 1 : 0);
+      if (steps > 1) toast('📥 ' + sum.join(' · ') + ' — 하나씩 차례로 넣습니다 (창을 닫거나 분석이 끝나면 다음)', 6000);
+      var step = function(){ return dlgIdle(); };
+      for (var p = 0; p < G.pol.length; p++) { var hit = false; try { hit = await POL.take([G.pol[p]], true); } catch(e){} if (hit) await step(); }
+      for (var x = 0; x < G.cust.length; x++) { openXlsxImport(); $('xlFile').onchange.call({ files: [G.cust[x]] }); await step(); }
+      for (var m = 0; m < G.emm.length; m++) { openEmmImport(); $('emFile').onchange.call({ files: [G.emm[m]] }); await step(); }
+      if (G.vcf.length) { sharedDirect(G.vcf); await step(); }
+      if (G.ics.length) { sharedDirect(G.ics); await step(); }
+      if (G.txt.length) { sharedDirect(G.txt); await step(); }
+      if (G.fax.length) { openFaxSend(G.fax); await step(); }
+      if (G.cov.length) {
+        toast('보장분석 ' + G.cov.length + '개 · 고객별로 나눠 넣는 중…', 4000);
+        var back = []; await covBatch(G.cov, { onBad: function(b){ back = b; } }); await step();
+        // 보장분석처럼 보였지만 읽히지 않은 PDF(가입제안서 등)는 병력 쪽으로 다시
+        for (var bb = 0; bb < back.length; bb++) { var bc = ''; try { bc = await whoseFiles([back[bb]], order); } catch(e){} if (!bc) { who.push(back[bb]); continue; } if (!by[bc]) { by[bc] = []; order.push(bc); } by[bc].push(back[bb]); }
+      }
+      for (var k = 0; k < order.length; k++) {
+        var id = order[k]; await openCustomer(id); if (!S.cur || S.cur.id !== id) continue;
+        if (order.length > 1) toast('🩺 ' + (k + 1) + ' / ' + order.length + ' · ' + S.cur.name + '님 분석 중…', 4000);
+        openFiles(); await takeFiles(by[id]);
+        var go = $('fGo'); if (go && !go.disabled && FILES.length) await runAnalysis();
+        await step();
+      }
+      if (who.length) openWhose(who);
+    } finally {
+      IMQ.on = false;
+      var mo = IMQ.more.concat(dlgOpen() ? [] : IMQ.later); IMQ.more = []; if (!dlgOpen()) IMQ.later = [];
+      if (mo.length) setTimeout(function(){ importAny(mo); }, 400);
     }
-    // 확장자 없는 파일(카톡 내보내기를 드라이브에 저장한 '○○ 님과 카카오톡 대화' = 메일 모양) → 알림톡이면 계약 장부
-    var bare = fs.filter(function(f){ return !/\.[a-z0-9]{2,5}$/i.test(nm(f)) || /rfc822|message/i.test(f.type || ''); });
-    if (bare.length) { var nh = false; try { nh = await POL.noteFiles(bare, { quiet: true }); } catch(e){} if (nh) { fs = fs.filter(function(f){ return bare.indexOf(f) < 0; }); if (!fs.length) return; } }
-    window.__sharedFiles = fs; sharedIn();
   }
 
   // ↔ 고객 줄 옆으로 밀기 (휴대폰, 2026-11-04 · 11-10 나눔) → 오른쪽: 📞 전화 · 💬 문자 / 왼쪽: 📅 일정 · 📝 메모. 위아래 스크롤·누르면 열기는 그대로, ⋯·길게 누르기도 그대로
@@ -20750,7 +20863,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="hd-act"><button class="go" type="button" data-hd="new">＋ 신규 고객 <kbd>N</kbd></button><button class="btn" type="button" data-hd="imp" title="보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣습니다">📥 가져오기</button>' + (ARC_ON ? '<button class="btn" type="button" data-arc="open">🏙️ 아케이드 화면</button>' : '') + '<button class="btn" type="button" data-hd="plan">🗓 오늘 싯플랜 <kbd>2</kbd></button><button class="btn" type="button" data-nx="week">📊 이번 주 실적</button><button class="btn" type="button" data-hd="keys">⌨ 단축키 <kbd>?</kbd></button></div></div>' +
       '<div class="hd-kpi">' + kpi.map(function(k){ return '<button type="button" class="' + (k[3] || '') + '" data-hd="' + k[2] + '"><small>' + k[0] + '</small><b>' + k[1] + '</b></button>'; }).join('') + '</div>' + polLineHtml() +
       // 2026-12-01 대표님: "보유계약 리스트 올리는 거 어디다가 해야 하는지 모르겠다" → PC 첫 화면에 '파일 넣기' 한 줄(누르면 파일 고르기 · 창 아무 데나 끌어다 놓아도 됨)
-      (IS_MOBILE ? '' : '<button type="button" class="hd-drop" data-hd="imp"><b>📥 파일은 이 창 아무 데나 끌어다 놓으세요</b><span>종류를 알아보고 맞는 창을 엽니다 · 보유계약 엑셀 · 출금방(카톡 내보내기) · 병력 PDF·zip · 보장분석 · 가입제안서 · 알마인드 · 고객표 엑셀</span><i>📂 파일 고르기</i></button>') +
+      (IS_MOBILE ? '' : '<button type="button" class="hd-drop" data-hd="imp"><b>📥 파일은 이 창 아무 데나 끌어다 놓으세요</b><span>여러 고객 것 · 여러 종류를 한꺼번에 놓아도 종류와 고객을 알아서 나눠 차례로 넣습니다 · 보유계약 엑셀 · 출금방(카톡 내보내기) · 병력 PDF·zip · 보장분석 · 가입제안서 · 알마인드 · 고객표 엑셀</span><i>📂 파일 고르기</i></button>') +
       '<div class="hd-grid"><div class="hd-col">' + c5Card() + bSec('오늘 할 일 · 지난 할 일', B.todo, '오늘 할 일이 없습니다.') + (B.miss.length ? bSec('📵 부재 — 다시 걸기', B.miss, '') : '') + (B.ref.length ? bSec('🤝 보험금 받은 뒤 — 확인 · 소개 부탁', B.ref, '') : '') + bSec('오늘 만날 수 있는 고객', B.meetToday, '만남 정보에 편한 요일·시간을 넣어 두면 여기에 나옵니다.') + '</div>' +
       '<div class="hd-col"><section class="bsec hd-plan"><h5>오늘 싯플랜 <button type="button" class="lnk2" data-pd="' + t + '">편집</button> <button type="button" class="lnk2" data-route="">🚗 동선 · 이동 시간</button></h5>' + (plan.length ? plan.map(function(x){ return '<div class="hp-r c-' + (x.c || 'k') + '"><i>' + (x.t ? x.t.slice(0, 2) + ':' + x.t.slice(2) : '—') + '</i><span>' + esc(x.x) + '</span></div>'; }).join('') : '<p class="note">오늘 일정이 없습니다. <button type="button" class="lnk2" data-pd="' + t + '">일정 넣기</button></p>') + '</section>' +
       (B.sang.length ? bSec('🎂 상령일 — 보험나이 오르기 전 (14일 안)', B.sang, '') : '') + (B.feast && B.feastList.length ? bSec('🎁 ' + B.feast.name + ' 안부 (' + (B.feast.n === 0 ? '오늘' : 'D-' + B.feast.n) + ') · 계약 고객', B.feastList, '') : '') + (B.anniv.length ? bSec('💐 내 계약 N주년 (7일 안)', B.anniv, '') : '') +
@@ -21920,7 +22033,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 팝업이 열려 있는 동안 뒤 화면 잠금 (지도 끌기·스크롤 막기)
   (function(){ var sync = function(){ var on = !!document.querySelector('.modal:not([hidden])'); document.documentElement.classList.toggle('mdl-on', on); var mb = document.getElementById('mapBox'); if (mb && window.L && MAPV.map) { try { if (on) { MAPV.map.dragging.disable(); MAPV.map.touchZoom.disable(); MAPV.map.scrollWheelZoom.disable(); } else { MAPV.map.dragging.enable(); MAPV.map.touchZoom.enable(); MAPV.map.scrollWheelZoom.enable(); } } catch(e){} } };
     new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'], childList: true }); })();
-  function closeDlg(){ $('dlg').hidden = true; $('dlgBox').innerHTML = ''; FILES = []; FSTATE = {}; }
+  function closeDlg(){ $('dlg').hidden = true; $('dlgBox').innerHTML = ''; FILES = []; FSTATE = {};
+    if (IMQ && IMQ.later.length && !IMQ.on) { var lt = IMQ.later; IMQ.later = []; setTimeout(function(){ importAny(lt); }, 350); } }   // 병력파악 창에서 빼 둔 다른 종류 파일 → 맞는 곳으로 (📥 2026-12-14)
   $('dlg').addEventListener('click', function(e){ if (e.target === this) closeDlg(); });
 
   // ---------- 고객 등록/수정 ----------
@@ -22325,7 +22439,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (!Store.isOpen() || !$('lock').hidden || $('shell').hidden) return;
     if (!DROPV.el) { var el = document.createElement('div'); el.id = 'dropOv'; el.className = 'dropov'; el.hidden = true; document.body.appendChild(el); DROPV.el = el; }
     var cur = $('fdrop') && S.cur ? S.cur.name : '';
-    DROPV.el.innerHTML = '<div><b>📥 여기에 놓으세요</b>' + (cur ? '<span>' + esc(cur) + '님 병력파악 파일로 들어갑니다</span>' : '<span>종류를 알아보고 맞는 창을 엽니다</span><small>🩺 병력 PDF · 압축(zip) → 그 고객 병력파악<br>📑 보유계약 엑셀 · 📩 출금방(카톡 내보내기) → 계약 장부<br>🛡 보장분석 PDF · 📄 가입제안서 → 보장분석표 (전)(후)<br>🌳 알마인드 · 👥 고객표 엑셀 · 📇 연락처 · 🗓 일정</small>') + '</div>';
+    DROPV.el.innerHTML = '<div><b>📥 여기에 놓으세요</b>' + (cur ? '<span>' + esc(cur) + '님 병력파악 파일로 들어갑니다</span>' : '<span>여러 고객 것 · 여러 종류를 섞어 놓아도 알아서 나눠 차례로 넣습니다</span><small>🩺 병력 PDF · 압축(zip) · 투약이력 · 건강검진 → 고객마다 병력파악<br>📑 보유계약 엑셀 · 📩 출금방(카톡 내보내기) → 계약 장부<br>🛡 보장분석 PDF · 📄 가입제안서 → 보장분석표 (전)(후)<br>🌳 알마인드 · 👥 고객표 엑셀 · 📇 연락처 · 🗓 일정</small>') + '</div>';
     DROPV.el.hidden = false;
   }
   ['dragenter', 'dragover'].forEach(function(ev){ window.addEventListener(ev, function(e){ if (!dragHasFiles(e)) return; e.preventDefault(); dropOv(true); clearTimeout(DROPV.t); DROPV.t = setTimeout(function(){ dropOv(false); }, 900); }); });
@@ -22818,19 +22932,43 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   async function custDedupe(quiet){
     if (MRG.on || !Store.isOpen()) return 0; MRG.on = true; var n = 0, flag = 0;
     try {
-      var key = function(c){ return String(c.name || '').replace(/\s+/g, '') + '|' + (/^\d{8}$/.test(c.birth || '') ? c.birth : ''); };
+      var key = function(c){ var d = String(c.birth || '').replace(/\D/g, ''); return String(c.name || '').replace(/\s+/g, '') + '|' + (d.length === 8 ? d : ''); };   // '1976-03-18' 과 '19760318' 도 같은 날로
       var G = {}; (S.list || []).forEach(function(c){ if (c.sample || c.hidden || c.deleted) return; var k = key(c); if (!/\|\d{8}$/.test(k) || k.length < 11) return; (G[k] = G[k] || []).push(c); });
+      // 같은 사람인데 생년월일이 달라 두 줄로 뜨던 것 (2026-12-14 대표님) — 이름이 같고, 아래 중 하나면 같은 사람으로 묶는다:
+      //   휴대폰 번호 끝 8자리가 같음 · 한쪽 생년월일이 비었음 · 생년월일이 한 자리만 다름(오타) · 월·일이 뒤바뀜 · 연월이 같음(일만 다름)
+      //   생년월일도 번호도 전혀 다르면 다른 사람일 수 있어 그대로 둔다
+      var bdN = function(c){ var d = String(c.birth || '').replace(/\D/g, ''); return d.length === 8 ? d : ''; }, phN = function(c){ var d = String(c.phone || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-8) : ''; };
+      var near = function(a, b){ if (!a || !b) return true; if (a === b) return true; var df = 0; for (var z = 0; z < 8; z++) if (a[z] !== b[z]) df++; return df <= 1 || a.slice(0, 6) === b.slice(0, 6) || (a.slice(0, 4) === b.slice(0, 4) && a.slice(4, 6) === b.slice(6, 8) && a.slice(6, 8) === b.slice(4, 6)); };
+      var inG = {}; Object.keys(G).forEach(function(k){ if (G[k].length > 1) G[k].forEach(function(c){ inG[c.id] = 1; }); });
+      var byNm = {}; (S.list || []).forEach(function(c){ if (c.sample || c.hidden || c.deleted || inG[c.id]) return; var nk = String(c.name || '').replace(/\s+/g, ''); if (!/^[가-힣]{2,5}$/.test(nk)) return; (byNm[nk] = byNm[nk] || []).push(c); });
+      Object.keys(byNm).forEach(function(nk){ var A = byNm[nk]; if (A.length < 2) return;
+        var used = {};
+        for (var a1 = 0; a1 < A.length; a1++) { if (used[A[a1].id]) continue; var grp = [A[a1]];
+          for (var a2 = a1 + 1; a2 < A.length; a2++) { var x1 = A[a1], x2 = A[a2]; if (used[x2.id]) continue; if (bdN(x1) && bdN(x1) === bdN(x2)) continue;   // 완전히 같은 것은 위의 G 가 묶음
+            var samePh = phN(x1) && phN(x1) === phN(x2), diffPh = phN(x1) && phN(x2) && phN(x1) !== phN(x2);
+            if (samePh || (!diffPh && near(bdN(x1), bdN(x2)))) { grp.push(x2); used[x2.id] = 1; } }
+          if (grp.length > 1) { used[A[a1].id] = 1; G['~' + nk + a1] = grp; } } });
       var ks = Object.keys(G).filter(function(k){ return G[k].length > 1; }); if (!ks.length) return 0;
       for (var i = 0; i < ks.length; i++) {
         var L = G[ks[i]].slice(), D = {};
         for (var j = 0; j < L.length; j++) { try { D[L[j].id] = await Store.loadData(L[j].id); } catch(e){ D[L[j].id] = null; } }
-        var withData = L.filter(function(c){ var d = D[c.id]; return d && (d.input || d.analyzedAt || (d.files && d.files.length) || d.coverage); });
+        // 병원 자료(병력파악)가 둘 다 있을 때만 손으로 확인 — 보장분석만 있는 것은 더 최근 보장분석을 남기고 합친다 (2026-12-14)
+        var hxOf = function(d){ var I = d && d.input; return !!I && Object.keys(I).some(function(k){ var v = I[k]; return Array.isArray(v) ? v.length : v && v.rows ? v.rows.length : 0; }); };
+        var withData = L.filter(function(c){ return hxOf(D[c.id]); });
+        if (!withData.length) withData = L.filter(function(c){ var d = D[c.id]; return d && (d.coverage || (d.files && d.files.length)); }).sort(function(a, b){ return ((D[b.id] || {}).coverageAt || 0) - ((D[a.id] || {}).coverageAt || 0); }).slice(0, 1);
         if (withData.length > 1) { for (var q = 0; q < L.length; q++) if (!L[q].chk) { L[q].chk = 1; await Store.saveHead(L[q]); flag++; } continue; }   // 자료가 둘 다 있으면 손으로 확인
         L.sort(function(a, b){ var da = withData.indexOf(a) >= 0 ? 0 : 1, db = withData.indexOf(b) >= 0 ? 0 : 1; return da - db || (a.created || 0) - (b.created || 0); });
         var keep = L[0];
         for (var r = 1; r < L.length; r++) {
           var drop = L[r]; keep = mrgHead(keep, drop);
           if (!D[keep.id] && D[drop.id]) { await Store.saveData(keep.id, D[drop.id]); D[keep.id] = D[drop.id]; }
+          else if (D[keep.id] && D[drop.id]) {   // 남는 쪽에 없는 보장분석·가입제안서·검진은 옮겨 담음 (지우는 쪽 것을 버리지 않게)
+            var kd = D[keep.id], dd2 = D[drop.id], ch = false;
+            if (dd2.coverage && (!kd.coverage || (dd2.coverageAt || 0) > (kd.coverageAt || 0) && !hxOf(kd))) { kd.coverage = dd2.coverage; kd.coverageAt = dd2.coverageAt; ch = true; }
+            if ((dd2.proposals || []).length && !(kd.proposals || []).length) { kd.proposals = dd2.proposals; kd.proposalAt = dd2.proposalAt; ch = true; }
+            if (dd2.meta && kd.meta) { ['checkupAll', 'checkup'].forEach(function(k){ if (dd2.meta[k] && !kd.meta[k]) { kd.meta[k] = dd2.meta[k]; ch = true; } }); }
+            if (ch) await Store.saveData(keep.id, kd);
+          }
           for (var s2 = 0; s2 < S.list.length; s2++) { var o = S.list[s2]; if (o.refId === drop.id) { o.refId = keep.id; await Store.saveHead(o); } }   // 소개한 사람 연결도 옮김
           await Store.remove(drop.id); n++;
           if (S.cur && S.cur.id === drop.id) S.cur = keep;
@@ -22843,7 +22981,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     return n;
   }
   // 새로 등록한 고객이 이미 있는 사람이면 그 사람에게 더하고, 남은 고객 id 를 돌려줌
-  async function custMergeNew(id){ var c = S.list.find(function(x){ return x.id === id; }); if (!c) return id; var k = String(c.name || '').replace(/\s+/g, ''), b = c.birth; await custDedupe(true); var hit = S.list.find(function(x){ return !x.deleted && String(x.name || '').replace(/\s+/g, '') === k && x.birth === b; }); return hit ? hit.id : id; }
+  async function custMergeNew(id){ var c = S.list.find(function(x){ return x.id === id; }); if (!c) return id; var k = String(c.name || '').replace(/\s+/g, ''), b = c.birth; await custDedupe(true); var b8 = String(b || '').replace(/\D/g, ''), hit = S.list.find(function(x){ return !x.deleted && String(x.name || '').replace(/\s+/g, '') === k && String(x.birth || '').replace(/\D/g, '') === b8; }); return hit ? hit.id : id; }
   setTimeout(function tick2(){ try { if (Store.isOpen() && S.list && S.list.length) { custDedupe(); return; } } catch(e){} setTimeout(tick2, 5000); }, 9000);
   try { var mrgT = 0; Store.onChange(function(){ clearTimeout(mrgT); mrgT = setTimeout(function(){ custDedupe(); }, 4000); }); } catch(e){}
   // ---------- 🔒 개인정보 원칙 · 익명 통계 · 추천 (2026-11-04 대표님 결정) ----------
@@ -22987,6 +23125,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function sharedIn(){
     var fs = window.__sharedFiles || []; if (!fs.length) return;
     if (!$('lock').hidden || $('shell').hidden) { clearTimeout(sharedIn._t); sharedIn._t = setTimeout(sharedIn, 2500); return; }
+    // 📥 공유 → AOB9로 받은 파일도 '가져오기'와 같은 길로: 종류·주인을 가른 뒤 차례로 (2026-12-14) · 병력파악 창이 열려 있으면 예전처럼 그 창으로
+    if (!sharedIn.direct && !$('fdrop')) { window.__sharedFiles = []; importAny(fs); return; }
     // 글(카톡 '나와의 채팅'에서 공유 · 카톡 대화 내보내기 .txt) → 메모에서 고객 등록 창으로
     var txt = fs.filter(function(f){ return /^text\/plain/.test(f.type || '') || /\.txt$/i.test(f.name || ''); });
     var ics = fs.filter(function(f){ return /\.(ics|vcs)$/i.test(f.name || '') || /calendar/i.test(f.type || ''); });
@@ -23024,8 +23164,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 넣은 파일이 읽을 수 있는 것이면 [분석 시작]을 대신 누름 (확인할 게 있으면 그 창에서 멈춤)
   function autoGo(){ setTimeout(function(){ var b = $('fGo'); if (b && !b.disabled && FILES.length) runAnalysis(); }, 200); }
   // 파일 묶음(zip 포함)이 어느 고객 것인지: ① 파일 이름 속 고객 이름 ② PDF 첫 쪽 글 속 이름 ③ 고객별 생년월일로 PDF 잠금 풀기
-  async function whoseFiles(fs){
+  async function whoseFiles(fs, pref){
     var custs = S.list.filter(function(c){ return !c.sample && !c.hidden && c.name; }), items = [];
+    if (pref && pref.length) custs.sort(function(a, b){ var x = pref.indexOf(a.id), y = pref.indexOf(b.id); return (x < 0 ? 1e6 : x) - (y < 0 ? 1e6 : y); });   // 같이 넣은 파일에서 이미 찾은 고객의 생년월일부터 열어 봄
     for (var i = 0; i < fs.length; i++) {
       var f = fs[i], u; try { u = new Uint8Array(await f.arrayBuffer()); } catch(e){ continue; }
       var k = Ingest.sniff(u);
@@ -23056,6 +23197,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   async function takeFiles(list){
     var arr = Array.prototype.slice.call(list || []), msgs = [], noOcr = 0;
+    // 병력파악 창에 다른 종류(보유계약 엑셀 · 알마인드 · 연락처 · 일정 · 카톡 내보내기)를 같이 넣으면 이 고객 분석에 섞지 않고 빼 두었다가 창을 닫으면 맞는 곳으로 (2026-12-14)
+    var out = [];
+    for (var o = 0; o < arr.length; o++) { var of = arr[o], on = of.name || '', mv = /\.(emm|vcf|vcard|ics|vcs|txt)$/i.test(on) || /rfc822|message/i.test(of.type || '');
+      if (!mv && (POL.isSheetName(of) || /\.(xlsx|xls|csv)$/i.test(on))) { try { mv = await sheetKind(of) !== 'hx'; } catch(e){} }
+      if (mv) out.push(of); }
+    if (out.length) { arr = arr.filter(function(x){ return out.indexOf(x) < 0; }); IMQ.later = IMQ.later.concat(out); msgs.push('이 고객 병력 자료가 아닌 파일 ' + out.length + '개(' + out.map(function(x){ return x.name; }).join(', ').slice(0, 80) + ')는 빼 두었습니다 · 이 창을 닫으면 맞는 곳(계약 장부 · 고객표 등)으로 넣습니다.'); }
     // 사진 여러 장은 찍은 순서대로 (이어지는 장을 앞 장의 칸 배치로 읽으므로)
     if (arr.length > 1 && arr.every(function(x){ return /^image\//.test(x.type || ''); })) arr.sort(function(a, b){ return (a.lastModified || 0) - (b.lastModified || 0) || String(a.name).localeCompare(String(b.name)); });
     for (var i = 0; i < arr.length; i++) {
@@ -23588,16 +23735,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 같은 날짜(또는 더 오래된) 보장분석은 건너뜀 → 폴더 파일을 통째로 다시 골라도 새로 바뀐 것만 반영됨. 이 기기 안에서만 읽음.
   var CB = { on: false };
   function covIsName(n){ return /보장\s*분석|보험\s*가입\s*현황|가입현황|보장현황|KB.*분석|메리츠.*분석/i.test(n || ''); }
+  // 고객 맞추기 (2026-12-14 대표님 "매칭 안 되는 사람 없게 정확도") — 예전엔 생년월일을 글자 그대로 견줘 '19760318' 과 '1976-03-18' 이 다른 사람이 됐고,
+  //   이름이 같은 고객이 하나뿐이어도 생년월일이 조금 다르면 못 찾았다. 이제 생년월일은 숫자 8자리로 견주고, 이름이 같은 고객이 한 명이면 그 고객.
+  function bd8(b){ var d = String(b || '').replace(/\D/g, ''); return d.length === 8 ? d : ''; }
+  function nmN(s){ return String(s || '').replace(/[\s()（）]/g, '').replace(/(님|고객|고객님)$/, ''); }
   function covMatch(cv){
-    var nm = String(cv.name || '').replace(/\s/g, ''), re = nm ? new RegExp('^' + nm.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.') + '$') : null;
-    var L0 = S.list.filter(function(x){ return !x.sample && !x.hidden && x.name; });
-    var c1 = L0.filter(function(x){ return re && re.test(x.name.replace(/\s/g, '')) && (!cv.birth || !x.birth || x.birth === cv.birth); });
-    if (c1.length > 1 && cv.birth) c1 = c1.filter(function(x){ return x.birth === cv.birth; });
-    if (c1.length > 1 && cv.sex) c1 = c1.filter(function(x){ return !x.sex || x.sex === cv.sex; });
-    if (c1.length > 1 && cv.age) c1 = c1.filter(function(x){ var a = ageOf(x.birth); return a === '' || Math.abs(a - cv.age) <= 1; });
-    if (!c1.length && cv.birth) c1 = L0.filter(function(x){ return x.birth === cv.birth && (!nm || x.name.replace(/\s/g, '')[0] === nm[0]); });
+    var nm = nmN(cv.name), re = nm ? new RegExp('^' + nm.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.') + '$') : null, cb = bd8(cv.birth);
+    var L0 = S.list.filter(function(x){ return !x.sample && !x.hidden && !x.deleted && x.name; });
+    var same = re ? L0.filter(function(x){ return re.test(nmN(x.name)); }) : [];
+    if (!same.length) return cb ? L0.filter(function(x){ return bd8(x.birth) === cb && (!nm || nmN(x.name)[0] === nm[0]); }) : [];
+    if (same.length === 1) return same;
+    var c1 = cb ? same.filter(function(x){ return bd8(x.birth) === cb; }) : [];
+    if (c1.length) return c1;
+    c1 = same.filter(function(x){ return !cv.sex || !x.sex || x.sex === cv.sex; }); if (!c1.length) c1 = same;
+    if (cv.age) { var c2 = c1.filter(function(x){ var a = ageOf(x.birth); return a !== '' && Math.abs(a - cv.age) <= 1; }); if (c2.length) c1 = c2; }
     return c1;
   }
+  function fixD(s){ var m = String(s || '').match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/); return m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : ''; }   // 예전에 '2026.09.16-undefined-undefined' 로 저장된 날짜도 읽음
   // 파일 속을 보고 보장분석인지 (첫 쪽 글 · 잠긴 PDF는 모름 → 그대로 둠) — 이 기기 안에서만
   var COV_TXT = /보장\s*분석|님의\s*건강을\s*위한|보험\s*가입\s*현황|보장\s*현황/, NOT_COV = /주상병코드|요양급여|결과통보서|코드명|약품명/;
   async function covPeek(u){
@@ -23623,37 +23777,61 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         try { R = await Ingest.ingest(L, [f], custs[q].birth, null); } catch(e){ R = null; } if (R && R.coverage) { R.coverage._cid = custs[q].id; return R.coverage; } return null; } }
     return null;
   }
-  async function covBatch(list){
-    var files = [];
+  async function covBatch(list, opt){
+    opt = opt || {}; var files = [];
     for (var i = 0; i < list.length; i++) { var f = list[i], u; try { u = f.data || new Uint8Array(await f.arrayBuffer()); } catch(e){ continue; }
       var k = Ingest.sniff(u);
       if (k === 'zip') { try { var z = await JSZip.loadAsync(u, { decodeFileName: decodeName }); var ns = Object.keys(z.files).filter(function(n){ return !z.files[n].dir && !/__MACOSX|\/\._/.test(n); }); for (var j = 0; j < ns.length; j++) { var iu = await z.files[ns[j]].async('uint8array'); if (Ingest.sniff(iu) === 'pdf') files.push({ name: ns[j].split('/').pop(), data: iu }); } } catch(e){} }
       else if (k === 'pdf') files.push({ name: f.name, data: u });
     }
     if (!files.length) { toast('PDF가 없습니다'); return; }
-    var by = {}, miss = [], skip = [], bad = [];
+    // 2026-12-14 대표님: "매칭 안 되는 사람 없게 · '누구인지 못 찾음' 띄우지 말고 없는 고객은 새로 등록해서 첨부 · 이름 없음은 무시하고 넘기기"
+    //   ① 고객 목록에서 찾기(covMatch) ② 이름이 같은 고객이 여럿이면 이미 보장분석이 있는 쪽 → 최근에 손댄 쪽으로 넣고 결과에 '같은 이름 N명 중'으로 적음
+    //   ③ 목록에 없으면 PDF 속 이름·생년월일·성별로 새로 등록(같은 사람 파일 여러 개는 한 명으로) ④ 이름이 없거나 가려진(김*수) 파일은 넘김
+    var by = {}, skip = [], bad = [], made = {}, newN = [], guess = [], noName = 0;
+    await custDedupe(true);   // 같은 사람이 두 줄로 있으면 먼저 하나로
     for (var n = 0; n < files.length; n++) {
       toast('보장분석 읽는 중… ' + (n + 1) + ' / ' + files.length, 3000);
       var cv = await covRead(files[n]); if (!cv) { bad.push(files[n].name); continue; }
-      var cid = cv._cid || ''; if (!cid) { var m = covMatch(cv); if (m.length === 1) cid = m[0].id; }
-      if (!cid) { miss.push({ cv: cv, f: files[n] }); continue; }
+      var cid = cv._cid || '', nm0 = nmN(cv.name), cb0 = bd8(cv.birth);
+      if (!cid) {
+        var m = covMatch(cv);
+        if (m.length === 1) cid = m[0].id;
+        else if (m.length > 1) {
+          var best = null; for (var mi = 0; mi < m.length && !best; mi++) { try { var od = await Store.loadData(m[mi].id); if (od && od.coverage) best = m[mi]; } catch(e){} }
+          if (!best) best = m.slice().sort(function(a, b){ return (b.updated || 0) - (a.updated || 0); })[0];
+          cid = best.id; guess.push(best.name + ' — 같은 이름 ' + m.length + '명 중 ' + (best.birth ? birthTxt(best.birth) : '생년월일 없는 분') + '에게 넣음');
+        }
+      }
+      if (!cid) {
+        if (!nm0 || /\*/.test(nm0) || !/^[가-힣a-zA-Z]{2,10}$/.test(nm0)) { noName++; continue; }   // 이름 없음·가려진 이름 → 넘김
+        var mk = nm0 + '|' + cb0;
+        if (!made[mk]) { var nc = await Store.saveHead({ status: 'wait', stage: 'consult', name: nm0, sex: cv.sex || '', birth: cb0, memo: '', from: 'cov' }); made[mk] = nc.id; newN.push(nm0); S.list = await Store.list(); }
+        cid = made[mk];
+      } else if (cb0) {   // 고객 정보에 생년월일·성별이 비어 있으면 보장분석 것으로 채움
+        var hc = S.list.find(function(x){ return x.id === cid; }); if (hc && !bd8(hc.birth)) { hc = Object.assign({}, hc, { birth: cb0, sex: hc.sex || cv.sex || '' }); await Store.saveHead(hc, { quiet: true }); S.list = await Store.list(); }
+      }
       (by[cid] = by[cid] || { cv: [], f: [] }).cv.push(cv); by[cid].f.push(files[n]);
     }
+    var miss = [];
     var done = [], ids = Object.keys(by); CB.on = true;
     try {
       for (var x = 0; x < ids.length; x++) {
         var id = ids[x], g = by[id], cv2 = g.cv.length > 1 ? L.Coverage.merge(g.cv) : g.cv[0];
         if (!cv2.kinds) cv2.kinds = g.cv.map(function(c){ return c.kind; });
         var old = null; try { old = await Store.loadData(id); } catch(e){}
-        var oc = old && old.coverage, c0 = S.list.find(function(c){ return c.id === id; }) || {};
-        var na = cv2.asOf || g.cv.map(function(c){ return c.asOf || ''; }).sort().pop() || '';
-        if (oc && oc.asOf && na && na <= oc.asOf && (oc.contracts || []).length === cv2.contracts.length) { skip.push(c0.name + ' (' + dot(oc.asOf) + ' 그대로)'); continue; }
-        if (oc && oc.asOf && na && na < oc.asOf) { skip.push(c0.name + ' (더 최신 ' + dot(oc.asOf) + ' 있음)'); continue; }
+        var oc = old && old.coverage, c0 = S.list.find(function(c){ return c.id === id; }) || {}, oa = fixD(oc && oc.asOf);
+        var na = fixD(cv2.asOf) || g.cv.map(function(c){ return fixD(c.asOf); }).sort().pop() || '';
+        if (oc && oa && na && na <= oa && (oc.contracts || []).length === cv2.contracts.length) { skip.push(c0.name + ' (' + dot(oa) + ' 그대로)'); continue; }
+        if (oc && oa && na && na < oa) { skip.push(c0.name + ' (더 최신 ' + dot(oa) + ' 있음)'); continue; }
         await covApply(id, cv2, g.f);
-        done.push(c0.name + ' · ' + cv2.kinds.map(function(k){ return k === 'kb' ? 'KB' : '메리츠'; }).join('+') + ' · 계약 ' + cv2.contracts.length + '건' + (na ? ' · ' + dot(na) : ''));
+        done.push((Object.keys(made).some(function(k){ return made[k] === id; }) ? '🆕 ' : '') + c0.name + ' · ' + cv2.kinds.map(function(k){ return k === 'kb' ? 'KB' : '메리츠'; }).join('+') + ' · 계약 ' + cv2.contracts.length + '건' + (na ? ' · ' + dot(na) : ''));
       }
     } finally { CB.on = false; }
-    covBatchReport(done, skip, miss, bad);
+    CB.newN = newN; CB.guess = guess; CB.noName = noName;
+    // 📥 한 곳에서 넣기: 보장분석으로 안 읽힌 파일(가입제안서 등)은 버리지 않고 돌려준다 → 병력 쪽에서 고객을 찾아 넣음
+    if (opt.onBad && bad.length) { var bf = files.filter(function(f){ return bad.indexOf(f.name) >= 0; }).map(function(f){ return new File([f.data], f.name, { type: 'application/pdf' }); }); opt.onBad(bf); bad = []; }
+    if (done.length || miss.length || skip.length || bad.length || noName || !opt.onBad) covBatchReport(done, skip, miss, bad);
   }
   async function covApply(id, cv, fs){
     await openCustomer(id); FILES = (fs || []).slice();
@@ -23669,9 +23847,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     openDlg('<h4>🛡️ 보장분석 한꺼번에 넣기 결과</h4><div class="form cbres">' +
       (done.length ? '<div class="cbs ok"><b>✅ 반영 ' + done.length + '명</b>' + done.map(function(t){ return '<div>' + esc(t) + '</div>'; }).join('') + '</div>' : '') +
       (miss.length ? '<div class="cbs miss"><b>❓ 누구인지 못 찾음 ' + miss.length + '건</b> <small>고객을 골라 주세요</small>' + miss.map(function(m, i){ var cv = m.cv; return '<div class="cbm"><span>' + esc(cv.name || '이름 없음') + (cv.birth ? ' · ' + birthTxt(cv.birth) : cv.age ? ' · ' + cv.age + '세' : '') + ' · 계약 ' + cv.contracts.length + '건</span><select data-cbm="' + i + '"><option value="">고객 고르기</option>' + (cv.name && !/\*/.test(cv.name) ? '<option value="new">＋ ' + esc(cv.name) + '님 새로 등록</option>' : '') + opts + '</select></div>'; }).join('') + '</div>' : '') +
+      ((CB.newN || []).length ? '<div class="cbs ok"><b>🆕 고객 목록에 없어 새로 등록 ' + CB.newN.length + '명</b><div>' + esc(CB.newN.join(', ')) + '</div><small>PDF 속 이름·생년월일·성별로 등록하고 보장분석을 넣었습니다.</small></div>' : '') +
+      ((CB.guess || []).length ? '<div class="cbs skip"><b>👥 같은 이름 고객이 여럿 ' + CB.guess.length + '건</b>' + CB.guess.map(function(t){ return '<div>' + esc(t) + '</div>'; }).join('') + '<small>생년월일까지 같은 분이 없어 이미 보장분석이 있던 분(없으면 최근에 연락한 분)에게 넣었습니다. 다른 분이면 그 고객 화면에서 보장분석 PDF를 다시 넣어 주세요.</small></div>' : '') +
+      (CB.noName ? '<div class="cbs skip"><b>⏭ 이름이 없거나 가려진 파일 ' + CB.noName + '개는 넘겼습니다</b></div>' : '') +
       (skip.length ? '<div class="cbs skip"><b>⏭ 이미 최신이라 건너뜀 ' + skip.length + '명</b><div>' + esc(skip.join(', ')) + '</div></div>' : '') +
       (bad.length ? '<div class="cbs bad"><b>⚠️ 보장분석이 아닌 파일 ' + bad.length + '개</b><div>' + esc(bad.join(', ')) + '</div><small>병원 자료는 고객 화면 [병력파악]으로 넣어 주세요.</small></div>' : '') +
-      (!done.length && !miss.length && !skip.length ? '<p class="note">읽을 수 있는 메리츠·KB 보장분석 PDF가 없었습니다.</p>' : '') +
+      (!done.length && !miss.length && !skip.length && !CB.noName ? '<p class="note">읽을 수 있는 메리츠·KB 보장분석 PDF가 없었습니다.</p>' : '') +
       '</div><div class="mrow">' + (miss.length ? '<button class="go" type="button" id="cbGo">고른 고객에 넣기</button>' : '') + '<button class="btn lg" type="button" id="cbX">닫기</button></div>');
     $('cbX').onclick = closeDlg;
     if ($('cbGo')) $('cbGo').onclick = async function(){
@@ -23817,6 +23998,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="7750a7945a2d";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="0ceef252c7d7";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
