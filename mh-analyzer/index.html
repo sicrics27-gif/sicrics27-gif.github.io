@@ -4126,8 +4126,8 @@ html.split .side>#newCust{display:none!important}   /* 앞쪽 'html.split #newCu
   </div>
 </div>
 
-<script src="lib/pdf.worker.min.js"></script>
 <script src="lib/pdf.min.js"></script>
+<script>try{pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("lib/pdf.worker.min.js",location.href).href}catch(e){}</script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/qrcode.js"></script>
@@ -7513,8 +7513,14 @@ function HealthUI(root, H) {
   }
   var KIND_LABEL = { basic: '기본진료', detail: '세부진료', rx: '처방조제', summary: '진료요약', recent: '요양급여내역서', checkup: '검진결과통보서', checkupAll: '검진 한눈에', coverage: '보장분석', proposal: '가입제안서', unknown: '인식 불가' };
 
-  async function readPdf(L, data, pws) {
+  // onPage(k, n): 쪽마다 진행 알림 — 큰 세부진료 PDF(수백 쪽) 하나를 읽는 동안에도 막대가 움직이게 (2026-12-14)
+  async function readPdf(L, data, pws, onPage) {
     var doc = await L.PdfTable.openPdf(L.pdfjsLib, data, pws);
+    try { var r = await readDoc(L, doc, onPage); if (!r.scan) try { doc.destroy(); } catch (e) {} return r; }   // 다 읽은 PDF는 메모리에서 내림 (스캔본은 사진 읽기에 계속 씀)
+    catch (e) { try { doc.destroy(); } catch (e2) {} throw e; }
+  }
+  async function readDoc(L, doc, onPage) {
+    var tick = function (k) { if (onPage) try { onPage(k, doc.numPages); } catch (e) {} };
     var p1 = await doc.getPage(1);
     var lines1 = await L.PdfTable.pageText(p1), first = lines1.join(' ');
     // 자동차보험(교통사고) 진료 서류인지: 맨 위 제목 줄에 '자동차보험'이 있을 때 (2026-12-01: 예전엔 파일 이름에 '자동차'가 있을 때만 알아봤다 — 이름을 바꾸지 않은 파일은 자동차 서류로 안 쳐졌음). '자동차보험 제외' 같은 안내 글은 아님
@@ -7522,7 +7528,7 @@ function HealthUI(root, H) {
     // 보장분석 PDF (메리츠 M보장분석 / KB 보장분석): 글자만 읽어 계약·특약 목록으로
     if (L.Coverage && /보장분석|님의\s*건강을\s*위한|보험가입현황/.test(first) && !/주상병코드|요양급여내역|결과통보서/.test(first)) {
       var pages = [(await L.PdfTable.pageText(p1))];
-      for (var q = 2; q <= doc.numPages; q++) pages.push(await L.PdfTable.pageText(await doc.getPage(q)));
+      for (var q = 2; q <= doc.numPages; q++) { tick(q - 1); pages.push(await L.PdfTable.pageText(await doc.getPage(q))); }
       var cv = L.Coverage.parse(pages);
       if (cv && cv.contracts.length) return { kind: 'coverage', cov: cv, rows: [], text: '' };
     }
@@ -7544,6 +7550,7 @@ function HealthUI(root, H) {
     if (kind === 'unknown' && first.replace(/\s/g, '').length < 12 && !t1.rows.length) return { kind: 'unknown', scan: true, doc: doc, rows: [], text: '' };
     var rows = t1.rows.slice(), text = [first];
     for (var i = 2; i <= doc.numPages; i++) {
+      tick(i - 1);
       var pg = await doc.getPage(i);
       rows = rows.concat((tabs[i] || await L.PdfTable.pageTable(L.pdfjsLib, pg)).rows);
       if (kind === 'checkup') text.push((await L.PdfTable.pageText(pg)).join('\n'));
@@ -7632,7 +7639,7 @@ function HealthUI(root, H) {
       }
       try {
         // opt.forceScan = 정확도 점검: 글자가 있는 PDF 도 일부러 그림으로 바꿔 사진 길로 읽어 본다
-        var r = opt.forceScan && canOcr && L.ocrPdf ? { kind: 'unknown', scan: true, doc: await L.PdfTable.openPdf(L.pdfjsLib, f.data.slice ? f.data.slice(0) : f.data, pws) } : await readPdf(L, f.data.slice ? f.data.slice(0) : f.data, pws);
+        var r = opt.forceScan && canOcr && L.ocrPdf ? { kind: 'unknown', scan: true, doc: await L.PdfTable.openPdf(L.pdfjsLib, f.data.slice ? f.data.slice(0) : f.data, pws) } : await readPdf(L, f.data.slice ? f.data.slice(0) : f.data, pws, function (k, n) { if (onProgress && n > 1) onProgress(i + k / n, files.length, f.name); });
         if (r.scan && canOcr && L.ocrPdf) {
           // 글자가 없는 PDF(종이를 스캔한 것): 쪽마다 그림으로 바꿔 사진과 같은 길로 읽는다
           var pp = await L.ocrPdf(r.doc, f.name, function (k, n) { if (onProgress) onProgress(i + k / n, files.length, f.name); }, opt.tilt || 0);
@@ -11246,6 +11253,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 70, d: '2026-12-14', ic: '⚡', t: '병력파악이 멈춘 것처럼 보이던 것: 화면을 붙잡지 않고 읽기 · 진행 표시', s: "[분석 시작]을 누르면 PDF를 읽는 동안 화면이 통째로 멈춰 오래 걸리던 것을 고쳤습니다. PDF는 화면 뒤에서 읽고, 단추에 '읽는 중 2/7 · 40%'처럼 몇 번째 파일을 얼마나 읽었는지, 그다음 '판정표 만드는 중…'이 보입니다.", w: '고객 화면 → 병력파악(파일 첨부) → 분석 시작' },
     { id: 69, d: '2026-12-04', ic: '📱', t: '폴드 와이드도 폴드8처럼: 두 칸 + 아래 메뉴 줄', s: "화면이 조금 더 넓은 폴드(와이드)를 펼치면 PC 화면처럼 나오던 것을, 폴드8처럼 왼쪽 고객 목록 · 오른쪽 고객 화면 두 칸에 아래 메뉴 줄(싯플랜·고객·전화·지도·메뉴)로 보여 줍니다. 마우스를 쓰는 PC는 그대로입니다.", w: '폴드를 펼치면 자동' },
     { id: 68, d: '2026-12-04', ic: '🧹', t: '구글 저장공간이 가득 찼을 때: 원인 숫자 · AOB9 예전 판 정리', s: "'구글 오류 403 (storageQuotaExceeded)'가 나면 이유 화면에 구글 계정 전체 사용량과 그중 AOB9가 차지하는 양(지금 자료 · 예전 판)을 숫자로 보여 줍니다. [🧹 AOB9 예전 판 정리]는 AOB9가 남긴 옛 복사본만 지웁니다(지금 자료·메일·사진은 그대로). 가득 차면 앱이 한 번 스스로 정리하고 다시 올리고, 큰 고객 자료를 고칠 때마다 예전 판을 바로 지워 다시 쌓이지 않게 했습니다. 고객 자료는 이 기기에는 그대로 저장돼 있습니다.", w: '⚙ 환경설정 → 🔗 연결 · 권한 → 구글 줄 [이유 보기]' },
     { id: 67, d: '2026-12-04', ic: '📋', t: '"1.성명 : … 2.주민번호 : …" 번호 붙은 인적 양식도 바로 등록', s: "번호를 붙인 인적 양식(1.성명 · 2.주민번호 · 3.휴대폰번호 · 4.통신사 · 5.주소 · 6.직업 · 7.신장/체중)을 붙여 넣으면 이름·성별·생년월일을 찾고, 통신사·주소·직업·키/몸무게는 등록 요청서 칸에 바로 들어갑니다. 메모에 '4. lg' 같은 글이 남지 않습니다.", w: '고객 탭 ＋ 추가 → 📋 붙여넣기' },
@@ -22965,11 +22973,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     for (var p = 0; p < pdfs.length; p++) {
       var doc = null;
       try { doc = await L.pdfjsLib.getDocument({ data: pdfs[p].u.slice(0), isEvalSupported: false }).promise; } catch(e){ if (!e || e.name !== 'PasswordException') continue; }
-      if (doc) { try { id = byName((await L.PdfTable.pageText(await doc.getPage(1))).join(' ')); } catch(e){} if (id) return id; continue; }
-      // 잠긴 PDF(심평원·공단): 고객마다 생년월일 비밀번호로 열어 봄 — 이 기기 안에서만
+      if (doc) { try { id = byName((await L.PdfTable.pageText(await doc.getPage(1))).join(' ')); } catch(e){} try { doc.destroy(); } catch(e){} if (id) return id; continue; }
+      // 잠긴 PDF(심평원·공단): 고객마다 생년월일 비밀번호로 열어 봄 — 이 기기 안에서만 · 연 것은 바로 닫는다(2026-12-14 · 고객이 많으면 수백 번 열어 메모리가 쌓였음) · 같은 비밀번호는 한 번만
+      var tried = {};
       for (var q = 0; q < custs.length; q++) {
         var pws = Ingest.pwList(custs[q].birth);
-        for (var w = 0; w < pws.length; w++) { try { await L.pdfjsLib.getDocument({ data: pdfs[p].u.slice(0), password: pws[w], isEvalSupported: false }).promise; return custs[q].id; } catch(e){} }
+        for (var w = 0; w < pws.length; w++) {
+          if (tried[pws[w]]) continue; tried[pws[w]] = 1;
+          var tk = L.pdfjsLib.getDocument({ data: pdfs[p].u.slice(0), password: pws[w], isEvalSupported: false }), okPw = false;
+          try { await tk.promise; okPw = true; } catch(e){}
+          try { tk.destroy(); } catch(e){}
+          if (okPw) return custs[q].id;
+        }
       }
     }
     return '';
@@ -23075,7 +23090,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var R;
     var nPh = FILES.filter(function(x){ return Ingest.isImg(x.data); }).length, kPh = 0;
     try {
-      R = await Ingest.ingest(L, FILES, S.cur.birth, function(i, n, name){ pg.firstChild.style.width = Math.round(i / n * 100) + '%'; if (nPh && name && /^사진 /.test(name)) { kPh++; btn.textContent = '사진 글자 읽는 중 ' + Math.min(kPh, nPh) + '/' + nPh; } }, { photo: true });
+      // 진행 표시: 파일 몇 번째 · 전체 % (2026-12-14 대표님 "이 화면에서 멈춰서 오래 작동 안 함" — 예전엔 큰 PDF 하나를 읽는 동안 단추·막대가 그대로라 멈춘 것처럼 보였다)
+      R = await Ingest.ingest(L, FILES, S.cur.birth, function(i, n, name){ var pc = Math.min(99, Math.round(i / n * 100)); pg.firstChild.style.width = pc + '%'; if (nPh && name && /^사진 /.test(name)) { kPh++; btn.textContent = '사진 글자 읽는 중 ' + Math.min(kPh, nPh) + '/' + nPh; } else if (n) btn.textContent = '읽는 중 ' + Math.min(n, Math.floor(i) + 1) + '/' + n + ' · ' + pc + '%'; }, { photo: true });
     } catch(e){ btn.disabled = false; btn.textContent = '분석 시작'; pg.hidden = true; if (e && e.code === 'CANCEL') { err.textContent = '사진을 다시 넣은 뒤 [분석 시작]을 눌러 주세요.'; return; } err.textContent = '파일을 읽는 중 오류가 났습니다: ' + (e && e.message ? e.message : e); return; }
     pg.firstChild.style.width = '100%';
     FSTATE = R.states; drawFiles();
@@ -23521,7 +23537,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (!R || !R.needPw) return null;
     var custs = S.list.filter(function(c){ return !c.sample && !c.hidden && c.birth; });
     for (var q = 0; q < custs.length; q++) { var pws = Ingest.pwList(custs[q].birth);
-      for (var w = 0; w < pws.length; w++) { try { await L.pdfjsLib.getDocument({ data: f.data.slice(0), password: pws[w], isEvalSupported: false }).promise; } catch(e){ continue; }
+      for (var w = 0; w < pws.length; w++) { var tk = L.pdfjsLib.getDocument({ data: f.data.slice(0), password: pws[w], isEvalSupported: false }), okPw = false; try { await tk.promise; okPw = true; } catch(e){} try { tk.destroy(); } catch(e){} if (!okPw) continue;
         try { R = await Ingest.ingest(L, [f], custs[q].birth, null); } catch(e){ R = null; } if (R && R.coverage) { R.coverage._cid = custs[q].id; return R.coverage; } return null; } }
     return null;
   }
@@ -23617,6 +23633,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   function hideChoice(){ var box = $('fChoice'); if (box) { box.hidden = true; box.innerHTML = ''; } }
   async function finishAnalysis(R, excluded){
+    // 판정 계산은 잠깐 화면을 붙잡으므로, 그 전에 '판정표 만드는 중'을 먼저 그려 둔다 (2026-12-14 — 예전엔 단추가 '분석 시작'으로 돌아간 채 멈춰 보였다)
+    var fb = $('fGo'); if (fb) { fb.disabled = true; fb.textContent = '판정표 만드는 중…'; }
+    await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r, 30); }); });
     var gfs = FILES.slice();
     var data = { input: R.input, meta: R.meta, base: todayStr(), analyzedAt: Date.now(), excluded: excluded || [], files: FILES.map(function(f){ return { name: f.name, kind: (R.states[f.name] || {}).kind || '' }; }) };
     if (R.skipped && R.skipped.length) data.skipped = R.skipped.slice(0, 20).map(function(n){ return String(n).slice(0, 60); });   // 못 읽어 뺀 파일 — 결과 화면에 계속 보이게 (2026-11-24)
@@ -23697,6 +23716,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="8818a7eba009";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="a28b39f9a8a4";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
