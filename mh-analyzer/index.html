@@ -4068,6 +4068,11 @@ tr.m3keep td{opacity:.75}
 .impall .iadrop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 16px;height:auto;white-space:normal;border:2px dashed var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:14px;min-height:150px;justify-content:center}
 .impall .iadrop b{font-size:16px}.impall .iadrop small{font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.55}
 .impall .iadrop.on{background:var(--accent);color:#fff}.impall .iadrop.on small{color:#fff}
+/* 📋 증권 미전달 목록 복사 (2026-12-14) */
+.dv-copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+.dv-copy .go{flex:none;padding:0 18px;min-height:44px}
+.dv-copy span{color:var(--ink2);font-size:13px;line-height:1.5;flex:1;min-width:200px}
+.dv-copy small{color:var(--mute)}
 
 </style>
 </head>
@@ -9658,6 +9663,17 @@ var Policy = (function () {
   function dvRows(d) { return all(d).filter(function (x) { return !inactive(x) && !x.own && !stale(x, d); }); }
   function monthly(x) { return x.cont !== '' && x.cont != null ? x.cont : x.first; }
   // o = { today, plans:[{ d, t, x 일정 글 }], tab: need|plan|done|pre|all, q } → { groups:[…], N:{…}, today }
+  // 📋 증권 미전달 목록 글 (2026-12-14 대표님: "증권 미전달한 것들 비서한테 고객명 · 보험사 · 증권번호 정리해서 보내야 하는데 병력파악처럼 버튼 하나로 복사")
+  //   한 줄에 한 계약 '보험사   증권번호   계약자' (대표님이 보내 주신 모양 그대로 · 칸 사이 빈칸 3개) · 계약자 가나다 → 그 안에서 계약일 순
+  //   o = { today, which: 'main'(석 달 넘은 예전 계약 빼고 · 기본) | 'old'(석 달 넘은 것만) | 'all', key: 계약자 열쇠(한 고객만) }
+  function dvCopy(d, o) {
+    o = o || {}; var B = dvBoard(d, { today: o.today, plans: [], tab: 'all' }), L = [];
+    B.groups.filter(function (g) { if (o.key != null) return g.key === o.key; if (o.which === 'old') return g.old; if (o.which === 'all') return true; return !g.old; })
+      .sort(function (a, b) { return (a.key === '?') - (b.key === '?') || String(a.holder).localeCompare(String(b.holder), 'ko'); })
+      .forEach(function (g) { g.rows.filter(needDv).sort(function (a, b) { return (a.cDate || '') < (b.cDate || '') ? -1 : (a.cDate || '') > (b.cDate || '') ? 1 : String(a.no).localeCompare(String(b.no)); })
+        .forEach(function (x) { L.push([x.co || '보험사 미상', x.no || '-', g.holder || '고객 미확인'].join('   ')); }); });
+    return { text: L.join('\n'), n: L.length };
+  }
   function dvBoard(d, o) {
     o = o || {}; var today = o.today || nowOf(d), G = {}, order = [];
     dvRows(d).forEach(function (x) {
@@ -9847,7 +9863,7 @@ var Policy = (function () {
     var plan = g.need && g.plan ? '<p class="dvp">🗓 ' + mdw(g.plan.d) + (g.plan.t ? ' ' + esc(g.plan.t) : '') + ' 증권전달 약속 <small>싯플랜</small></p>'
       : g.need && g.due ? '<p class="dvp due"><span>🗓 ' + mdw(g.due.d) + ' 증권전달 일정이 지났습니다 · 전달하셨나요?</span><button type="button" class="pb" data-dvall="' + esc(g.key) + '" data-dvd="' + esc(g.due.d) + '">✓ ' + (+g.due.d.slice(5, 7)) + '/' + (+g.due.d.slice(8, 10)) + ' 전달로 기록</button></p>' : '';
     var act = !g.need ? '' : who ? '<p class="dvw">어느 고객 계약인지 정하면 그 고객 묶음으로 들어갑니다.</p>'
-      : '<div class="dva"><button type="button" class="go" data-dvall="' + esc(g.key) + '">✓ 전달 기록' + (g.need > 1 ? ' · ' + g.need + '건' : '') + '</button>' + (g.plan ? '' : '<button type="button" class="btn lg" data-dvappt="' + esc(g.holder) + '">📅 전달 약속</button>') + '</div>';
+      : '<div class="dva"><button type="button" class="go" data-dvall="' + esc(g.key) + '">✓ 전달 기록' + (g.need > 1 ? ' · ' + g.need + '건' : '') + '</button>' + (g.plan ? '' : '<button type="button" class="btn lg" data-dvappt="' + esc(g.holder) + '">📅 전달 약속</button>') + '<button type="button" class="btn lg" data-dvcp="' + esc(g.key) + '" title="이 고객의 미전달 증권(보험사 · 증권번호 · 고객명) 복사">📋 복사</button></div>';
     return '<section class="dvc st-' + g.st + (g.old ? ' old' : '') + '" data-dvg="' + esc(g.key) + '"><header>' + head + '</header>' + plan + '<ul>' + show.map(row).join('') + '</ul>' +
       (rest.length ? '<details class="dvmore"><summary>✓ 이미 전달한 증권 ' + rest.length + '건</summary><ul>' + rest.map(row).join('') + '</ul></details>' : '') + act + '</section>';
   }
@@ -9858,7 +9874,7 @@ var Policy = (function () {
     if (P.tab === 'need' && !P.dq) { main = B.groups.filter(function (g) { return !g.old; }); old = B.groups.filter(function (g) { return g.old; }); }
     var h = main.length ? list(main) : '';
     if (old.length) { var on = old.reduce(function (s, g) { return s + g.need; }, 0);
-      h += '<details class="dvold" id="dvOld"' + (P.oldOpen || !main.length ? ' open' : '') + '><summary><b>🗄 계약한 지 석 달 넘은 미전달 ' + on + '건</b><small>' + old.length + '명 · 예전에 이미 전달했다면 한 번에 정리할 수 있습니다</small></summary><div class="dva"><button type="button" class="btn lg" data-dv="oldall">이 ' + on + '건 모두 전달한 것으로 정리</button></div>' + list(old) + '</details>'; }
+      h += '<details class="dvold" id="dvOld"' + (P.oldOpen || !main.length ? ' open' : '') + '><summary><b>🗄 계약한 지 석 달 넘은 미전달 ' + on + '건</b><small>' + old.length + '명 · 예전에 이미 전달했다면 한 번에 정리할 수 있습니다</small></summary><div class="dva"><button type="button" class="btn lg" data-dv="copyold">📋 이 ' + on + '건 복사</button><button type="button" class="btn lg" data-dv="oldall">이 ' + on + '건 모두 전달한 것으로 정리</button></div>' + list(old) + '</details>'; }
     return h;
   }
   function dvTabsHtml(N, P) {
@@ -9872,6 +9888,8 @@ var Policy = (function () {
     var F = noteFresh(d, today);
     h += '<div class="gapban dv-fresh' + (F.none || F.ago >= 7 ? ' a' : '') + '"><span>' + (F.none ? '📩 <b>출금방(보험사 알림톡)</b>을 넣으면 새 계약이 여기에 바로 들어옵니다.' : '📩 출금방 · 알림톡은 <b>' + dot(F.to || F.day) + '</b>' + (F.to ? ' 글까지' : '에 넣은 것까지') + ' 반영돼 있습니다' + (F.ago ? ' <small>(' + F.ago + '일 전에 넣음)</small>' : ' <small>(오늘 넣음)</small>') + (F.ago >= 3 ? ' · 그 뒤 계약은 다시 넣어야 들어옵니다.' : '.')) + '</span><button class="pb" type="button" data-pol="note">📩 ' + (F.none ? '출금방 넣기' : '출금방 다시 넣기') + '</button><button class="pb" type="button" data-pol="led">📑 계약 장부</button></div>';
     h += '<div class="pol-bar"><div class="sgf pol-f dv-t" id="dvT">' + dvTabsHtml(N, P) + '</div><input id="dvQ" type="search" class="pol-q" placeholder="이름 · 보험사 · 상품 · 증권번호" value="' + esc(P.dq || '') + '" autocomplete="off"></div>';
+    var cp = dvCopy(d, { today: today }), cpAll = dvCopy(d, { today: today, which: 'all' });
+    if (cpAll.n) h += '<div class="dv-copy"><button type="button" class="go" data-dv="copy">📋 미전달 목록 복사 · ' + cp.n + '건</button><span>보험사 · 증권번호 · 고객명을 한 줄씩 — 비서에게 그대로 붙여 넣으면 됩니다' + (cpAll.n > cp.n ? ' <small>(석 달 넘은 예전 계약 ' + (cpAll.n - cp.n) + '건은 아래 🗄 묶음에서 따로 복사)</small>' : '') + '</span></div>';
     h += '<div id="dvBody">' + dvBodyHtml(d, P, C) + '</div>';
     h += '<ul class="notes"><li>노란 <b>미전달</b>을 누르면 전달한 날 · 방법 · 메모를 남깁니다. 초록 <b>✓ 날짜</b>를 누르면 고치거나 미전달로 되돌립니다.</li><li>싯플랜에 "○○○ 증권전달" 일정이 있으면 그 고객에 약속 날짜가 자동으로 보입니다. [📅 전달 약속]으로 잡으면 싯플랜 · 캘린더에 들어갑니다. 날짜가 지나도 자동으로 전달 처리하지는 않습니다(물어보기만 합니다).</li><li><b>청약 중</b>(전자서명 · 모바일청약 단계)은 증권이 나오기 전이라 미전달로 세지 않습니다. 체결 알림이나 회사 엑셀이 들어오면 자동으로 미전달로 넘어옵니다.</li><li>출금방에는 "증권을 전달했다"는 글이 없어 전달 여부를 자동으로 알 수는 없습니다 — 새 계약만 자동으로 들어옵니다.</li><li>여기서 남긴 표시는 계약 장부 · 고객 목록 · 고객 화면 · 계약 후 프로세스에 같이 반영됩니다. 이 기기와 본인 구글 드라이브에만 저장됩니다.</li></ul>';
     return h;
@@ -10199,7 +10217,7 @@ var Policy = (function () {
       relist();
     }
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[data-pol],[data-poldv],[data-polf],[data-polk],[data-polall],[data-polname],[data-polwho],[data-dvrec],[data-dvall],[data-dvappt],[data-dvt],[data-dv]'); if (!t) return;
+      var t = e.target.closest && e.target.closest('[data-pol],[data-poldv],[data-polf],[data-polk],[data-polall],[data-polname],[data-polwho],[data-dvrec],[data-dvall],[data-dvappt],[data-dvt],[data-dv],[data-dvcp]'); if (!t) return;
       if (t.dataset.polname != null) { show({ q: t.dataset.polname }); return; }
       // 📮 증권 전달 기록 창은 고객 화면(계약 현황 카드)에서도 열린다
       if (t.dataset.dvrec != null) { e.preventDefault(); openDvRec([t.dataset.dvrec]); return; }
@@ -10208,6 +10226,11 @@ var Policy = (function () {
       if (t.dataset.dvappt != null) { var nm = t.dataset.dvappt, r = C.appt ? C.appt(nm, function () { plansLoad().then(function () { if (P.mode === 'dv' && C.isView() && $('dlg').hidden) draw(true); }); }) : ''; if (r !== true) C.toast(r === 'many' ? '이름이 같은 고객이 여럿입니다 · 고객 화면에서 [📅 상담 약속]으로 잡아 주세요' : nm + ' 님이 고객 목록에 없습니다 · 계약 장부에서 [고객으로 등록]한 뒤 약속을 잡을 수 있습니다'); return; }
       if (t.dataset.dvt != null) { P.tab = t.dataset.dvt; draw(true); return; }
       if (t.dataset.dv === 'oldall') { dvOldAll(); return; }
+      if (t.dataset.dv === 'copy' || t.dataset.dv === 'copyold' || t.dataset.dvcp != null) {   // 📋 증권 미전달 목록 복사 (2026-12-14)
+        var cp = dvCopy(P.d, t.dataset.dvcp != null ? { today: C.today(), key: t.dataset.dvcp } : { today: C.today(), which: t.dataset.dv === 'copyold' ? 'old' : 'main' });
+        if (!cp.n) { C.toast('복사할 미전달 증권이 없습니다'); return; }
+        if (C.copy) C.copy(cp.text, '증권 미전달 ' + cp.n + '건(보험사 · 증권번호 · 고객명)을'); return;
+      }
       if (t.dataset.polwho != null) { openWho(t.dataset.polwho); return; }
       if (t.dataset.poldv != null) { var x0 = P.d.items[t.dataset.poldv]; if (x0 && x0.dv) openDvRec([t.dataset.poldv]); else toggle([t.dataset.poldv]); return; }   // 초록(전달)은 기록 창에서 고치거나 되돌린다 — 남겨 둔 날짜·방법·메모가 한 번 잘못 눌러 지워지지 않게
       if (t.dataset.polall != null) { var h = norm(t.dataset.polall); toggle(all(P.d).filter(function (x) { return norm(x.holder) === h && needDv(x); }).map(function (x) { return x.k; }), true); return; }
@@ -10293,7 +10316,7 @@ var Policy = (function () {
     return { show: show, showDv: showDv, dvRec: dvRecName, mode: function () { return P.mode; }, pick: pick, take: take, test: test, isNote: isNote, takeNote: takeNote, noteFiles: noteFiles, pickNote: pickNote, chip: chip, card: card, synced: synced, isSheetName: isSheetName, info: info, sum: sum, markName: markName };
   }
 
-  return { ID: ID, parse: parse, isList: isList, asOfHint: asOfHint, blank: blank, apply: apply, merge: merge, setDv: setDv, dvBoard: dvBoard, noteFresh: noteFresh, DV_HOW: DV_HOW, wipe: wipe, stats: stats, recent: recent, noteMine: noteMine, view: view, aoa: aoa, pageHtml: pageHtml, bodyHtml: bodyHtml, previewHtml: previewHtml, noteParse: noteParse, noteApply: noteApply, findFinal: findFinal, linkPre: linkPre, stale: stale, isEml: isEml, mimeLeaves: mimeLeaves, leafIsText: leafIsText, bin: bin, setHolder: setHolder, coSame: coSame, EV_T: EV_T, inactive: inactive, needDv: needDv, unpaid: unpaid, behind: behind, lapse: lapse, ymd: ymd, ym: ym, ui: ui };
+  return { ID: ID, parse: parse, isList: isList, asOfHint: asOfHint, blank: blank, apply: apply, merge: merge, setDv: setDv, dvBoard: dvBoard, dvCopy: dvCopy, noteFresh: noteFresh, DV_HOW: DV_HOW, wipe: wipe, stats: stats, recent: recent, noteMine: noteMine, view: view, aoa: aoa, pageHtml: pageHtml, bodyHtml: bodyHtml, previewHtml: previewHtml, noteParse: noteParse, noteApply: noteApply, findFinal: findFinal, linkPre: linkPre, stale: stale, isEml: isEml, mimeLeaves: mimeLeaves, leafIsText: leafIsText, bin: bin, setHolder: setHolder, coSame: coSame, EV_T: EV_T, inactive: inactive, needDv: needDv, unpaid: unpaid, behind: behind, lapse: lapse, ymd: ymd, ym: ym, ui: ui };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
 
@@ -11306,6 +11329,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 76, d: '2026-12-14', ic: '📋', t: '증권 미전달 목록 버튼 하나로 복사', s: "증권 전달 관리 맨 위 [📋 미전달 목록 복사]를 누르면 '보험사   증권번호   고객명'이 한 줄씩 복사됩니다. 비서·담당자에게 그대로 붙여 넣으면 됩니다. 고객 카드의 [📋 복사]는 그 고객 것만, 석 달 넘은 예전 계약은 🗄 묶음에서 따로 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 75, d: '2026-12-14', ic: '👥', t: '고객 맞추기 정확도 · 같은 사람 한 명으로 · 없는 고객은 자동 등록', s: "보장분석·병력 파일을 넣을 때 생년월일 적는 모양이 달라도(1976-03-18 · 19760318) 같은 사람으로 찾고, 고객 목록에 없는 사람은 PDF 속 이름·생년월일로 새로 등록해 바로 넣습니다('누구인지 못 찾음' 없음). 이름이 없거나 가려진 파일은 넘깁니다. 이름이 같고 번호가 같거나 생년월일이 한 자리만 다른 고객은 한 명으로 합칩니다.", w: '＋ 추가 → 📥 가져오기 · 파일 넣기 / PC 끌어다 놓기' },
     { id: 74, d: '2026-12-14', ic: '📥', t: '모든 파일을 한 곳에서: 섞어 넣어도 종류·고객별로 차례로', s: '병력 PDF·투약이력·건강검진·가입제안서·보장분석·보유계약·출금방·고객표·알마인드를 한꺼번에 넣어도 종류와 고객을 알아서 나눠 하나씩 차례로 넣습니다(앞 창을 닫거나 분석이 끝나면 다음). 여러 고객의 병력 파일도 고객마다 따로 분석합니다.', w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 휴대폰: ＋ 추가 → 📥 가져오기 · 파일 넣기' },
     { id: 73, d: '2026-12-14', ic: '🛡️', t: '보장분석 여러 명 한 번에: 파일 이름 상관없이 끌어다 놓기·여러 개 고르기', s: "메리츠·KB 보장분석 PDF를 여러 개 한꺼번에 끌어다 놓거나(PC) 골라도(휴대폰) PDF 속 이름·생년월일로 고객을 찾아 각자 넣습니다. 예전엔 파일 이름에 '보장분석'이 있어야만 나눠 넣었고, 아니면 한 고객 창에 같이 들어갔습니다. 못 찾은 파일은 끝에 고객을 고르거나 새로 등록합니다.", w: 'PC: 프로그램 아무 데나 끌어다 놓기 · 고객 탭 ＋ 추가 → 🛡️ 보장분석' },
@@ -15803,7 +15827,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     qpop(anchor, '<div class="qh">다르게 보기</div>' + viewDefs().map(function(x){ return qItem(x[0], x[1], x[3], x[2]); }).join(''), function(v){ qclose(); viewGo(v); });
   }
   // 📑 계약 장부 (policy.js · 2026-11-16): 회사 전산 '보유계약' 엑셀 → 수납·증권 전달. 고객 탭 👁 보기 / ＋ 추가 / 공유 → AOB9. 기기와 본인 드라이브에만 저장
-  var POL = Policy.ui({ $: $, openDlg: openDlg, closeDlg: closeDlg, toast: toast, hidLoad: hidLoad, hidSave: hidSave, pickFiles: pickFiles, today: todayStr, saveXlsx: bsSave, lock: IC.lock,
+  var POL = Policy.ui({ $: $, openDlg: openDlg, closeDlg: closeDlg, toast: toast, hidLoad: hidLoad, hidSave: hidSave, pickFiles: pickFiles, today: todayStr, saveXlsx: bsSave, lock: IC.lock, copy: function(t, l){ copyText(t, l); },
     enter: function(){ S.cur = null; S.data = null; S.view = 'pol'; $('shell').classList.add('has-c'); armBack(); renderList(); },
     isView: function(){ return S.view === 'pol' && !S.cur; }, curId: function(){ return S.cur ? S.cur.id : ''; }, rerender: function(){ if (S.cur && $('dlg').hidden) renderCustomer(); }, relist: function(){ if (Store.isOpen() && !$('shell').hidden) renderList(); }, procDates: function(){ return procDvDates(); },
     custOf: function(n){ var k = String(n || '').replace(/\s+/g, ''), L = S.list.filter(function(c){ return !c.sample && !c.hidden && String(c.name || '').replace(/\s+/g, '') === k; }); return L.length === 1 ? L[0].id : ''; },
@@ -23998,6 +24022,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="0ceef252c7d7";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="c228a41675c1";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
