@@ -4076,6 +4076,10 @@ tr.m3keep td{opacity:.75}
 .dv-copy .dv-cpb{display:flex;gap:8px;flex-wrap:wrap}
 /* 💬 문자·카톡 보내기 창 아래 단추 (2026-12-14 주간 점검): 좁은 화면(PC 창을 좁히거나 폴드)에서 '닫/기'·'복/사'처럼 글자가 세로로 쪼개지던 것 → 글자는 한 줄로, 넘치면 다음 줄로 */
 @media (max-width:560px){.kbox .mrow{flex-wrap:wrap}.kbox .mrow>button{white-space:nowrap}.kbox .mrow>#msgDone{flex:1 1 100%}}
+/* 미청구: 진단비 후보에서 뺀 것 (2026-12-15) */
+.kpre{margin:4px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--mute)}
+.kpre summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.kpre ul{margin:6px 0 0 16px}.kpre li{margin:3px 0;line-height:1.5}.kpre small{color:var(--mute)}
 
 </style>
 </head>
@@ -6326,6 +6330,10 @@ function HealthUI(root, H) {
   function addYears(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCFullYear(t.getUTCFullYear() + n); return t.toISOString().slice(0, 10); }
   function days(a, b) { return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 864e5); }
   function inRange(c, d) { return (!c.start || d >= c.start) && (!c.end || d <= c.end); }
+  function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  // 2026-12-15 대표님: "가입 전에 진단받은 걸 다시 진단받는다고 돈이 나올 리 없잖아 · 전체적으로 검토" — 보험 기본 원칙 점검
+  var DEAD = /철회|무효/, OFF = /해지|실효|소멸/;   // 청약철회 = 처음부터 없던 계약 · 해지·실효 = 그 전 진료만 될 수 있음
+  function nmN(s) { return String(s || '').replace(/[\s()]/g, ''); }
   function cd(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function anyCode(v, re) { return v.codes.some(function (c) { return re.test(cd(c.code)); }); }
   function firstCode(v, re) { return v.codes.find(function (c) { return re.test(cd(c.code)); }); }
@@ -6405,9 +6413,11 @@ function HealthUI(root, H) {
     return out;
   }
   // 실손 계약 → 세대
+  var WHO = '';   // 이 고객 이름 (match 때 정함) — 보장분석에 가족 계약이 섞여 있으면 그 계약은 뺀다
+  function otherIns(c) { var i = nmN(c.insured); return !!(WHO && i && i.length >= 2 && i.indexOf('*') < 0 && i !== WHO); }
   function silsonPlan(cov) {
     if (!cov) return [];
-    return cov.contracts.filter(function (c) { return c.silson; }).map(function (c) {
+    return cov.contracts.filter(function (c) { return c.silson && !DEAD.test(c.status || '') && !otherIns(c); }).map(function (c) {
       var out = c.riders.filter(function (r) { return r.type === '실손' && /외래|통원/.test(r.name) && !/입원/.test(r.name) && r.amount && r.amount <= 1e6; });
       return { company: c.company, product: c.product, start: c.start, end: c.end, gen: Cv.silsonGen(c.start), outLimit: out.length ? Math.max.apply(null, out.map(function (r) { return r.amount; })) : 0 };
     }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
@@ -6418,8 +6428,36 @@ function HealthUI(root, H) {
   }
 
   // CL: Claims.claims() 결과 · visits: Claims.visits(input, base, 3).visits
-  function match(cov, CL, visitsMap, base) {
+  // allMap: 받은 자료 전체 기간의 진료(첫 진단·가입 전 진료 확인용 — visitsMap 은 청구 기한 3년치) · who: 고객 이름
+  // from: 받은 서류의 조회 시작일(없으면 기준일 5년 전) — 그 전 진료는 자료에 없다
+  function match(cov, CL, visitsMap, base, allMap, who, from) {
+    WHO = nmN(who);
     var plan = silsonPlan(cov), today = base;
+    var allV = Object.keys(allMap || visitsMap).map(function (k) { return (allMap || visitsMap)[k]; });
+    var dataFrom = from || '';
+    // 그 병(특약 조건에 맞는 상병)으로 가입일 전에 진료받은 기록이 있는가
+    var preMemo = {};
+    function preHit(R, rdName, start) {
+      if (!start) return null; var k = R.id + '|' + rdName + '|' + start; if (k in preMemo) return preMemo[k];
+      R._n = rdName; var hit = null;
+      for (var i = 0; i < allV.length; i++) { var v = allV[i]; if (v.date < start) { var c = R.ev(v); if (c) { if (!hit || v.date < hit.date) hit = { date: v.date, code: c.code || '' }; } } }
+      return (preMemo[k] = hit);
+    }
+    // 같은 상병 세 자리로 가입 전 진료가 있었나 (수술·입원 — 지급은 되지만 고지 확인)
+    function preCode(code, start) {
+      if (!start || !code) return ''; var c3 = cd(code).slice(0, 3);
+      var hit = allV.find(function (v) { return v.date < start && v.codes.some(function (x) { return cd(x.code).slice(0, 3) === c3; }); });
+      return hit ? hit.date : '';
+    }
+    // 가입 뒤 그 병의 진짜 첫 진료 (청구 기한 3년 밖일 수 있음)
+    var firstMemo = {};
+    function firstAfter(R, rdName, start) {
+      var k = R.id + '|' + rdName + '|' + (start || ''); if (k in firstMemo) return firstMemo[k];
+      R._n = rdName; var hit = '';
+      for (var i = 0; i < allV.length; i++) { var v = allV[i]; if ((!start || v.date >= start) && (!hit || v.date < hit) && R.ev(v)) hit = v.date; }
+      return (firstMemo[k] = hit);
+    }
+    var preOut = [];
     // 실손: 진료마다 해당일 가입 실손의 세대로
     var silson = CL.rows.map(function (r) {
       var act = genOn(plan, r.date);
@@ -6437,17 +6475,40 @@ function HealthUI(root, H) {
         var hits = {};
         cov.contracts.forEach(function (c, ci) {
           if (!inRange(c, v.date)) return;
+          if (DEAD.test(c.status || '') || otherIns(c)) return;
           tierRiders(c).forEach(function (rd) {
             if (rd.type !== '정액' || !rd.amount) return;
             var R = ruleOf(rd.name); if (!R) return;
             R._n = rd.name; var code = R.ev(v); if (!code) return;
-            if (R.once) { var ok = R.id + '|' + ci + '|' + rd.name; if (onceSeen[ok] && onceSeen[ok] !== v.key) return; onceSeen[ok] = v.key; }
+            var why = [], half = false, hold = false;
+            if (R.once) {
+              // ① 진단비는 '처음 진단'만 — 가입 전에 같은 병으로 진료받은 기록이 있으면 가입 뒤 진료는 재진단일 뿐이라 후보에서 뺀다
+              var pre = preHit(R, rd.name, c.start);
+              if (pre) { var pk = R.id + '|' + ci; if (!preOut.some(function (x) { return x.k === pk; })) preOut.push({ k: pk, label: R.label, company: c.company, product: c.product, start: c.start, pre: pre.date, code: pre.code }); return; }
+              // ⑤ 첫 진단이 청구 기한(3년)보다 앞이면 이번 진료는 재진료 — 진단비는 그때 받았거나 기한이 지났다
+              var fa = firstAfter(R, rd.name, c.start); R._n = rd.name;
+              if (fa && fa < v.date) { var fk = R.id + '|' + ci + '|old'; if (!preOut.some(function (x) { return x.k === fk; })) preOut.push({ k: fk, old: 1, label: R.label, company: c.company, product: c.product, start: c.start, pre: fa }); return; }
+              var ok = R.id + '|' + ci + '|' + rd.name; if (onceSeen[ok] && onceSeen[ok] !== v.key) return; onceSeen[ok] = v.key;
+              // ② 받은 자료가 가입 뒤에 시작하면 그 전 진단은 알 수 없다 — 자료 첫 석 달 안의 '첫 진단'은 확인으로
+              if (c.start && dataFrom && c.start < dataFrom && v.date <= addDays(dataFrom, 90)) { why.push('자료 시작 무렵 진료 — 그 전 진단 여부 확인'); hold = true; }
+              // ③ 면책·감액: 암은 보통 가입 90일 안 진단은 지급 안 됨 · 암·뇌·심장 진단비는 가입 1~2년 안이면 50% 감액인 상품이 많다(상품마다 다름)
+              if (c.start) {
+                if (/^dx(Cancer|Mini)$/.test(R.id) && v.date < addDays(c.start, 90)) { why.push('가입 90일 안 진단 — 보통 면책(지급 안 됨)'); hold = true; }
+                else if (v.date < addYears(c.start, 1)) { why.push('가입 1년 안 진단 — 감액(보통 50%) 확인'); half = true; }
+              }
+            } else if (R.grp !== '상해') {
+              // ④ 수술·입원: 가입 전부터 같은 병으로 다녔다면 지급은 될 수 있어도 가입 때 고지했는지가 먼저
+              var pc = preCode(code.code, c.start); if (pc) why.push('가입 전부터 진료(' + pc + ') — 고지·부담보 확인');
+            }
+            if (!c.start) { why.push('가입일을 몰라 기간 확인 못 함'); hold = true; }
+            if (OFF.test(c.status || '')) { why.push((c.status || '해지') + ' 계약 — 그 전 진료인지 확인'); hold = true; }
             var h = hits[R.id] = hits[R.id] || { R: R, code: code, byC: {} };
             var per = R.perDay ? rd.amount * Math.max(1, v.inDays || 1) : rd.amount;
-            var cond = COND.test(rd.name), k = ci + (cond ? 'c' : ''), cur = h.byC[k];
+            if (half) per = Math.round(per / 2);
+            var cond = COND.test(rd.name) || hold, k = ci + (cond ? 'c' : ''), cur = h.byC[k];
             var T = (R.id === 'surgDis' || R.id === 'surgInj') && !cond ? tierEst(c.company, rd, v, tmap) : null;
             if (T) { per = T.est; k = ci + 't'; cur = h.byC[k]; }
-            if (!cur || per > cur.est) h.byC[k] = { company: c.company, product: c.product, start: c.start, name: rd.name, amount: rd.amount, est: per, cond: cond, tier: T, others: cur ? (cur.others || 0) + 1 : 0 };
+            if (!cur || per > cur.est) h.byC[k] = { company: c.company, product: c.product, start: c.start, name: rd.name, amount: rd.amount, est: per, cond: cond, tier: T, why: why.join(' · '), others: cur ? (cur.others || 0) + 1 : 0 };
             else cur.others = (cur.others || 0) + 1;
           });
         });
@@ -6459,7 +6520,7 @@ function HealthUI(root, H) {
       });
       flat.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     }
-    return { plan: plan, silson: silson, flat: flat, hasCov: !!cov };
+    return { plan: plan, silson: silson, flat: flat, hasCov: !!cov, pre: preOut, dataFrom: dataFrom };
   }
 
   var api = { match: match, silsonPlan: silsonPlan, ruleOf: ruleOf, tierSet: tierSet, tierMap: tierMap, tierN: tierN, RULES: RULES, addYears: addYears };
@@ -11348,6 +11409,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 78, d: '2026-12-15', ic: '🔎', t: '미청구 보험금: 가입 전 진단 · 면책 · 감액 · 해지 계약 걸러내기', s: "가입 전에 진단받은 병은 진단비 후보에서 빼고(아래 '뺀 것'에 이유와 함께), 첫 진단이 3년 전이면 다시 진단받아도 후보로 안 띄웁니다. 가입 90일 안 암 진단은 면책, 1년 안은 감액(보통 50%)으로 표시하고, 철회 계약과 다른 가족이 피보험자인 계약은 빼며, 해지·실효 계약과 가입일 모르는 계약은 '확인'으로만 둡니다. 가입 전부터 다니던 병의 수술·입원은 '고지·부담보 확인'을 붙입니다.", w: '고객 화면 → 미청구 보험금 탭' },
     { id: 77, d: '2026-12-14', ic: '📋', t: '증권 미전달 복사: 손해보험사 · 생명보험사 따로 · 고객별 묶음', s: "증권 전달 관리 맨 위 [📋 손해보험사 복사] · [📋 생명보험사 복사] · [📋 전체]. 고객 · 보험사마다 '홍길동 메리츠화재' 다음 줄에 증권번호를 이어서 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 76, d: '2026-12-14', ic: '📋', t: '증권 미전달 목록 버튼 하나로 복사', s: "증권 전달 관리 맨 위 [📋 미전달 목록 복사]를 누르면 '보험사   증권번호   고객명'이 한 줄씩 복사됩니다. 비서·담당자에게 그대로 붙여 넣으면 됩니다. 고객 카드의 [📋 복사]는 그 고객 것만, 석 달 넘은 예전 계약은 🗄 묶음에서 따로 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 75, d: '2026-12-14', ic: '👥', t: '고객 맞추기 정확도 · 같은 사람 한 명으로 · 없는 고객은 자동 등록', s: "보장분석·병력 파일을 넣을 때 생년월일 적는 모양이 달라도(1976-03-18 · 19760318) 같은 사람으로 찾고, 고객 목록에 없는 사람은 PDF 속 이름·생년월일로 새로 등록해 바로 넣습니다('누구인지 못 찾음' 없음). 이름이 없거나 가려진 파일은 넘깁니다. 이름이 같고 번호가 같거나 생년월일이 한 자리만 다른 고객은 한 명으로 합칩니다.", w: '＋ 추가 → 📥 가져오기 · 파일 넣기 / PC 끌어다 놓기' },
@@ -14501,7 +14563,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         var c = todo[i], d = await Store.loadData(c.id); if (!d) continue;
         S.cur = c; S.data = d; var base = d.base || todayStr();
         S.CL = Claims.claims(d.input || {}, base);
-        S.BN = Benefit.match(d.coverage || null, S.CL, Claims.visits(d.input || {}, base, 3).visits, todayStr());
+        S.BN = bnOf(d, base);
         c.cvx = NHC.facts(d.coverage || null, claimSets(), todayStr()); await Store.saveHead(c); n++;
       } catch(e){}
     }
@@ -14580,7 +14642,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
           var c = todo[i], d = await Store.loadData(c.id); if (!d) continue;
           S.cur = c; S.data = d; var base = d.base || todayStr();
           S.CL = null; S.BN = null;
-          if (!d.covOnly) { S.CL = Claims.claims(d.input || {}, base); S.BN = Benefit.match(d.coverage || null, S.CL, Claims.visits(d.input || {}, base, 3).visits, todayStr()); }
+          if (!d.covOnly) { S.CL = Claims.claims(d.input || {}, base); S.BN = bnOf(d, base); }
           if (!c.cvx && !d.covOnly) { c.cvx = NHC.facts(d.coverage || null, claimSets(), todayStr()); await Store.saveHead(c); }
           await gdExportCur(null); n++;
         } catch(e){ if (e && e.code === 'NEED_DRV') throw e; fail++; }
@@ -20992,6 +21054,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 2026-11-12~23 사이 보장분석을 넣은 고객: coverage.js 날짜 함수 이름이 겹쳐 '2026.11.13-undefined-undefined'로 저장됨 → 열 때 바로잡음
   function covFix(cv){ if (!cv) return; var f = function(v){ var m = /^(\d{4})[.\-](\d{2})[.\-](\d{2})-undefined-undefined$/.exec(v || ''); return m ? m[1] + '-' + m[2] + '-' + m[3] : v; };
     cv.asOf = f(cv.asOf); (cv.contracts || []).forEach(function(c){ c.start = f(c.start); c.end = f(c.end); }); }
+  // 미청구 보험금 대조: 청구 기한(3년) 안 진료 + 받은 자료 전체(가입 전 진단·진짜 첫 진단 확인용) + 고객 이름(가족 계약 빼기) — 2026-12-15
+  function bnOf(d, base){
+    var I = d.input || {}, sp = d.meta && d.meta.span && d.meta.span.basic, from = (sp && sp.from) || Benefit.addYears(base, -5);   // 받은 서류의 조회 시작일 (없으면 5년 전)
+    return Benefit.match(d.coverage || null, S.CL, Claims.visits(I, base, 3).visits, todayStr(), Claims.visits(I, base, 50).visits, (S.cur && S.cur.name) || '', from);
+  }
   function compute(){
     var d = S.data, base = judgeBase(); try { covFix(d && d.coverage); } catch(e){}
     S.DD = dataDates(d);
@@ -20999,8 +21066,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     S.E0 = (S.cur && S.cur.applyDate && S.cur.applyDate !== d.base) ? Products.evaluate(d.input, d.base) : null;
     S.HI = Claims.history(d.input, base);
     S.CL = Claims.claims(d.input, base);
-    S.BN = Benefit.match(d.coverage || null, S.CL, Claims.visits(d.input, base, 3).visits, todayStr());
-    S.HP = (d.meta.checkupAll || d.meta.checkup) ? HealthAnalyze(d.meta.checkupAll, d.meta.checkup, S.cur.sex || d.meta.sex) : null;
+    S.BN = bnOf(d, base);
+    S.HP =(d.meta.checkupAll || d.meta.checkup) ? HealthAnalyze(d.meta.checkupAll, d.meta.checkup, S.cur.sex || d.meta.sex) : null;
     updateFacts();
   }
 
@@ -21283,12 +21350,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     // 정액 특약
     if (BN.hasCov) {
       h += '<div class="ksec"><h3>' + IC.shield2 + '가입 특약으로 청구해 볼 만한 건 <span class="cnt">' + C.flatOpen.length + '</span></h3><span class="note">진료 기록의 상병코드·입원·수술을 가입 특약과 대조했습니다. 지급 조건은 약관 확인이 필요합니다.</span></div>';
+      // 2026-12-15: 가입 전에 이미 진단받은 병 · 첫 진단이 3년보다 앞인 병의 진단비는 후보에서 뺐다 — 무엇을 뺐는지 보여 준다
+      var preL = (BN.pre || []);
+      if (preL.length) h += '<details class="kpre"><summary>진단비 후보에서 뺀 것 ' + preL.length + '건 <small>(가입 전 진단 · 첫 진단이 청구 기한 밖)</small></summary><ul>' + preL.map(function(x){ return '<li><b>' + esc(x.label) + '</b> · ' + esc(x.company) + ' ' + esc(String(x.product || '').slice(0, 24)) + ' <small>' + (x.old ? '가입 뒤 첫 진료 ' + dot(x.pre) + ' — 그때 받았는지 · 기한(3년) 확인' : '가입일 ' + dot(x.start) + ' 전 ' + dot(x.pre) + '에 이미 진료' + (x.code ? ' (' + esc(x.code) + ')' : '') + ' — 재진단은 진단비 대상 아님') + '</small></li>'; }).join('') + '</ul></details>';
       if (!C.flat.length) h += '<div class="empty sm">최근 3년 진료 중 가입 특약(진단·수술·입원일당·골절·화상 등)에 해당해 보이는 건이 없습니다.</div>';
       else h += '<div class="fcards">' + C.flat.map(function(x){
         var dc = ddCls(x.left);
         return '<article class="fcard st-' + (x.st || 'o') + '"><div class="fc-h"><span class="tag ' + x.grp + '">' + esc(x.grp) + '</span><b>' + esc(x.label) + '</b><span class="dd ' + dc + '">' + ddTxt(x.left) + '</span></div>' +
           '<div class="fc-m"><span class="mono">' + yy(x.date) + '</span> ' + esc(x.hosp) + (x.inp ? ' · 입원 ' + x.inDays + '일' : '') + '</div><div class="fc-c"><span class="mono">' + esc(x.code) + '</span> ' + esc(x.cname) + '</div>' +
-          '<ul class="fc-i">' + x.items.map(function(i){ return '<li class="' + (i.cond ? 'cond' : '') + '"><span>' + esc(i.company) + ' · ' + esc(shortRider(i.name)) + (i.others ? ' <small>외 ' + i.others + '</small>' : '') + (i.cond ? ' <small class="cd">조건 확인</small>' : '') + (i.tier ? tierLine(i) : '') + '</span><b>' + won(i.est) + (x.perDay ? '<small> (' + man(i.amount) + '×' + Math.max(1, x.inDays) + '일)</small>' : '') + '</b></li>'; }).join('') + '</ul>' +
+          '<ul class="fc-i">' + x.items.map(function(i){ return '<li class="' + (i.cond ? 'cond' : '') + '"><span>' + esc(i.company) + ' · ' + esc(shortRider(i.name)) + (i.others ? ' <small>외 ' + i.others + '</small>' : '') + (i.cond && !i.why ? ' <small class="cd">조건 확인</small>' : '') + (i.why ? ' <small class="cd">' + esc(i.why) + '</small>' : '') + (i.tier ? tierLine(i) : '') + '</span><b>' + won(i.est) + (x.perDay ? '<small> (' + man(i.amount) + '×' + Math.max(1, x.inDays) + '일)</small>' : '') + '</b></li>'; }).join('') + '</ul>' +
           '<div class="fc-f"><span class="fc-sum">예상 <b>' + won(x.amt) + '</b>' + (x.condAmt ? ' <small>+' + won(x.condAmt) + '</small>' : '') + '</span>' + stBtns(x.key, x.st) + '</div><div class="fc-n">' + esc(x.note) + ' · 기한 ' + dot(x.deadline) + '</div></article>';
       }).join('') + '</div>';
     }
@@ -24043,6 +24113,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="e4a41e6b7ae3";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="772491a503f1";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
