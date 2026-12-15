@@ -4080,6 +4080,7 @@ tr.m3keep td{opacity:.75}
 .kpre{margin:4px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--mute)}
 .kpre summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .kpre ul{margin:6px 0 0 16px}.kpre li{margin:3px 0;line-height:1.5}.kpre small{color:var(--mute)}
+.fcard .fc-op{margin:2px 0 4px;color:var(--mute,#8a94a6);font-size:12px;line-height:1.4}
 
 </style>
 </head>
@@ -5519,7 +5520,7 @@ function HealthUI(root, H) {
     function addVisit(r, src) {
       var k = vkey(r.hosp, r.date);
       var v = visits[k];
-      if (!v) v = visits[k] = { key: k, hosp: r.hosp, hospDisp: r.hospDisp || r.hosp, date: r.date, codes: [], depts: {}, inp: false, inDays: 0, pay: 0, src: src, rx: false, surg: [], exam: [], pharm: [] };
+      if (!v) v = visits[k] = { key: k, hosp: r.hosp, hospDisp: r.hospDisp || r.hosp, date: r.date, codes: [], depts: {}, inp: false, inDays: 0, pay: 0, src: src, rx: false, surg: [], proc: [], exam: [], pharm: [] };
       if (r.code && !v.codes.some(function (c) { return c.code === r.code; })) v.codes.push({ code: r.code, name: r.name });
       if (r.dept) v.depts[r.dept] = 1;
       if (/입원/.test(r.type || '')) { v.inp = true; v.inDays = Math.max(v.inDays, r.days || r.inDays || 1); }
@@ -5551,7 +5552,7 @@ function HealthUI(root, H) {
     rx.forEach(function (x) {
       if (!inWin(x.date) || !x.hosp || isPharm(x.hosp, '')) return;
       var k = vkey(x.hosp, x.date);
-      if (!visits[k]) { visits[k] = { key: k, hosp: x.hosp, hospDisp: x.hosp, date: x.date, codes: [], depts: {}, inp: false, inDays: 0, pay: 0, src: 'rx', rx: true, surg: [], exam: [], pharm: [] }; }
+      if (!visits[k]) { visits[k] = { key: k, hosp: x.hosp, hospDisp: x.hosp, date: x.date, codes: [], depts: {}, inp: false, inDays: 0, pay: 0, src: 'rx', rx: true, surg: [], proc: [], exam: [], pharm: [] }; }
       visits[k].rx = true; visits[k].rx0 = true;
     });
     // 세부진료: 수술·검사
@@ -5559,6 +5560,7 @@ function HealthUI(root, H) {
       var v = visits[vkey(d.hosp, d.date)]; if (!v) return;
       var c = A.classifyDetail(d);
       if (c.surg && v.surg.indexOf(d.item) < 0) v.surg.push(d.item);
+      else if (c.proc && v.proc.indexOf(d.item) < 0) v.proc.push(d.item);   // 2026-12-15 시술(수술 정의 확인) — 미청구에서 '확인'으로라도 보이게
       if (c.exam && v.exam.indexOf(d.item) < 0) v.exam.push(d.item);
     });
     // 약국 → 같은 날 병원 방문에 연결
@@ -5602,7 +5604,7 @@ function HealthUI(root, H) {
     Object.keys(M.pharms).forEach(function (k) {
       var p = M.pharms[k]; if (p.link) return;
       var G = g(p.hosp, p.hospDisp);
-      var v = { key: k, hosp: p.hosp, hospDisp: p.hospDisp, date: p.date, codes: p.codes, depts: {}, inp: false, inDays: 0, pay: 0, src: p.src, rx: true, surg: [], exam: [], pharm: [p], pharmOnly: true };
+      var v = { key: k, hosp: p.hosp, hospDisp: p.hospDisp, date: p.date, codes: p.codes, depts: {}, inp: false, inDays: 0, pay: 0, src: p.src, rx: true, surg: [], proc: [], exam: [], pharm: [p], pharmOnly: true };
       G.visits.push(v); if (v.date > G.last) G.last = v.date;
     });
     var list = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return a.last < b.last ? 1 : -1; });
@@ -6343,6 +6345,12 @@ function HealthUI(root, H) {
   var DIS = function (v) { return v.codes.length && !anyCode(v, INJ); };
   var INJV = function (v) { return anyCode(v, INJ); };
 
+  // 2026-12-15 수술 후보: '수술'로 읽힌 것 + '시술(확인)'으로 읽힌 것 — 시술은 약관 '수술' 정의에 들 수도 있어 빼지 않고 '확인'으로 보여 준다
+  //   약관 '수술' 정의에서 명시적으로 빠지는 것(흡인·천자·신경 차단)은 후보에서 뺀다 — 근거: 삼성화재 건강보험 약관(2026-07-01 적용) 특약 수술 정의 · KB라이프 약관 수술 정의
+  var NOT_OP = /흡인|흡입|천자|신경.{0,4}(차단|블록|block)|차단술|주입술|주사/i, BIOPSY = /생검/;
+  function procOk(v) { return (v.proc || []).filter(function (p) { return !NOT_OP.test(p); }); }
+  function surgOk(v) { return (v.surg || []).filter(function (p) { return !NOT_OP.test(p); }); }
+  function hasOp(v) { return surgOk(v).length > 0 || procOk(v).length > 0; }
   // 특약 분류 규칙: rider 이름 패턴 → 진료 조건
   var RULES = [
     { id: 'dxCancer', label: '암 진단비', grp: '진단', r: /암.*진단|통합암|일반암/, x: /유사암(?!\s*제외)|소액암(?!\s*제외)|갑상선(?!\s*제외)|기타피부(?!암?\s*제외)|제자리(?!암?\s*제외)|경계성(?!종양?\s*제외)|재진단|전이암/, ev: function (v) { return firstCode(v, CANCER); }, once: true, note: '최초 1회 지급 · 이미 받았는지 확인' },
@@ -6352,12 +6360,12 @@ function HealthUI(root, H) {
     { id: 'dxAmi', label: '급성심근경색 진단비', grp: '진단', r: /급성심근경색|특정Ⅱ/, x: /혈전|치료비/, ev: function (v) { return firstCode(v, AMI); }, once: true, note: '최초 1회' },
     { id: 'dxIsch', label: '허혈성심장질환 진단비', grp: '진단', r: /허혈성|심장질환|특정Ⅰ/, x: /혈전|치료비|급성심근/, ev: function (v) { return firstCode(v, ISCH); }, once: true, note: '최초 1회' },
     { id: 'dxFrac', label: '골절 진단비', grp: '상해', r: /골절.*진단|골절진단|5대골절진단|재해골절|의료비보장/, x: /수술/, ev: function (v) { return firstCode(v, FRAC); }, note: '치아 파절 제외 · 5대골절은 부위 한정' },
-    { id: 'surgFrac', label: '골절 수술비', grp: '상해', r: /골절.*수술/, ev: function (v) { return v.surg.length && firstCode(v, FRAC); }, note: '골절 부위 수술 확인' },
+    { id: 'surgFrac', label: '골절 수술비', grp: '상해', r: /골절.*수술/, ev: function (v) { return hasOp(v) && firstCode(v, FRAC); }, note: '골절 부위 수술 확인' },
     { id: 'dxBurn', label: '화상 진단비', grp: '상해', r: /화상.*진단/, x: /중대한/, ev: function (v) { return firstCode(v, BURN); }, note: '심재성 2도 이상' },
     { id: 'cast', label: '깁스 치료비', grp: '상해', r: /깁스/, ev: function (v) { return firstCode(v, FRAC); }, note: '깁스(석고붕대) 했는지 확인 · 부목 제외 상품 있음' },
-    { id: 'surgInj', label: '상해 수술비', grp: '수술', r: /상해.*수술|수술급여금\s*상해/, x: /흉터|성형|중대한|외모|골절|인공관절|각막/, ev: function (v) { return v.surg.length && INJV(v) && v.codes.find(function (c) { return INJ.test(cd(c.code)); }); }, note: '수술 정의(절단·적출 등) 약관 확인' },
-    { id: 'surg2', label: '뇌·심장 수술비(2대)', grp: '수술', r: /(뇌혈관|뇌졸중|뇌출혈|뇌경색|허혈|심근경색|심장|심뇌|2대질[병환]).*수술/, ev: function (v) { return v.surg.length && (firstCode(v, CEREBRO) || firstCode(v, HEMO) || firstCode(v, ISCH) || firstCode(v, AMI)); }, note: '뇌혈관·허혈성심장질환으로 수술했을 때 · 수술확인서' },
-    { id: 'surgDis', label: '질병 수술비', grp: '수술', r: /질병.*수술|수술급여금\s*질병|종수술|대질병수술|수술특약|기타수술/, x: /뇌혈관|뇌졸중|뇌출혈|허혈|심근|심장질환|2대질|암|특정질병|7대|인공관절|각막/, ev: function (v) { return v.surg.length && DIS(v) && v.codes[0]; }, note: '수술 분류(1~5종·N대질병) 약관 확인' },
+    { id: 'surgInj', label: '상해 수술비', grp: '수술', r: /상해.*수술|수술급여금\s*상해/, x: /흉터|성형|중대한|외모|골절|인공관절|각막/, ev: function (v) { return hasOp(v) && INJV(v) && v.codes.find(function (c) { return INJ.test(cd(c.code)); }); }, note: '수술 정의(절단·적출 등) 약관 확인' },
+    { id: 'surg2', label: '뇌·심장 수술비(2대)', grp: '수술', r: /(뇌혈관|뇌졸중|뇌출혈|뇌경색|허혈|심근경색|심장|심뇌|2대질[병환]).*수술/, ev: function (v) { return hasOp(v) && (firstCode(v, CEREBRO) || firstCode(v, HEMO) || firstCode(v, ISCH) || firstCode(v, AMI)); }, note: '뇌혈관·허혈성심장질환으로 수술했을 때 · 수술확인서' },
+    { id: 'surgDis', label: '질병 수술비', grp: '수술', r: /질병.*수술|수술급여금\s*질병|종수술|대질병수술|수술특약|기타수술/, x: /뇌혈관|뇌졸중|뇌출혈|허혈|심근|심장질환|2대질|암|특정질병|7대|인공관절|각막/, ev: function (v) { return hasOp(v) && DIS(v) && v.codes[0]; }, note: '수술 분류(1~5종·N대질병) 약관 확인' },
     { id: 'inpDis', label: '질병 입원일당', grp: '입원', r: /질병.*입원일당|입원특약\s*질병|특정질병입원|종신입원특약\s*질병/, x: /간병|중환자|요양병원|상급|종합병원/, ev: function (v) { return v.inp && DIS(v) && v.codes[0]; }, perDay: true, note: '입원 일수 × 일당 · 면책일수 약관 확인' },
     { id: 'inpInj', label: '상해 입원일당', grp: '입원', r: /상해.*입원일당|입원특약\s*상해/, x: /간병|중환자|교통/, ev: function (v) { return v.inp && INJV(v) && v.codes.find(function (c) { return INJ.test(cd(c.code)); }); }, perDay: true, note: '입원 일수 × 일당' },
     { id: 'inpCare', label: '간병인 지원 입원일당', grp: '입원', r: /간병인.*입원일당/, ev: function (v) { return v.inp && v.codes[0]; }, perDay: true, note: '간병인 사용 시에만 · 질병/상해 구분 확인' }
@@ -6383,7 +6391,67 @@ function HealthUI(root, H) {
   function tierKey(company, name) { return (String(company || '') + '|' + String(name || '')).replace(/\s+/g, ''); }
   function tierMap() { try { return JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem('aob_tier')) || '{}') || {}; } catch (e) { return {}; } }
   function tierSet(key, list) { var m = tierMap(); if (list && list.length) m[key] = list; else delete m[key]; try { localStorage.setItem('aob_tier', JSON.stringify(m)); } catch (e) {} }
-  function tierGuess(v) { for (var i = 0; i < TIER_SURG.length; i++) if (anyCode(v, TIER_SURG[i][0])) return { t: TIER_SURG[i][1], why: TIER_SURG[i][2] }; return null; }
+  // 2026-12-15 대표님: "종수술 분류표를 참고해 그 고객이 한 수술이 몇 종인지 · 돈이 나올 만한 것만 정확하게 — 하지만 청구될 만한 건 안 뜨면 안 된다"
+  // 몇 종인지는 병명이 아니라 '수술 이름'(세부진료 수가 명칭)으로 정한다. 기준 = 생명보험 1~5종 수술분류표(91항목 · 일반 질병·재해 Ⅰ + 악성신생물 Ⅱ)
+  //   출처: 가야손해사정 참고자료 '수술분류표(1~5종)'(sago25.com, 2011 게시) — 보험사 약관 별표와 같은 91항목 구성 · 회사·가입 시기마다 다를 수 있어 화면엔 늘 '추정'
+  //   표 주석: 1~90번 수술을 내시경·카테터 등으로 하면 91번(뇌·심장 3종 / 후두·흉부장기·복부장기·척추·사지관절 2종)
+  var ENDO = /내시경|복강경|흉강경|관절경|경피적|카테터|경요도|경직장|경질|로봇|혈관내|Fiberscope/i;
+  var ENDO_HI = /뇌|두개|관상동맥|심장|심방|심실|판막/;
+  var NOT5 = [ // 1~5종 표에 없는 흔한 수술 — 0원으로 단정하지 않고 '보험사 확인'
+    [/편도/, '편도 수술'], [/비중격/, '비중격 수술'], [/수지|족지|손가락|발가락|지골|조갑/, '손가락·발가락 수술'], [/유방.*(종양|종괴|부분|양성|맘모톰|생검)/, '유방 종양 제거'], [/피지낭종|표피낭종|지방종|피부.*(종양|양성)/, '피부 양성종양 제거'], [/치열/, '치열 수술'], [/포경|환상절제/, '포경 수술']
+  ];
+  var SURG5 = [ // [수술 이름, 종, 표 항목]  — 위에서부터 먼저 맞는 것
+    [/뇌하수체/, 5, '뇌하수체 종양 적제술'], [/청신경/, 5, '청신경종양 적출술'], [/(심장|간장?|신장|폐장?|췌장?)\s*이식/, 5, '장기 이식수술'],
+    [/개두.*(뇌|종양|동맥류|혈종)|두개내|뇌.*(종양|동맥류).*(적출|절제|결찰|클립)|뇌실/, 5, '두개내 관혈수술'],
+    [/판막|관상동맥.*우회|대동맥.*(치환|수술|인조혈관)|직시하/, 5, '대동맥·관동맥·심장내 관혈수술'],
+    [/심막/, 4, '심막 절개봉합술'], [/척수.*종양/, 4, '척수종양 적출술'], [/부신/, 4, '부신 전적제술'],
+    [/식도.*(절제|이단)/, 4, '식도 이단술'], [/(^|[^부범])위.{0,3}(전|아전|부분)?절제/, 4, '위 절제술'], [/(^|[^추장공시])간장?.{0,2}(절제|적출)|간엽|췌장?.{0,3}(절제|적출)|췌십이지장/, 4, '간장·췌장 관혈수술'],
+    [/(소장|대장|결장|직장|장간막|회장|공장).{0,4}(절제|적출|문합)|장.{0,2}절제|저위전방|복회음/, 4, '소장·결장·직장 관혈수술'],
+    [/(신장|신우|요관).{0,3}(절제|적출|성형)|(^|[^경])신(적출|절제|부분절제)/, 4, '신장·신우·요관 관혈수술'],
+    [/(폐|기관지|흉막|기관).{0,4}(절제|적출|박피|유착)|폐엽|폐구역|쐐기절제/, 4, '기관·폐·흉막 관혈수술'], [/종격/, 4, '종격종양 적출술'],
+    [/천두|개두/, 3, '기타 개두술(두개내 관혈이면 5종)'], [/심박조율기|심박동기|페이스메이커|제세동기.*삽입/, 3, '인공심박조율기 매입술'],
+    [/혈관.*(성형|우회)|동맥.*(내막|우회)/, 3, '혈관 성형술·우회술'], [/비장.*(절제|적출)|비적출/, 3, '비장 적제술'], [/이하선/, 3, '이하선 종양 적출술'],
+    [/담낭|담도|총담관/, 3, '담낭·담도 관혈수술'], [/복막염/, 3, '전신성 복막염 수술'], [/갑상선|부갑상선/, 3, '갑상선·부갑상선 절제술'],
+    [/척추.*(고정|유합|절제)|추간판|추궁|척추궁|척추체|척추골/, 3, '척추골 관혈수술'], [/골반/, 3, '골반골 관혈수술'], [/두개골/, 3, '두개골 관혈수술'],
+    [/골수염|골결핵/, 3, '골수염 관혈수술'], [/경막|척수/, 3, '척수경막 관혈수술'], [/후두.*전?적출|후두.*전절제/, 3, '후두 전적제술'], [/흉곽.*성형/, 3, '흉곽 형성술'],
+    [/요도.*협착/, 3, '요도협착 관혈수술'], [/음경.*절단/, 3, '음경 절단술'], [/녹내장|섬유주|홍채절제/, 3, '녹내장 관혈수술'], [/안구.*(적출|적제)|안구내용/, 3, '안구적제술'], [/안와/, 3, '안와종양 적출술'],
+    [/고막.*(성형|형성)|고실.*(성형|형성)/, 3, '고막·고실 형성술'], [/내이/, 3, '내이 관혈수술'], [/유방.*(절단|전절제|근치)/, 3, '유방 절단술'], [/피부.*이식|피판|식피/, 3, '피부 이식술(25㎠ 이상)'],
+    [/사지.*절단|(상지|하지|대퇴|하퇴|상완|전완).*절단/, 3, '사지 절단술'], [/재접합/, 3, '절단 사지 재접합술'], [/개흉/, 3, '기타 개흉술'],
+    [/충수|맹장/, 2, '충수절제술'], [/직장탈|직장.*탈출/, 2, '직장탈 근본수술'], [/쇄석|체외충격파.*쇄석/, 2, '결석 체외충격파쇄석술'], [/방광/, 2, '방광 관혈수술'],
+    [/음낭수종|음낭.*수종|정계정맥/, 1, '음낭수종 근본수술'], [/전립선|고환|정관|정류고환|부고환/, 2, '고환·정관·전립선 관혈수술'],
+    [/자궁.{0,2}(전|적출|전절제)|전자궁/, 2, '자궁 전절제술'], [/자궁외|난관.*임신|외임신/, 2, '자궁외 임신 수술'], [/난소|난관/, 2, '난관·난소 관혈수술'],
+    [/악하선|턱밑샘/, 2, '악하선 종양 적출술'], [/(상악|하악|악관절)/, 2, '상악·하악골 관혈수술'], [/쇄골|견갑골|늑골|흉골/, 2, '쇄골·늑골 관혈수술'], [/골.*이식/, 2, '골 이식술'],
+    [/인공.*관절|관절.*치환|골절.*(관혈|정복|고정)|관혈적.*정복|내고정|대퇴골|경골|비골|상완골|요골|척골|슬관절|고관절|견관절|주관절|족관절|관절.*(유합|절제|성형)|절골/, 2, '사지골·사지관절 관혈수술'],
+    [/신경.*(박리|봉합|이식|감압|유리|관혈)|수근관|손목터널/, 2, '신경 관혈수술'],
+    [/누소관|누낭|결막낭|각막.*이식|홍채.*박리|이물.*(제거|적출).*(전방|안구|초자체)/, 2, '안과 수술(누관·결막·각막 등)'], [/유리체|초자체/, 2, '초자체 관혈수술'], [/망막.*박리|공막.*돌륭/, 2, '망막박리 수술'],
+    [/광응고|냉동응고|레이저.*(망막|안구)/, 2, '레이저·냉동응고 안구수술'], [/안근|사시/, 2, '안근 수술(확인)'], [/중이염|중이.*(근치|근본)/, 2, '만성중이염 근본수술'], [/개복/, 2, '기타 개복술'],
+    [/근육|근막|건.{0,2}(봉합|이전|연장|박리|절제|유리|재건|이식)|건초|인대|회전근개|반월상|연골판|아킬레스/, 1, '근·건·인대 관혈수술'], [/하지.*정맥류|정맥류.*(발거|결찰|절제|근치)|대복재/, 1, '하지 정맥류 근본수술'], [/탈장|서혜/, 1, '탈장 근본수술'],
+    [/치핵|치루|탈항|치정맥류/, 1, '치핵·치루 근본수술'], [/제왕절개|만출/, 1, '제왕절개 만출술'], [/자궁경관|자궁경부.*(봉축|형성)|자궁탈|질탈/, 1, '자궁경관·자궁탈 수술'],
+    [/자궁|소파|원추/, 1, '기타 자궁 수술'], [/백내장|수정체/, 1, '백내장·수정체 관혈수술'], [/안검하수/, 1, '안검하수 수술'], [/유양|유돌/, 1, '유양동 삭개술'], [/부비동|부비강/, 1, '만성부비강염 근본수술'], [/코뼈|비골골절.*(코|비)/, 1, '비골(코뼈) 관혈수술']
+  ];
+  function opTier(name, cancer) {
+    var n = String(name || '').replace(/\s+/g, '');
+    if (!n) return null;
+    var endo = ENDO.test(n);
+    if (cancer) { // Ⅱ. 악성신생물: 관혈 근치 5 · 내시경·카테터 3 · 그 밖 2
+      if (endo) return { t: 3, why: '악성신생물 내시경·카테터 수술' };
+      if (/절제|적출|근치|절단/.test(n)) return { t: 5, why: '악성신생물 관혈 근치수술' };
+      return { t: 2, why: '기타 악성신생물 수술' };
+    }
+    for (var j = 0; j < NOT5.length; j++) if (NOT5[j][0].test(n)) return { t: 0, why: NOT5[j][1] + ' — 1~5종 표에 없음 · 보험사 확인', nolist: 1 };
+    if (endo) return /수지|족지/.test(n) ? null : { t: ENDO_HI.test(n) ? 3 : 2, why: '내시경·경피적 수술(' + (ENDO_HI.test(n) ? '뇌·심장' : '복부·흉부·척추·사지관절 등') + ')' };
+    for (var i = 0; i < SURG5.length; i++) if (SURG5[i][0].test(n)) return { t: SURG5[i][1], why: SURG5[i][2] };
+    return null;
+  }
+  // 한 진료의 수술 이름들 → 가장 높은 종 (같은 날 두 가지 이상 수술은 보통 가장 높은 종 1회)
+  function tierGuess(v) {
+    var cancer = anyCode(v, /^C/), best = null, nol = null;
+    (v.surg || []).forEach(function (op) { var g = opTier(op, cancer); if (!g) return; if (g.nolist) { nol = nol || g; return; } if (!best || g.t > best.t) best = { t: g.t, why: g.why + ' · ' + op }; });
+    if (best) return best;
+    if (nol) return nol;
+    for (var i = 0; i < TIER_SURG.length; i++) if (anyCode(v, TIER_SURG[i][0])) return { t: TIER_SURG[i][1], why: TIER_SURG[i][2] + '(병명으로 추정)' };
+    return null;
+  }
   // 종수술 특약 한 줄 → { n, sched[], src: 'mine'|'pdf'|'est'|'', t, why, est, max, key }
   function tierEst(company, rd, v, map) {
     var n = rd.tierList ? rd.tierList.length : tierN(rd.name); if (!n) return null;
@@ -6392,9 +6460,9 @@ function HealthUI(root, H) {
     else if (rd.tierList) { sched = rd.tierList.slice(); src = 'pdf'; }
     else if (TIER_RATIO[n]) { sched = TIER_RATIO[n].map(function (r) { return Math.round(rd.amount * r / 1e4) * 1e4; }); src = 'est'; }
     else { sched = null; src = ''; }
-    var g = n === 5 ? tierGuess(v) : null;
-    var est = sched ? sched[g ? g.t - 1 : 0] : 0;
-    return { n: n, sched: sched, src: src, t: g ? g.t : 0, why: g ? g.why : '', est: est || 0, max: sched ? sched[sched.length - 1] : rd.amount, key: key };
+    var g = n === 5 ? tierGuess(v) : null;   // 1~3종·1~7종 등은 회사마다 표가 달라 종을 추정하지 않는다 → 1종 금액만 + '몇 종인지 확인'
+    var est = sched ? sched[g && g.t ? g.t - 1 : 0] : 0;
+    return { n: n, sched: sched, src: src, t: g ? g.t : 0, why: g ? g.why : '', nolist: !!(g && g.nolist), est: est || 0, max: sched ? sched[sched.length - 1] : rd.amount, key: key };
   }
   // PDF에 (1종)(2종)…으로 따로 나온 특약은 한 줄로 묶어 종별 금액표로 씀
   function tierRiders(c) {
@@ -6500,13 +6568,20 @@ function HealthUI(root, H) {
               // ④ 수술·입원: 가입 전부터 같은 병으로 다녔다면 지급은 될 수 있어도 가입 때 고지했는지가 먼저
               var pc = preCode(code.code, c.start); if (pc) why.push('가입 전부터 진료(' + pc + ') — 고지·부담보 확인');
             }
+            var isOp = R.grp === '수술' || R.id === 'surgFrac', vt = v;
+            if (isOp) {
+              var so = surgOk(v), real = so.filter(function (p) { return !BIOPSY.test(p); }), po = procOk(v);
+              if (!so.length) { why.push('시술(' + po.slice(0, 2).join(', ') + ') — 약관상 수술에 해당하는지 확인'); hold = true; }
+              else if (!real.length) { why.push('생검(' + so[0] + ') — 검사·진단 목적이면 약관상 수술 아님 · 치료 목적인지 확인'); hold = true; }
+              vt = { codes: v.codes, surg: real.length ? real : so };
+            }
             if (!c.start) { why.push('가입일을 몰라 기간 확인 못 함'); hold = true; }
             if (OFF.test(c.status || '')) { why.push((c.status || '해지') + ' 계약 — 그 전 진료인지 확인'); hold = true; }
-            var h = hits[R.id] = hits[R.id] || { R: R, code: code, byC: {} };
+            var h = hits[R.id] = hits[R.id] || { R: R, code: code, byC: {}, ops: isOp ? surgOk(v).concat(procOk(v)).slice(0, 4) : null };
             var per = R.perDay ? rd.amount * Math.max(1, v.inDays || 1) : rd.amount;
             if (half) per = Math.round(per / 2);
             var cond = COND.test(rd.name) || hold, k = ci + (cond ? 'c' : ''), cur = h.byC[k];
-            var T = (R.id === 'surgDis' || R.id === 'surgInj') && !cond ? tierEst(c.company, rd, v, tmap) : null;
+            var T = (R.id === 'surgDis' || R.id === 'surgInj') && !cond ? tierEst(c.company, rd, vt, tmap) : null;
             if (T) { per = T.est; k = ci + 't'; cur = h.byC[k]; }
             if (!cur || per > cur.est) h.byC[k] = { company: c.company, product: c.product, start: c.start, name: rd.name, amount: rd.amount, est: per, cond: cond, tier: T, why: why.join(' · '), others: cur ? (cur.others || 0) + 1 : 0 };
             else cur.others = (cur.others || 0) + 1;
@@ -6515,7 +6590,7 @@ function HealthUI(root, H) {
         Object.keys(hits).forEach(function (id) {
           var h = hits[id], items = Object.keys(h.byC).map(function (k) { return h.byC[k]; }).sort(function (a, b) { return a.cond - b.cond || b.est - a.est; });
           var dl = addYears(v.date, 3);
-          flat.push({ key: id + '|' + v.key, kind: 'flat', cat: id, grp: h.R.grp, label: h.R.label, date: v.date, hosp: v.hospDisp, code: h.code.code, cname: h.code.name, inDays: v.inDays, inp: v.inp, items: items, amt: items.reduce(function (s, x) { return s + (x.cond ? 0 : x.est); }, 0), condAmt: items.reduce(function (s, x) { return s + (x.cond ? x.est : x.tier && !x.tier.t ? Math.max(0, x.tier.max - x.est) : 0); }, 0), note: h.R.note, perDay: !!h.R.perDay, once: !!h.R.once, deadline: dl, left: days(today, dl) });
+          flat.push({ key: id + '|' + v.key, kind: 'flat', cat: id, grp: h.R.grp, label: h.R.label, date: v.date, hosp: v.hospDisp, code: h.code.code, cname: h.code.name, inDays: v.inDays, inp: v.inp, items: items, amt: items.reduce(function (s, x) { return s + (x.cond ? 0 : x.est); }, 0), condAmt: items.reduce(function (s, x) { return s + (x.cond ? x.est : x.tier && !x.tier.t ? Math.max(0, x.tier.max - x.est) : 0); }, 0), note: h.R.note, ops: h.ops, perDay: !!h.R.perDay, once: !!h.R.once, deadline: dl, left: days(today, dl) });
         });
       });
       flat.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -6523,7 +6598,7 @@ function HealthUI(root, H) {
     return { plan: plan, silson: silson, flat: flat, hasCov: !!cov, pre: preOut, dataFrom: dataFrom };
   }
 
-  var api = { match: match, silsonPlan: silsonPlan, ruleOf: ruleOf, tierSet: tierSet, tierMap: tierMap, tierN: tierN, RULES: RULES, addYears: addYears };
+  var api = { opTier: opTier, match: match, silsonPlan: silsonPlan, ruleOf: ruleOf, tierSet: tierSet, tierMap: tierMap, tierN: tierN, RULES: RULES, addYears: addYears };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Benefit = api;
 })(this);
 
@@ -11409,6 +11484,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 79, d: '2026-12-15', ic: '🔪', t: '수술비: 몇 종인지 수술 이름으로 · 시술도 빠짐없이', s: "종수술비(1~5종)는 병명이 아니라 실제 수술 이름(충수절제술 2종 · 백내장 1종 · 갑상선 절제 3종 · 복강경·내시경 2종 …)으로 몇 종인지 추정해 그 종 금액을 넣습니다. 표에 없는 수술(편도·손가락·피부 양성종양 등)은 '보험사 확인'으로 남기고, 시술(고주파·비관혈 정복 등)과 생검도 빼지 않고 '수술 해당 여부 확인'으로 보여 줍니다. 흡인·천자·신경차단만 한 진료는 약관상 수술이 아니라 뺍니다. 카드마다 무슨 수술을 했는지 이름이 나옵니다.", w: '고객 화면 → 미청구 보험금 탭' },
     { id: 78, d: '2026-12-15', ic: '🔎', t: '미청구 보험금: 가입 전 진단 · 면책 · 감액 · 해지 계약 걸러내기', s: "가입 전에 진단받은 병은 진단비 후보에서 빼고(아래 '뺀 것'에 이유와 함께), 첫 진단이 3년 전이면 다시 진단받아도 후보로 안 띄웁니다. 가입 90일 안 암 진단은 면책, 1년 안은 감액(보통 50%)으로 표시하고, 철회 계약과 다른 가족이 피보험자인 계약은 빼며, 해지·실효 계약과 가입일 모르는 계약은 '확인'으로만 둡니다. 가입 전부터 다니던 병의 수술·입원은 '고지·부담보 확인'을 붙입니다.", w: '고객 화면 → 미청구 보험금 탭' },
     { id: 77, d: '2026-12-14', ic: '📋', t: '증권 미전달 복사: 손해보험사 · 생명보험사 따로 · 고객별 묶음', s: "증권 전달 관리 맨 위 [📋 손해보험사 복사] · [📋 생명보험사 복사] · [📋 전체]. 고객 · 보험사마다 '홍길동 메리츠화재' 다음 줄에 증권번호를 이어서 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
     { id: 76, d: '2026-12-14', ic: '📋', t: '증권 미전달 목록 버튼 하나로 복사', s: "증권 전달 관리 맨 위 [📋 미전달 목록 복사]를 누르면 '보험사   증권번호   고객명'이 한 줄씩 복사됩니다. 비서·담당자에게 그대로 붙여 넣으면 됩니다. 고객 카드의 [📋 복사]는 그 고객 것만, 석 달 넘은 예전 계약은 🗄 묶음에서 따로 복사합니다.", w: '☰ 메뉴 → 📮 증권 전달 관리' },
@@ -21357,7 +21433,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       else h += '<div class="fcards">' + C.flat.map(function(x){
         var dc = ddCls(x.left);
         return '<article class="fcard st-' + (x.st || 'o') + '"><div class="fc-h"><span class="tag ' + x.grp + '">' + esc(x.grp) + '</span><b>' + esc(x.label) + '</b><span class="dd ' + dc + '">' + ddTxt(x.left) + '</span></div>' +
-          '<div class="fc-m"><span class="mono">' + yy(x.date) + '</span> ' + esc(x.hosp) + (x.inp ? ' · 입원 ' + x.inDays + '일' : '') + '</div><div class="fc-c"><span class="mono">' + esc(x.code) + '</span> ' + esc(x.cname) + '</div>' +
+          '<div class="fc-m"><span class="mono">' + yy(x.date) + '</span> ' + esc(x.hosp) + (x.inp ? ' · 입원 ' + x.inDays + '일' : '') + '</div><div class="fc-c"><span class="mono">' + esc(x.code) + '</span> ' + esc(x.cname) + '</div>' + (x.ops && x.ops.length ? '<div class="fc-op"><small>수술·시술: ' + x.ops.map(esc).join(' · ') + '</small></div>' : '') +
           '<ul class="fc-i">' + x.items.map(function(i){ return '<li class="' + (i.cond ? 'cond' : '') + '"><span>' + esc(i.company) + ' · ' + esc(shortRider(i.name)) + (i.others ? ' <small>외 ' + i.others + '</small>' : '') + (i.cond && !i.why ? ' <small class="cd">조건 확인</small>' : '') + (i.why ? ' <small class="cd">' + esc(i.why) + '</small>' : '') + (i.tier ? tierLine(i) : '') + '</span><b>' + won(i.est) + (x.perDay ? '<small> (' + man(i.amount) + '×' + Math.max(1, x.inDays) + '일)</small>' : '') + '</b></li>'; }).join('') + '</ul>' +
           '<div class="fc-f"><span class="fc-sum">예상 <b>' + won(x.amt) + '</b>' + (x.condAmt ? ' <small>+' + won(x.condAmt) + '</small>' : '') + '</span>' + stBtns(x.key, x.st) + '</div><div class="fc-n">' + esc(x.note) + ' · 기한 ' + dot(x.deadline) + '</div></article>';
       }).join('') + '</div>';
@@ -21383,7 +21459,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function tierLine(i){
     var T = i.tier, sc = T.sched ? T.sched.map(function(a){ return a / 1e4; }).join('·') + '만' : '종별 금액 모름';
     var src = T.src === 'mine' ? '직접 입력' : T.src === 'pdf' ? '보장분석' : T.src === 'est' ? '추정' : '';
-    return '<small class="tr">' + (T.t ? '<em>' + T.t + '종 추정</em> ' + esc(T.why) : '<em class="q">몇 종인지 확인</em> 1종 금액만 넣음') +
+    return '<small class="tr">' + (T.t ? '<em>' + T.t + '종 추정</em> ' + esc(T.why) : T.nolist ? '<em class="q">' + esc(T.why) + '</em> 1종 금액만 넣음' : '<em class="q">몇 종인지 확인</em> 1종 금액만 넣음') +
       ' · <button type="button" class="trb" data-tier="' + esc(T.key) + '" data-tn="' + T.n + '" data-tv="' + (T.sched ? T.sched.map(function(a){ return a / 1e4; }).join(',') : '') + '" data-tl="' + esc(i.company + ' · ' + shortRider(i.name)) + '">1~' + T.n + '종 ' + sc + (src ? ' (' + src + ')' : '') + ' ✎</button></small>';
   }
   function openTierEdit(t){
@@ -24113,6 +24189,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="772491a503f1";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="ebd70fdeb2ff";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
