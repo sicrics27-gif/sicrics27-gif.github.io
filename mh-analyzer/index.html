@@ -11613,6 +11613,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 83, d: '2026-12-21', ic: '🗓', t: '싯플랜 하루 창: 적은 일정을 저장 안 하고 닫으면 한 번 묻기', s: "일정을 적고 [저장] 대신 [닫기]·뒤로 가기·창 바깥을 누르면 예전엔 적은 것이 그냥 사라졌습니다. 이제 바뀐 것이 있으면 '적은 일정을 저장할까요?'를 묻습니다(확인 = 저장). 아무것도 안 바꿨으면 묻지 않고 닫힙니다.", w: '싯플랜 → 날짜 칸 → 일정 적기 → 닫기' },
     { id: 82, d: '2026-12-19', ic: '🩺', t: '간편 3개월 판정: 약만 늘어난 것은 고객 확인으로 · 고지항목 화면 간단하게', s: "간편보험 3개월 질문은 입원·수술·추가검사 필요소견(상품에 따라 새 진단·의심소견)을 묻습니다. 그래서 약만 늘어난 진료는 이제 고지 숫자에서 빼고 '💊 약만 늘어남 — 고객 확인'으로 보여 주고, 고객 질문지 맨 위에 '그때 MRI·CT 같은 추가검사나 수술·입원을 권유받으셨나요?'를 넣습니다. 약이 늘고 그 뒤 같은 병원에서 MRI 같은 검사·수술·입원 기록이 있으면 '⚠️ 약 증량+검사·입원'으로 고지에 셉니다(정기 추적검사였는지는 확인). 표준체는 그대로 전부 셉니다. 화면도 줄였습니다: 날짜 칸 다섯 개 → 한 줄, 결과 위 큰 날짜 카드 → 한 줄, 탭 숫자와 겹치던 숫자 칸 빼기, 14줄 자료 점검 표 → 문제 있는 줄만 + '받은 자료' 한 줄 + '늘 자료에 없는 것' 한 줄(없는 자료는 접어 둠).", w: '고객 화면 → 고지항목 → 걸린 진료 보기' },
     { id: 81, d: '2026-12-16', ic: '💊', t: '약 변경 탭 · 약 증량을 그 병 약끼리 판정', s: "고객 화면에 '💊 약 변경' 탭이 생겼습니다. 처방 자료에서 같은 성분의 약을 바로 앞 처방과 견줘 신규 · 증량 · 감량 · 다시 시작 · 중단을 날짜별로 보여 주고, 약마다 혈압약 · 당뇨약 · 고지혈증약 꼬리표와 그날 진단을 붙입니다(3개월 · 1년 · 5년 · 종류 거르기). 고지항목의 약 변경도 이제 혈압약은 고혈압에, 당뇨약은 당뇨에만 붙고 '혈압약 증량'처럼 무슨 약이 바뀌었는지 적힙니다. 예전엔 같은 날 진료한 다른 병의 약 증량이 엉뚱한 병에 붙을 수 있었습니다.", w: '고객 화면 → 💊 약 변경 탭' },
     { id: 80, d: '2026-12-15', ic: '📱', t: '폴드 펼친 화면: 고객 목록 칸 밀어서 접기', s: '폴드를 펼친 두 칸 화면에서 왼쪽 고객 목록을 손가락으로 왼쪽으로 밀면 아이콘 줄만 남고 오른쪽 화면이 넓어집니다. 아이콘 줄을 오른쪽으로 밀거나 » 단추를 누르면 다시 펼쳐집니다. 접은 상태는 기억합니다.', w: '폴드 펼친 화면 → 왼쪽 고객 목록을 왼쪽으로 밀기' },
@@ -13667,6 +13668,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function openDay(d){
     RTV.pd = d;
     var v = PL.d.days[d] || {}, items = itemsOf(d).map(function(x){ return Object.assign({}, x); }), td = todosOn(d);
+    var k0 = {}; items.forEach(function(x){ k0[Store.planKey(x)] = 1; });   // 창을 열 때 있던 줄 (2026-12-21: 연 뒤에 들어온 줄은 저장 때 지우지 않음)
     var draw = function(){
       $('pdRows').innerHTML = items.map(function(x, i){ return '<div class="pdr"><input type="text" inputmode="numeric" maxlength="4" enterkeyhint="next" class="pdt" data-i="' + i + '" value="' + esc(x.t) + '" placeholder="0900"><input type="text" class="pdx" data-i="' + i + '" value="' + esc(x.x) + '" placeholder="내용 (예: 홍길동 프로세스)" autocomplete="off" enterkeyhint="next"><select class="pdc" tabindex="-1" data-i="' + i + '">' + Object.keys(PCOL).map(function(k){ return '<option value="' + k + '"' + ((x.c || 'k') === k ? ' selected' : '') + '>' + PCOL[k][0] + '</option>'; }).join('') + '</select><button type="button" class="pdrm" data-rm="' + i + '" aria-label="이 일정 빼기">빼기</button></div>'; }).join('') || '<p class="note">아래에서 일정을 넣으세요.</p>';
       $('pdRows').querySelectorAll('input,select').forEach(function(el){ el.oninput = el.onchange = function(){ var i = +el.dataset.i, x = items[i]; if (el.classList.contains('pdt')) x.t = el.value.replace(/\D/g, '').slice(0, 4); else if (el.classList.contains('pdx')) { x.x = el.value; if (/^출근$/.test(x.x.trim()) && !x.t) { x.t = goTime(d); var tin = el.parentNode.querySelector('.pdt'); if (tin) tin.value = x.t; } if (!x.cset) x.c = autoColor(x.x); var sel = el.parentNode.querySelector('.pdc'); if (sel && !x.cset) sel.value = x.c; } else { x.c = el.value; x.cset = 1; } prev(); }; });
@@ -13735,6 +13737,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="pdp"><div class="pdp-h"><b>보고 글</b><button type="button" class="pb" id="pdCopy">📋 복사</button><button type="button" class="pb" id="pdSnap">🖼 이미지</button></div><pre id="pdPrev"></pre></div></div>' +
       '<div class="mrow"><button class="btn lg" type="button" id="pdX" style="margin-right:auto">닫기</button><button class="go" type="button" id="pdGo">저장</button></div>', 'wide');
     draw(); prev();
+    // 2026-12-21 주간 점검: 일정을 적고 [닫기]·뒤로·바깥을 누르면 묻지 않고 버려졌음 → 바뀐 게 있으면 저장할지 물음
+    var snapOf = function(){ return JSON.stringify([items.filter(function(x){ return String(x.x || '').trim(); }).map(function(x){ return [String(x.t || ''), String(x.x).trim(), x.c || 'k']; }), ($('pdBig') || {}).value || '']); }, snap0 = snapOf();
+    DLG_GUARD = function(){ if (!$('pdGo') || snapOf() === snap0) return; if (confirm('적은 일정을 저장할까요?\n(확인 = 저장 · 취소 = 저장하지 않고 닫기)')) { $('pdGo').onclick(); return false; } };
     // 예약 글(캘린더·카톡)을 붙여 넣으면 '1530 거제 홍길동 인포DB 1차상담'처럼 줄여 한 줄로 (2026-11-04)
     var rawIn = function(text, at){ var n = 0; calSplit(text).forEach(function(t){ if (!ciRaw(t.replace(/\n/g, ' '))) return; var o = calSimplify(t, d), it = { t: o.t || '', x: o.x, c: o.c, at: Date.now() }; if (o.loc) it.loc = o.loc; it.raw = t.slice(0, 200); if (at != null && !n) items[at] = Object.assign(items[at], it); else items.push(it); n++; });
       if (n) { items.sort(function(p, q){ return (p.t || '9999') < (q.t || '9999') ? -1 : (p.t || '9999') > (q.t || '9999') ? 1 : 0; }); draw(); prev(); toast('예약 글을 줄여 ' + n + '줄 넣었습니다 · 저장을 눌러 주세요'); } return n; };
@@ -13748,9 +13753,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('pdX').onclick = closeDlg;
     $('pdSnap').onclick = async function(){ await $('pdGo').onclick(true); S.pm = d.slice(0, 7); planSnap(); };
     $('pdGo').onclick = async function(q){
+      DLG_GUARD = null;
       var it = items.filter(function(x){ return x.x.trim(); }).map(function(x){ var o = Object.assign({}, x, { t: String(x.t || '').replace(/\D/g, '').padStart(x.t ? 4 : 0, '0').slice(0, 4), x: x.x.trim(), c: x.c || 'k' }); if (!o.at) o.at = Date.now(); return o; });
       var big = $('pdBig').value.trim(), pv = PL.d.days[d] || {};
       var before = gcEvents(d), nowK = {}; it.forEach(function(x){ nowK[Store.planKey(x)] = 1; });
+      // 창을 열어 둔 사이 회사 일정표·다른 기기·캘린더에서 들어온 줄은 이 창에 안 보였으니 지우지 않고 그대로 둠 (싯플랜은 '추가만')
+      (pv.items || []).forEach(function(x){ var k = Store.planKey(x); if (!nowK[k] && !k0[k]) { it.push(x); nowK[k] = 1; } });
       (pv.items || []).forEach(function(x){ if (!nowK[Store.planKey(x)]) planTomb(d, x); });
       it.forEach(function(x){ if (PL.d.tomb) delete PL.d.tomb[d + '|' + Store.planKey(x)]; });
       if (pv.big && pv.big !== big) { PL.d.tomb = PL.d.tomb || {}; PL.d.tomb[d + '|#big|' + pv.big] = Date.now(); } if (big && PL.d.tomb) delete PL.d.tomb[d + '|#big|' + big];
@@ -22443,11 +22451,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   });
 
   // ================= 대화상자 =================
-  function openDlg(html, cls){ armBack(); $('dlgBox').className = 'mbox ' + (cls || ''); $('dlgBox').innerHTML = html; $('dlg').hidden = false; }
+  function openDlg(html, cls){ DLG_GUARD = null; armBack();$('dlgBox').className = 'mbox ' + (cls || ''); $('dlgBox').innerHTML = html; $('dlg').hidden = false; }
   // 팝업이 열려 있는 동안 뒤 화면 잠금 (지도 끌기·스크롤 막기)
   (function(){ var sync = function(){ var on = !!document.querySelector('.modal:not([hidden])'); document.documentElement.classList.toggle('mdl-on', on); var mb = document.getElementById('mapBox'); if (mb && window.L && MAPV.map) { try { if (on) { MAPV.map.dragging.disable(); MAPV.map.touchZoom.disable(); MAPV.map.scrollWheelZoom.disable(); } else { MAPV.map.dragging.enable(); MAPV.map.touchZoom.enable(); MAPV.map.scrollWheelZoom.enable(); } } catch(e){} } };
     new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'], childList: true }); })();
-  function closeDlg(){ $('dlg').hidden = true; $('dlgBox').innerHTML = ''; FILES = []; FSTATE = {};
+  var DLG_GUARD = null;   // 창을 닫기 전에 한 번 묻기(싯플랜 하루 창) · false 를 돌려주면 그쪽이 알아서 닫음
+  function closeDlg(){ if (DLG_GUARD) { var g = DLG_GUARD; DLG_GUARD = null; if (g() === false) return; } $('dlg').hidden = true; $('dlgBox').innerHTML = ''; FILES = []; FSTATE = {};
     if (IMQ && IMQ.later.length && !IMQ.on) { var lt = IMQ.later; IMQ.later = []; setTimeout(function(){ importAny(lt); }, 350); } }   // 병력파악 창에서 빼 둔 다른 종류 파일 → 맞는 곳으로 (📥 2026-12-14)
   $('dlg').addEventListener('click', function(e){ if (e.target === this) closeDlg(); });
 
@@ -24413,6 +24422,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="e537a73bd56f";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="14850ad1f83e";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
