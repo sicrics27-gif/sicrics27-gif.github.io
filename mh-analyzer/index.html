@@ -11637,7 +11637,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
-    { id: 85, d: '2026-12-21', ic: '📋', t: '고지 매니저용 복사: 병원 이름 없이 진단명 · 치료기간 · 치료방법 · 현상태', s: "걸린 진료 보기 맨 위 [📋 매니저용]을 누르면 고지의무 매니저에게 그대로 보낼 글이 나옵니다. 병원 이름은 빼고, 상병마다 '진단명 / 치료기간 / 치료방법(입원·통원 일수, 수술 이름, 약물치료) / 현상태' 네 줄로 정리합니다. 현상태는 최근 진료·처방으로 짐작한 것이라 '고객 확인'이 붙어 있으니 보내기 전에 고객에게 확인하세요.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → 📋 매니저용' },
+    { id: 85, d: '2026-12-21', ic: '📋', t: '결과 정리 복사를 한 줄씩 간단하게 · 투약 30일 · 재가보험 따로', s: "결과 정리 복사가 병명마다 한 줄로 바뀌었습니다: '병명코드 / 최초진단~마지막진료 / 통원·입원·수술 총일수 → 고지 사유'. 같은 병명 진료 날짜를 줄줄이 적지 않고 2026.10.08~2026.10.23처럼 묶습니다. 투약 30일 이상은 아래 따로, 재가보험은 '2년 이내 7일·30일'을 따로 적습니다. 상세 병명·함께 청구된 상병·병원은 [결과 저장] 리포트 맨 앞 '상세 병명' 표에서 보세요.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → 결과 정리 복사' },
     { id: 84, d: '2026-12-21', ic: '🏠', t: "고지항목에 '재가보험' 칸 추가", s: "판정표 맨 아래에 '재가보험' 묶음이 생겼습니다. 간편 3.5.5 질문(3개월 · 5년 입원·수술 · 5년 6대 질병)에 재가보험이 따로 묻는 '2년 이내 계속 7일 이상 통원 · 30일 이상 투약'을 한 줄 더 봅니다. 걸린 진료 보기를 누르면 그 2년 항목이 상병 카드에 '(2년 이내)'로 붙어 나옵니다. 기본 간편 유형은 상품마다 다를 수 있으니 청약서 질문과 맞춰 보세요.", w: '고객 화면 → 고지항목 → 재가보험' },
     { id: 83, d: '2026-12-21', ic: '🗓', t: '싯플랜 하루 창: 적은 일정을 저장 안 하고 닫으면 한 번 묻기', s: "일정을 적고 [저장] 대신 [닫기]·뒤로 가기·창 바깥을 누르면 예전엔 적은 것이 그냥 사라졌습니다. 이제 바뀐 것이 있으면 '적은 일정을 저장할까요?'를 묻습니다(확인 = 저장). 아무것도 안 바꿨으면 묻지 않고 닫힙니다.", w: '싯플랜 → 날짜 칸 → 일정 적기 → 닫기' },
     { id: 82, d: '2026-12-19', ic: '🩺', t: '간편 3개월 판정: 약만 늘어난 것은 고객 확인으로 · 고지항목 화면 간단하게', s: "간편보험 3개월 질문은 입원·수술·추가검사 필요소견(상품에 따라 새 진단·의심소견)을 묻습니다. 그래서 약만 늘어난 진료는 이제 고지 숫자에서 빼고 '💊 약만 늘어남 — 고객 확인'으로 보여 주고, 고객 질문지 맨 위에 '그때 MRI·CT 같은 추가검사나 수술·입원을 권유받으셨나요?'를 넣습니다. 약이 늘고 그 뒤 같은 병원에서 MRI 같은 검사·수술·입원 기록이 있으면 '⚠️ 약 증량+검사·입원'으로 고지에 셉니다(정기 추적검사였는지는 확인). 표준체는 그대로 전부 셉니다. 화면도 줄였습니다: 날짜 칸 다섯 개 → 한 줄, 결과 위 큰 날짜 카드 → 한 줄, 탭 숫자와 겹치던 숫자 칸 빼기, 14줄 자료 점검 표 → 문제 있는 줄만 + '받은 자료' 한 줄 + '늘 자료에 없는 것' 한 줄(없는 자료는 접어 둠).", w: '고객 화면 → 고지항목 → 걸린 진료 보기' },
@@ -22188,7 +22188,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (S.DD && S.DD.asOf && S.DD.asOf < todayStr()) QL = [{ sec: '자료 공백', q: dot(addDay(S.DD.asOf, 1)) + ' 이후 오늘까지(자료 조회 이후 ' + dayDiff(S.DD.asOf, todayStr()) + '일) 병원·약국에 가셨거나 새로 드시기 시작한 약이 있나요?' }].concat(QL);
     CARD_TEXT['qs'] = QL.map(function(q, i){ return (i + 1) + '. [' + q.sec + '] ' + q.q; }).join('\n');
     CARD_TEXT['sum'] = buildSummary(R, m, meta, d.input);
-    CARD_TEXT['mgr'] = mgrText(R, m, meta);
     var qP = '<div class="sec-h"><h3>고객 확인 질문</h3><span>청약 전에 고객에게 그대로 물어보세요 · ' + QL.length + '개</span></div><div class="card"><ol class="qs">' +
       QL.map(function(q){ return '<li><span class="qtag">' + esc(q.sec) + '</span>' + esc(q.q) + '</li>'; }).join('') + '</ol><div class="acts"><button class="btn pri" type="button" data-copy="qs" data-title="고객 확인 질문지">질문지 복사</button></div></div>';
     PV = { p: p, R: R, head: head, headRpt: headRpt, kpi: kpi, ck: ckFull, parts: { sum: sumP, m3: m3P, disc: discP, chk: chkP, none: noneP, q: qP }, n: { m3: M3.show.length, disc: R.main.length, chk: R.check.length, none: R.extra.length, q: QL.length } };
@@ -22196,7 +22195,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   function renderDetail(pid){
     var V = buildParts(pid);
-    var h = '<div class="pvh"><button class="btn lg" type="button" data-act="pvback">‹ 판정표로</button><h3>' + esc(V.p.title) + ' 결과</h3><button class="go" type="button" data-copy="sum" data-title="결과 정리 (카톡·메모에 붙여넣기)" style="padding:0 18px">결과 정리 복사</button><button class="btn lg" type="button" data-copy="mgr" data-title="고지 매니저 전달용 (병원 이름 없이 · 진단명/치료기간/치료방법/현상태)">📋 매니저용</button><button class="btn lg" type="button" data-ps="' + pid + '">' + IC.save + '결과 저장</button></div>';
+    var h = '<div class="pvh"><button class="btn lg" type="button" data-act="pvback">‹ 판정표로</button><h3>' + esc(V.p.title) + ' 결과</h3><button class="go" type="button" data-copy="sum" data-title="결과 정리 (카톡·메모에 붙여넣기)" style="padding:0 18px">결과 정리 복사</button><button class="btn lg" type="button" data-ps="' + pid + '">' + IC.save + '결과 저장</button></div>';
     h += V.head;
     if (!DTABS.some(function(t){ return t[0] === S.pvTab; })) S.pvTab = 'sum';
     h += '<nav class="tabs" role="tablist">' + DTABS.map(function(t){ var n = V.n[t[0]]; return '<button type="button" role="tab" class="tab tab-' + t[0] + '" data-dt="' + t[0] + '" aria-selected="' + (t[0] === S.pvTab) + '">' + t[1] + (n !== undefined ? '<span class="cnt">' + n + '</span>' : '') + '</button>'; }).join('') + '</nav>';
@@ -22249,91 +22248,110 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     Lx.push('  병원 : ' + rangeTxt(c));
     return Lx.join('\n');
   }
+  // 2026-12-21 대표님: "매니저용 따로 말고 원래 결과 정리 복사를 심플하게 — 동일병명코드 / 최초진단일자~마지막진료일자 / 통원·입원·수술 5년 이내 총일수
+  //   · 투약 30일 이상은 따로 · 재가보험 고지는 따로 · 상세 병명은 리포트에서" — 한 상병 = 한 줄 (병원 이름은 글에 넣지 않는다: 리포트에 있음)
+  function sumD(s){ return String(s || '').replace(/-/g, '.'); }
+  function sumRange(a, b){ return sumD(a) + (b && b !== a ? '~' + sumD(b) : ''); }
+  function sumNm(code, name){ return (code ? code + ' ' : '') + String(name || '').replace(/ \(.*\)$/, ''); }
+  function sumOps(c){ var su = {}; (c.surg || []).forEach(function(s){ var k = s.hosp + '|' + s.date; if (!su[k]) su[k] = String(s.item || '').replace(/[\[(].*$/, '').replace(/\s+/g, ' ').trim(); }); return Object.keys(su).map(function(k){ return su[k]; }); }
+  function sumHow(c){
+    var t = [], ops = sumOps(c);
+    if (c.outDays) t.push('통원 ' + c.outDays + '일');
+    if (c.inpDays) t.push('입원 ' + c.inpDays + '일');
+    if (ops.length) t.push('수술 ' + ops.length + '회(' + uniq(ops.filter(Boolean)).join(', ') + ')');
+    if (!t.length) t.push(c.pharmOnly || c.rxOnly ? '약국 조제만' : '통원 0일');
+    return t.join(' · ');
+  }
+  function isJ2(d){ return (d.k === '7일이상' || d.k === '30일이상') && /2년/.test(d.t || ''); }
+  function sumLine(c, R, lv, skip){
+    var items = c.disc.filter(function(d){ return (lv === 'y' ? d.lv === 'y' : true) && !(skip && skip(d)); });
+    var labs = []; items.forEach(function(d){ var l = discLabel(d, R); if (labs.indexOf(l) < 0) labs.push(l); });
+    var nm = c.masked || !c.code ? '(진단명 확인 필요)' : sumNm(nodot(c.code), c.name);
+    var L = [nm + ' / ' + sumRange(c.first, c.last) + ' / ' + sumHow(c) + (labs.length ? ' → ' + (lv === 'c' ? '확인: ' : '고지: ') + labs.join(', ') : '')];
+    if (lv === 'c') items.filter(function(d){ return d.lv === 'c'; }).forEach(function(d){ L.push('  ※ ' + d.t); });
+    return L.join('\n');
+  }
   function buildSummary(R, m, meta, input){
     var out = [];
     out.push('성명 ' + (meta.name || ''));
     out.push('심사기준 ' + m.label + (m.sub ? ' ' + m.sub : '') + ' (판정 기준일 ' + R.base + (S.cur && S.cur.applyDate ? ' · 청약 예정일' : '') + ')');
     if (S.DD && S.DD.asOf) out.push('병력파악 기준: ' + dot(S.DD.asOf) + ' 조회 자료 (마지막 진료 ' + dot(S.DD.last) + ') · ' + dot(addDay(S.DD.asOf, 1)) + ' 이후 진료는 고객 확인 필요');
     if (S.data && S.data.excluded && S.data.excluded.length) out.push('※ ' + S.data.excluded.join(', ') + ' 제외하고 분석 — 3개월 이내 약 신규·증량은 고객 확인 필요');
+    out.push('(형식: 병명코드 / 최초진단~마지막진료 / 통원·입원·수술 총일수 · 상세 병명과 병원은 리포트에서)');
     out.push('');
-    // 2026-12-14 대표님: "최초진단은 제일 위로 · 간편체(유병자)는 약 변경 있는 경우만 3개월 이내 병원이력에" — 상병마다 머리 줄에 최초진단, 그 아래 방문 날짜
-    //   순서 = 🆕 3개월 안에 처음 진단 → 💊 약 신규·증량 → ❓ 진단명 확인 → (표준체만) 기왕증 통원 · 간편에서 뺀 약 유지 통원은 건수·상병 이름 한 줄로 남김
+    // ── 3개월 이내 (2026-12-14: 최초진단이 맨 위 · 간편은 새 진단 · 약 증량 뒤 검사·수술·입원만)
     var M3 = m3Split(R), simple = R.mode !== 'std';
-    out.push('3개월이내 병원이력' + (simple ? ' (간편: 새 진단 · 약 증량 뒤 검사·수술·입원만)' : ''));
-    var seen = {}, vis = R.recent3m.filter(function(x){ if (/약국/.test(x.type)) return false; var k = x.hosp + '|' + x.date; if (seen[k]) return false; seen[k] = 1; return true; }).sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+    out.push('■ 3개월이내 병원이력' + (simple ? ' (간편: 새 진단 · 약 증량 뒤 검사·수술·입원만)' : ''));
+    var seen = {}, vis = R.recent3m.filter(function(x){ if (/약국/.test(x.type)) return false; var k = x.hosp + '|' + x.date; if (seen[k]) return false; seen[k] = 1; return true; });
     var visOf = function(x){ return vis.filter(function(v){ return x.code ? v.code === x.code : !v.code && x.hosps.indexOf(v.hosp) >= 0; }); };
     if (!M3.show.length) out.push(M3.chg.length || M3.keep.length ? '새 진단·검사·수술·입원 없음' : '없음');
     M3.show.forEach(function(x){
-      var nm = x.code ? nodot(x.code) + ' ' + x.name.replace(/ \(.*\)$/, '') : '(진단명 확인 필요) ' + x.hosps.join(', ');
-      var head = x.kind === 'new' ? '🆕 ' + nm + ' — 최초진단 ' + (x.firstDx ? x.firstDx.date.replace(/-/g, '.') + ' ' + x.firstDx.hosp : x.first.replace(/-/g, '.')) + ' (3개월 이내 신규)'
-        : x.kind === 'worse' ? '⚠️ ' + nm + ' — ' + ndTxt(x) + ' ' + (x.newDrug ? x.newDrug.date.replace(/-/g, '.') : '') + ' 뒤 ' + afterTxt(x) + (x.firstDx ? ' (최초진단 ' + x.firstDx.date.replace(/-/g, '.') + ' ' + x.firstDx.hosp + ')' : '')
-        : x.kind === 'change' ? '💊 ' + nm + ' — ' + ndTxt(x) + ' ' + (x.newDrug ? x.newDrug.date.replace(/-/g, '.') : '') + (x.firstDx ? ' (최초진단 ' + x.firstDx.date.replace(/-/g, '.') + ' ' + x.firstDx.hosp + ')' : '')
-        : x.kind === 'unk' ? '❓ ' + nm + ' — 진단명이 안 나온 방문 · 고객 확인' + (x.hint ? ' (같은 병원 이전 진단 ' + x.hint + ')' : '')
-        : nm + (x.firstDx ? ' — 최초진단 ' + x.firstDx.date.replace(/-/g, '.') + ' ' + x.firstDx.hosp : '');
-      out.push(head);
-      var vs = visOf(x); (vs.length ? vs : [{ date: x.last, hosp: x.hosps[0] || '', type: '외래' }]).forEach(function(v){ out.push('  ' + v.date.replace(/-/g, '.') + ' ' + v.hosp + ' ' + (/입원/.test(v.type) ? '입원' + (v.days || 1) + '일' : '통원1일')); });
+      var vs = visOf(x), od = {}, inp = 0, last = x.last;
+      vs.forEach(function(v){ if (/입원/.test(v.type || '')) inp += (v.days || 1); else od[v.date] = 1; if (v.date > last) last = v.date; });
+      var n = Object.keys(od).length, t = [];
+      if (n) t.push('통원 ' + n + '일'); if (inp) t.push('입원 ' + inp + '일'); if (!t.length) t.push('통원 1일');
+      var first = x.firstDx ? x.firstDx.date : x.first;
+      var mk = x.kind === 'new' ? '🆕 ' : x.kind === 'worse' ? '⚠️ ' : x.kind === 'change' ? '💊 ' : x.kind === 'unk' ? '❓ ' : '';
+      var nm = x.code ? sumNm(nodot(x.code), x.name) : '(진단명 확인 필요)';
+      var note = x.kind === 'new' ? ' (3개월 이내 신규)'
+        : x.kind === 'worse' ? ' → ' + ndTxt(x) + ' ' + (x.newDrug ? sumD(x.newDrug.date) : '') + ' 뒤 ' + afterTxt(x)
+        : x.kind === 'change' ? ' → ' + ndTxt(x) + ' ' + (x.newDrug ? sumD(x.newDrug.date) : '')
+        : x.kind === 'unk' ? ' → 진단명이 안 나온 방문 · 고객 확인' + (x.hint ? ' (같은 병원 이전 진단 ' + x.hint + ')' : '') : '';
+      out.push(mk + nm + ' / ' + sumRange(first, last) + ' / ' + t.join(' · ') + (x.kind === 'new' ? '' : '(3개월 이내)') + note);
     });
-    if (M3.chg.length) out.push('(약만 늘어남 ' + M3.chg.length + '건 — 그날 추가검사·수술·입원 권유 여부 고객 확인: ' + M3.chg.map(function(x){ return nodot(x.code) + ' ' + x.name.replace(/ \(.*\)$/, '') + ' ' + ndTxt(x) + (x.newDrug ? ' ' + x.newDrug.date.replace(/-/g, '.') : ''); }).join(', ') + ')');
-    if (M3.keep.length) out.push('(기왕증 약 유지 통원 ' + M3.keep.length + '건은 약 변경이 없어 뺌: ' + M3.keep.map(function(x){ return nodot(x.code) + ' ' + x.name.replace(/ \(.*\)$/, ''); }).join(', ') + ')');
+    if (M3.chg.length) out.push('(약만 늘어남 ' + M3.chg.length + '건 — 그날 추가검사·수술·입원 권유 여부 고객 확인: ' + M3.chg.map(function(x){ return sumNm(nodot(x.code), x.name) + ' ' + ndTxt(x) + (x.newDrug ? ' ' + sumD(x.newDrug.date) : ''); }).join(', ') + ')');
+    if (M3.keep.length) out.push('(기왕증 약 유지 통원 ' + M3.keep.length + '건은 약 변경이 없어 뺌: ' + M3.keep.map(function(x){ return sumNm(nodot(x.code), x.name); }).join(', ') + ')');
     out.push('');
-    out.push(R.sick ? '2년 이내 입원/수술/7일 이상 치료, 5년 이내 암 진료 정보' : R.mode === 'std' ? '5년 이내 입원/수술, 7일 이상 치료, 30일 이상 투약, 11대 질병 진료 정보' : (R.N ? R.N + '년 이내 입원/수술' : '') + (R.N && R.M ? ', ' : '') + (R.M ? R.M + '년 이내 6대 중증질환 진료 정보' : (R.N ? ' 진료 정보' : '3개월 이내 진료만 질문')));
-    if (!R.main.length) out.push('해당 없음');
-    R.main.forEach(function(c){ out.push(cardBlock(c, R, input, 'y')); out.push(''); });
-    if (R.check.length) {
-      out.push('⚠️ 확인 필요 (고객 확인 후 고지 여부 결정)');
-      R.check.forEach(function(c){ out.push(cardBlock(c, R, input, 'c')); out.push(''); });
-    }
-    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();   // 최초진단 줄은 맨 아래 따로 두지 않고 3개월 이내 병원이력 · 상병마다 머리 줄로 올렸다 (2026-12-14)
-  }
-  // 2026-12-21 대표님: 고지의무 매니저가 "병원명은 모두 빼고 간단하게 진단명 / 치료기간 / 치료방법 / 현상태로" 달라고 함
-  //   병원 이름은 한 글자도 넣지 않는다 · 현상태는 자료로 짐작한 것이라 늘 '(고객 확인)'을 붙인다 · 확인 필요 상병은 따로 묶는다
-  function mgrText(R, m, meta){
-    var D = function(s){ return String(s || '').replace(/-/g, '.'); };
-    var base = R.base, near = function(dt, n){ return dt && dt >= addDay(base, -n); };
-    var opNm = function(s){ return String(s.item || '').replace(/[\[(].*$/, '').replace(/\s+/g, ' ').trim(); };
-    var dxOf = function(c){ return c.masked || !c.code ? '진단명 확인 필요(자료에 진단명 없음)' : c.name.replace(/ \(.*\)$/, '') + ' (' + c.code + ')'; };
-    var state = function(c){
-      if (c.rxDays && near(c.last, 90)) return '약 복용 중으로 보임 (최근 진료 ' + D(c.last) + ') — 고객 확인';
-      if (near(c.last, 90)) return '치료 중으로 보임 (최근 진료 ' + D(c.last) + ') — 고객 확인';
-      return '치료 끝난 것으로 보임 (' + D(c.last) + ' 이후 진료 기록 없음) — 완치 여부 고객 확인';
-    };
-    var block = function(c, i){
-      var how = [];
-      if (c.inpDays) how.push('입원 ' + c.inpDays + '일');
-      if (c.outDays) how.push('통원 ' + c.outDays + '일');
-      var ops = uniq((c.surg || []).map(opNm).filter(Boolean));
-      if (ops.length) how.push('수술(' + ops.join(', ') + ')');
-      if (c.rxDays) how.push('약물치료(투약 ' + c.rxDays + '일)');
-      if (!how.length) how.push(c.pharmOnly || c.rxOnly ? '약물치료(약국 조제)' : '통원');
-      return [(i + 1) + '. ' + dxOf(c),
-        '- 치료기간 : ' + D(c.first) + (c.last !== c.first ? ' ~ ' + D(c.last) : ''),
-        '- 치료방법 : ' + how.join(' · '),
-        '- 현상태 : ' + state(c)].join('\n');
-    };
-    var out = ['[고지 매니저 전달용] ' + (meta.name || '') + ' · ' + m.label + ' (기준 ' + D(base) + ')', ''];
-    var listed = {}, n = 0;
-    if (!R.main.length && !R.check.length) out.push('고지할 병력 없음 (받은 자료 기준)');
-    R.main.forEach(function(c){ listed[c.code] = 1; out.push(block(c, n++)); out.push(''); });
-    // 3개월 이내 진료(간편: 새 진단 · 약 증량 뒤 검사·수술·입원 · 진단명 없는 방문)는 위 목록에 없을 때만 따로
-    var m3 = m3Split(R).show.filter(function(x){ return !x.code || !listed[x.code]; });
-    if (m3.length) {
-      out.push('■ 최근 3개월 이내 진료');
-      m3.forEach(function(x){
-        var how = ['통원'];
-        if (x.newDrug) how.push(ndTxt(x));
-        if (x.kind === 'worse') how.push(afterTxt(x));
-        out.push([(n++ + 1) + '. ' + (x.code ? x.name.replace(/ \(.*\)$/, '') + ' (' + x.code + ')' : '진단명 확인 필요'),
-          '- 치료기간 : ' + D(x.firstDx ? x.firstDx.date : x.first) + (x.last !== (x.firstDx ? x.firstDx.date : x.first) ? ' ~ ' + D(x.last) : ''),
-          '- 치료방법 : ' + how.join(' · '),
-          '- 현상태 : 치료 중으로 보임 (최근 진료 ' + D(x.last) + ') — 고객 확인'].join('\n'));
-        out.push('');
+    // ── 5년(또는 상품 기간) 고지 — 재가보험의 '2년 이내 7일·30일'은 아래 따로 적는다
+    var jaega = !!(R.productNote && /재가보험/.test(R.productNote));
+    var skip = jaega ? isJ2 : null;
+    var title = R.sick ? '2년 이내 입원/수술/7일 이상 치료, 5년 이내 암 진료' : R.mode === 'std' ? '5년 이내 입원/수술, 7일 이상 치료, 30일 이상 투약, 11대 질병' : (R.N ? R.N + '년 이내 입원/수술' : '') + (R.N && R.M ? ', ' : '') + (R.M ? R.M + '년 이내 6대 중증질환' : (R.N ? '' : '3개월 이내 진료만 질문'));
+    out.push('■ 고지 (' + title + ')');
+    var mainC = R.main.filter(function(c){ return !skip || c.disc.some(function(d){ return d.lv === 'y' && !isJ2(d); }); });
+    if (!mainC.length) out.push('해당 없음');
+    mainC.forEach(function(c){ out.push(sumLine(c, R, 'y', skip)); });
+    if (jaega) {
+      out.push('');
+      out.push('■ 재가보험 고지 (2년 이내 계속 7일 이상 통원 · 30일 이상 투약)');
+      var jc = R.main.concat(R.check).filter(function(c){ return c.disc.some(isJ2); });
+      if (!jc.length) out.push('해당 없음');
+      jc.forEach(function(c){
+        var labs = uniq(c.disc.filter(isJ2).map(function(d){ return (d.lv === 'c' ? '확인 · ' : '') + discLabel(d, R); }));
+        var long = c.medTotals.filter(function(x){ return x.days >= 30; });
+        out.push(sumNm(nodot(c.code), c.name) + ' / ' + sumRange(c.first, c.last) + ' / ' + sumHow(c) + (long.length ? ' · 투약 ' + long.map(function(x){ return shortDrug(x.name) + ' ' + x.days + '일'; }).join(', ') : '') + ' → ' + labs.join(', '));
       });
     }
+    // ── 투약 30일 이상 따로 (같은 약 합계)
+    if (!R.sick) {
+      var rx = R.main.concat(R.check).filter(function(c){ return c.medTotals.some(function(x){ return x.days >= 30; }); });
+      if (rx.length) {
+        out.push('');
+        out.push('■ 투약 30일 이상' + (R.span ? ' (' + R.span + ')' : ''));
+        rx.forEach(function(c){
+          var long = c.medTotals.filter(function(x){ return x.days >= 30; });
+          var rd = long.reduce(function(a, x){ return Math.max(a, x.days); }, 0);
+          out.push(sumNm(nodot(c.code), c.name) + ' / ' + sumRange(c.first, c.last) + ' / 투약 ' + rd + '일 (' + long.slice(0, 4).map(function(x){ return shortDrug(x.name) + ' ' + x.days + '일'; }).join(', ') + (long.length > 4 ? ' 외 ' + (long.length - 4) + '종' : '') + ')');
+        });
+      }
+    }
     if (R.check.length) {
+      out.push('');
       out.push('■ 확인 필요 (고객 확인 후 고지 여부 결정)');
-      R.check.forEach(function(c){ out.push(block(c, n++)); out.push(''); });
+      R.check.forEach(function(c){ if (!skip || c.disc.some(function(d){ return !isJ2(d); })) out.push(sumLine(c, R, 'c', skip)); });
     }
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  // 리포트 맨 앞 '상세 병명' 표 — 결과 정리 글은 코드·짧은 이름뿐이라 상세 병명(함께 청구 · 같은 원인 · 같은 부위)과 병원은 여기서 본다 (2026-12-21 대표님)
+  function dxTableHtml(R){
+    var rows = [], add = function(c, lv){
+      var names = ['<span class="mono">' + esc(c.code || '-') + '</span> ' + esc(c.name || '')];
+      Object.keys(c.siblings || {}).forEach(function(k){ names.push('<span class="mono">' + esc(k) + '</span> ' + esc(c.siblings[k])); });
+      ((c.group && c.group.members) || []).concat((c.part && c.part.members) || []).forEach(function(g){ if (g.code !== c.code) names.push('<span class="mono">' + esc(g.code) + '</span> ' + esc(g.name)); });
+      var hs = Object.keys(c.hosps).map(function(k){ return esc(c.hosps[k].name); }).join(', ');
+      rows.push('<tr><td>' + (lv === 'y' ? '<b class="red">고지</b>' : '<b class="amber">확인</b>') + '</td><td>' + uniq(names).join('<br>') + '</td><td class="n">' + esc(sumRange(c.first, c.last)) + '</td><td>' + esc(sumHow(c)) + (c.rxDays ? '<br><small class="note">투약 ' + c.rxDays + '일</small>' : '') + '</td><td><small>' + hs + '</small></td></tr>');
+    };
+    R.main.forEach(function(c){ add(c, 'y'); }); R.check.forEach(function(c){ add(c, 'c'); });
+    return '<div class="sec-h"><h3>상세 병명</h3><span>결과 정리 글의 병명코드마다 상세 병명 · 함께 청구된 상병 · 병원</span></div>' + (rows.length ? '<div class="tw"><table class="t dxt"><thead><tr><th>구분</th><th>상세 병명</th><th>최초진단~마지막진료</th><th>통원·입원·수술</th><th>의료기관</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' : '<div class="empty">고지·확인 대상 상병이 없습니다.</div>');
   }
   function uniq(a){ var s = {}; return a.filter(function(x){ if (s[x]) return false; s[x] = 1; return true; }); }
   function shortDrug(n){ return String(n).replace(/_\(.*$/, ''); }
@@ -22408,7 +22426,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   function buildHistoryReport(pid){
     var V = buildParts(pid);
-    var body = '<div class="prbar"><button class="btn pri" onclick="window.print()">인쇄</button></div>' + (V.headRpt || V.head) + '<div class="stamp">작성일 ' + new Date().toLocaleString('ko-KR') + '</div>' + V.kpi + V.ck +
+    var body = '<div class="prbar"><button class="btn pri" onclick="window.print()">인쇄</button></div>' + (V.headRpt || V.head) + '<div class="stamp">작성일 ' + new Date().toLocaleString('ko-KR') + '</div>' + V.kpi + V.ck + '<section class="tabp sec">' + dxTableHtml(V.R) + '</section>' +
       ['m3','disc','chk','none','q'].map(function(k){ return '<section class="tabp sec">' + V.parts[k] + '</section>'; }).join('');
     var script = modalHtml() + '<script>window.__T=' + jsonSafe(CARD_TEXT) + ';' + COPY_JS + '<\/script>';
     return docShell(S.cur.name + ' 병력분석 리포트(' + V.p.title + ')', body, script);
@@ -24499,6 +24517,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="61bd9a121ebf";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="b2c6e73991ad";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
