@@ -4146,6 +4146,35 @@ html.split .rl-dot.bad{background:#FF8A80}html.split .rl-dot.off{background:#777
 :root[data-theme="light"] #main .sang:not(.past):not(.hot):not(.soon){color:#1F35C4}
 :root[data-theme="light"] #main .sang.soon{color:#9A5B00}
 
+/* 2026-12-21 진료이력 거르기 · 날짜순 보기 · 입원/수술 줄 띠 */
+.hfbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 6px}
+.hfk,.hfp{display:flex;flex-wrap:wrap;gap:6px}
+.hfp{padding-left:10px;border-left:1px solid var(--line)}
+.hfc{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.2;min-height:34px}
+.hfc b{font-weight:700;color:var(--mute);margin-left:2px;font-variant-numeric:tabular-nums}
+.hfc.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.hfc.on b{color:inherit;opacity:.85}
+.hfc.k-inp.on{background:#c73b3b;border-color:#c73b3b;color:#fff}
+.hfc.k-surg.on{background:#7a4cc9;border-color:#7a4cc9;color:#fff}
+.hfq{flex:1 1 180px;min-width:150px;max-width:280px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:14px}
+.hfsum{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.hfsum b{color:var(--ink)}
+.hlg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+.hlg.inp{background:#c73b3b}.hlg.surg{background:#7a4cc9}
+table.ht tr.hin td:first-child{box-shadow:inset 4px 0 0 #c73b3b}
+table.ht tr.hsu td:first-child{box-shadow:inset 4px 0 0 #7a4cc9}
+table.ht tr.hin.hsu td:first-child{box-shadow:inset 4px 0 0 #c73b3b,inset 8px 0 0 #7a4cc9}
+table.ht tr.hin td{background:rgba(199,59,59,.06)}
+table.ht tr.hsu td{background:rgba(122,76,201,.07)}
+table.ht .ckm.y{font-weight:800}
+table.ht small.hop{display:block;color:#7a4cc9;font-weight:600;margin-top:2px}
+:root[data-theme="dark"] table.ht small.hop{color:#b99cff}
+:root[data-theme="dark"] table.ht tr.hin td{background:rgba(229,72,77,.10)}
+:root[data-theme="dark"] table.ht tr.hsu td{background:rgba(160,120,255,.10)}
+@media (max-width:520px){.hfp{padding-left:0;border-left:0}.hfc{padding:6px 10px;font-size:13px}.hfq{max-width:none}}
+table.ht td.hdt{font-weight:700;color:var(--ink);white-space:nowrap}
+table.ht.ht-d th.k-days{width:64px}
+
 </style>
 </head>
 <body>
@@ -11648,6 +11677,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 87, d: '2026-12-21', ic: '📋', t: '진료이력 거르기 · 날짜순 보기', s: "진료이력 위에 거르기 단추가 생겼습니다: 🏥 입원 · 🔪 수술 · 🔬 검사 · 💊 투약 · ⭐ 주요 병력만 골라 보기, 기간(3개월 · 1년 · 2년 · 5년), 병명·코드·병원 찾기. [📅 날짜순 전체]를 누르면 병원·병명 묶음 없이 진료한 날마다 한 줄로 최근 날짜부터 보입니다. 입원 줄은 빨강, 수술 줄은 보라 띠로 표시됩니다.", w: '고객 화면 → 진료이력' },
     { id: 86, d: '2026-12-21', ic: '🩺', t: '고지 카드 간단하게 · 최초진단 병력은 맨 위', s: "고지 대상·확인 필요 카드가 간단해졌습니다. 머리 줄에 '최초진단~마지막 진료 · 통원·입원·수술 · 투약 일수'가 한눈에 보이고, 병원·수술 목록·검사·투약·세부진료는 [자세히 보기]를 누르면 펼쳐집니다(빠진 것 없음 · 결과 저장 리포트에서는 펼쳐진 채로). 최근 3개월 안에 처음 진단된 병은 🆕 최초진단 표시와 함께 목록 맨 위에 옵니다(결과 정리 복사도 같은 순서).", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → 고지 대상' },
     { id: 85, d: '2026-12-21', ic: '📋', t: '결과 정리 복사를 한 줄씩 간단하게 · 투약 30일 · 재가보험 따로', s: "결과 정리 복사가 병명마다 한 줄로 바뀌었습니다: '병명코드 / 최초진단~마지막진료 / 통원·입원·수술 총일수 → 고지 사유'. 같은 병명 진료 날짜를 줄줄이 적지 않고 2026.10.08~2026.10.23처럼 묶습니다. 투약 30일 이상은 아래 따로, 재가보험은 '2년 이내 7일·30일'을 따로 적습니다. 상세 병명·함께 청구된 상병·병원은 [결과 저장] 리포트 맨 앞 '상세 병명' 표에서 보세요.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → 결과 정리 복사' },
     { id: 84, d: '2026-12-21', ic: '🏠', t: "고지항목에 '재가보험' 칸 추가", s: "판정표 맨 아래에 '재가보험' 묶음이 생겼습니다. 간편 3.5.5 질문(3개월 · 5년 입원·수술 · 5년 6대 질병)에 재가보험이 따로 묻는 '2년 이내 계속 7일 이상 통원 · 30일 이상 투약'을 한 줄 더 봅니다. 걸린 진료 보기를 누르면 그 2년 항목이 상병 카드에 '(2년 이내)'로 붙어 나옵니다. 기본 간편 유형은 상품마다 다를 수 있으니 청약서 질문과 맞춰 보세요.", w: '고객 화면 → 고지항목 → 재가보험' },
@@ -21438,6 +21468,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   window.addEventListener('resize', function(){ if ($('ptabAt')) ptabFit(); });
   function afterRender(){
     ptabFit();
+    // 진료이력 찾기 칸: 치는 동안 0.3초 쉬면 다시 그리고 칸에 커서를 돌려놓음 (한글 조합 중에는 기다림)
+    var hq = $('hq');
+    if (hq) {
+      var hqT = null, hqC = false;
+      hq.addEventListener('compositionstart', function(){ hqC = true; });
+      hq.addEventListener('compositionend', function(){ hqC = false; hq.dispatchEvent(new Event('input')); });
+      hq.addEventListener('input', function(){ if (hqC) return; clearTimeout(hqT); hqT = setTimeout(function(){ hfGet().q = hq.value; var sy = window.scrollY; renderCustomer(); window.scrollTo(0, sy); var n = $('hq'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch(e){} } }, 300); });
+    }
     var ad = $('applyDate');
     if (ad) ad.addEventListener('change', async function(){
       var v = this.value || '';
@@ -21567,11 +21605,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 2026-11-16 대표님 요청: 표 머리글을 누르면 엑셀처럼 오름차순·내림차순 정렬. 날짜 정렬은 병원별 묶음 그대로, 다른 칸 정렬은 병원 묶음을 풀고 한 줄씩(병원 이름은 상병명 아래 작게)
   var H_COLS = {
     code: [['code','진단코드','t'],['name','상병명','t'],['dept','진료과','t'],['date','진료기간','d'],['days','일수','n'],['dx','진단','f'],['rx','투약','f'],['inp','입원','f'],['surg','수술','f'],['exam','검사','f']],
-    day: [['code','진단코드','t'],['name','상병명','t'],['cost','진료비용','n'],['dept','진료과','t'],['date','진료일','d'],['days','일수','n'],['dx','진단','f'],['rx','투약','f'],['inp','입원','f'],['surg','수술','f'],['exam','검사','f']]
+    day: [['date','진료일','d'],['code','진단코드','t'],['name','상병명','t'],['days','일수','n'],['cost','진료비용','n'],['dept','진료과','t'],['dx','진단','f'],['rx','투약','f'],['inp','입원','f'],['surg','수술','f'],['exam','검사','f']]
   };
+  // 2026-12-21 대표님: "진료이력 입원·수술 따로 볼 수 있는 필터 · 동일 병력 상관없이 일자별로만 보기 · 그 밖에도 필터로 보기 쉽게 · 가시성 좋게"
+  //   보기 3가지(진단별 요약 · 병원별 일자 · 📅 날짜순 전체) + 거르기 칩(입원 · 수술 · 검사 · 투약 · 주요 병력) + 기간(3개월 · 1년 · 2년 · 5년) + 찾기 칸
+  //   입원 줄은 빨강 띠, 수술 줄은 보라 띠 · 거르면 '표시 N / 전체 N' · 걸린 것이 없는 병원 묶음은 숨김
+  var HF_K = [['all','전체',''],['inp','🏥 입원','입원'],['surg','🔪 수술','수술'],['exam','🔬 검사','정밀·영상 검사'],['rx','💊 투약','약 처방·조제'],['kdx','⭐ 주요 병력','고혈압·당뇨·암 같은 주요 병력']];
+  var HF_P = [['all','5년 전체',0],['3m','3개월',90],['1y','1년',365],['2y','2년',730]];
+  function hfGet(){
+    if (!S.hf) { var o = {}; try { o = JSON.parse(localStorage.getItem('mhs_hf') || '{}') || {}; } catch(e){} S.hf = { k: o.k || 'all', p: o.p || 'all', q: '' }; }
+    return S.hf;
+  }
+  function hfSave(){ try { localStorage.setItem('mhs_hf', JSON.stringify({ k: S.hf.k, p: S.hf.p })); } catch(e){} }
   function renderHistory(){
     if (!S.hsk) { try { S.hsk = localStorage.getItem('mhs_hsk') || 'date'; } catch(e){ S.hsk = 'date'; } }
-    var day = S.hmode === 'day', asc = S.hsort === 'asc', cols = H_COLS[day ? 'day' : 'code'];
+    var F = hfGet(), flat = S.hmode === 'flat', day = S.hmode === 'day' || flat, asc = S.hsort === 'asc', cols = H_COLS[day ? 'day' : 'code'];
     var key = cols.some(function(c){ return c[0] === S.hsk; }) ? S.hsk : 'date', dir = asc ? 1 : -1;
     var cmp = function(a, b){ var ea = a === '' || a == null, eb = b === '' || b == null; if (ea || eb) return ea && eb ? 0 : ea ? 1 : -1; return (a < b ? -1 : a > b ? 1 : 0) * dir; };
     var ppOf = function(v){ return v.pharm.reduce(function(s, p){ return s + p.pay; }, 0); };
@@ -21579,28 +21627,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var valV = function(v){ var c0 = v.codes[0]; return key === 'code' ? (c0 ? c0.code : '') : key === 'name' ? (c0 ? c0.name : '') : key === 'cost' ? (v.pay || 0) + ppOf(v) : key === 'dept' ? Object.keys(v.depts).filter(Boolean).join(', ') : key === 'date' ? v.date : key === 'days' ? (v.inp ? v.inDays : 1) : key === 'dx' ? +!!c0 : key === 'rx' ? +!!(v.rx || v.pharm.length) : key === 'inp' ? +!!v.inp : key === 'surg' ? +!!v.surg.length : +!!v.exam.length; };
     var val = day ? valV : valR, tie = function(x){ return day ? x.date : x.last; };
     var srt = function(list){ return list.map(function(x, i){ return [x, i]; }).sort(function(a, b){ return cmp(val(a[0]), val(b[0])) || (tie(a[0]) < tie(b[0]) ? 1 : tie(a[0]) > tie(b[0]) ? -1 : 0) || a[1] - b[1]; }).map(function(x){ return x[0]; }); };
-    var h = '<div class="hbar"><div class="seg" role="group"><button type="button" data-hm="code" aria-pressed="' + !day + '">진단별 요약</button><button type="button" data-hm="day" aria-pressed="' + day + '">일자별 상세</button></div><span class="note">최근 5년 · ' + (key === 'date' ? '병원별 묶음' : '<b>' + cols.filter(function(c){ return c[0] === key; })[0][1] + '</b> 순 · <button type="button" class="lnk" data-hk="date">병원별로 다시 묶기</button>') + ' · 표 머리글을 누르면 정렬</span><button class="btn lg pri sp" type="button" data-ptab="claim">' + IC.won + '미청구 보험금 예상액 조회</button></div>';
+    // 거르기 — 줄마다 '입원·수술·검사·투약·주요 병력' 여부와 날짜
+    var base = (S.data && S.data.base) || todayStr(), pd = HF_P.filter(function(p){ return p[0] === F.p; })[0] || HF_P[0];
+    var cut = pd[2] ? addDay(base, -pd[2]) : '';
+    var flagR = function(r){ return { inp: !!r.inp, surg: !!r.surg, exam: !!r.exam, rx: !!r.rx, kdx: !!kdxName(r.code), d: r.last }; };
+    var flagV = function(v){ return { inp: !!v.inp, surg: !!v.surg.length, exam: !!v.exam.length, rx: !!(v.rx || v.pharm.length), kdx: v.codes.some(function(c){ return !!kdxName(c.code); }), d: v.date }; };
+    var flag = day ? flagV : flagR;
+    var q = String(F.q || '').replace(/\s+/g, '').toLowerCase();
+    var txtOf = function(x, g){ return (day ? x.codes.map(function(c){ return c.code + c.name; }).join(' ') + Object.keys(x.depts).join(' ') : (x.code || '') + (x.name || '') + x.deptList.join(' ')) + ' ' + (g ? g.name : ''); };
+    var pass = function(x, g, k){ var f = flag(x); if (cut && f.d < cut) return false; k = k || F.k; if (k !== 'all' && !f[k]) return false; if (q && txtOf(x, g).replace(/\s+/g, '').toLowerCase().indexOf(q) < 0) return false; return true; };
+    var listOf = function(g){ return day ? g.visits : g.byCode; };
+    var total = 0, shown = 0, cnt = {}; HF_K.forEach(function(k){ cnt[k[0]] = 0; });
+    S.HI.groups.forEach(function(g){ listOf(g).forEach(function(x){ total++; HF_K.forEach(function(k){ if (pass(x, g, k[0])) cnt[k[0]]++; }); if (pass(x, g)) shown++; }); });
+    var unit = day ? '번' : '건';
+    var h = '<div class="hbar"><div class="seg" role="group"><button type="button" data-hm="code" aria-pressed="' + !day + '">진단별 요약</button><button type="button" data-hm="day" aria-pressed="' + (day && !flat) + '">병원별 일자</button><button type="button" data-hm="flat" aria-pressed="' + flat + '">📅 날짜순 전체</button></div><button class="btn lg pri sp" type="button" data-ptab="claim">' + IC.won + '미청구 보험금 예상액 조회</button></div>';
+    h += '<div class="hfbar"><div class="hfk" role="group" aria-label="거르기">' + HF_K.map(function(k){ return '<button type="button" class="hfc k-' + k[0] + (F.k === k[0] ? ' on' : '') + '" data-hxf="' + k[0] + '" aria-pressed="' + (F.k === k[0]) + '"' + (k[2] ? ' title="' + k[2] + '만 보기"' : '') + '>' + k[1] + ' <b>' + cnt[k[0]] + '</b></button>'; }).join('') + '</div>' +
+      '<div class="hfp" role="group" aria-label="기간">' + HF_P.map(function(p){ return '<button type="button" class="hfc' + (F.p === p[0] ? ' on' : '') + '" data-hxp="' + p[0] + '" aria-pressed="' + (F.p === p[0]) + '">' + p[1] + '</button>'; }).join('') + '</div>' +
+      '<input id="hq" class="hfq" type="search" placeholder="병명·코드·병원 찾기" value="' + esc(F.q || '') + '" autocomplete="off"></div>';
+    h += '<div class="hfsum">' + (flat ? '📅 날짜순 — 병원·병명 묶음 없이 진료한 날마다 한 줄' : day ? '병원별로 묶어 진료한 날마다 한 줄' : '병원별로 묶어 병명마다 한 줄') + ' · <b>' + shown + unit + '</b>' + (shown !== total ? ' / 전체 ' + total + unit + (F.k !== 'all' || F.p !== 'all' || q ? ' · <button type="button" class="lnk" data-hxf="reset">거르기 풀기</button>' : '') : '') + (key !== 'date' && !flat ? ' · <b>' + cols.filter(function(c){ return c[0] === key; })[0][1] + '</b> 순 · <button type="button" class="lnk" data-hk="date">병원별로 다시 묶기</button>' : '') + ' · 표 머리글을 누르면 정렬 · <i class="hlg inp"></i>입원 <i class="hlg surg"></i>수술</div>';
     if (!S.HI.groups.length) return h + '<div class="empty">진료 기록이 없습니다.</div>';
+    if (!shown) return h + '<div class="empty">고른 조건에 맞는 진료가 없습니다. <button type="button" class="lnk" data-hxf="reset">거르기 풀기</button></div>' + NOTES_HTML;
     h += '<div class="tw ht-w"><table class="t ht ' + (day ? 'ht-d' : 'ht-c') + '"><thead><tr>' + cols.map(function(c){ var on = c[0] === key; return '<th class="hk k-' + c[0] + (on ? ' on' : '') + '" data-hk="' + c[0] + '" data-hd="' + (c[2] === 't' ? 'asc' : 'desc') + '" role="button" tabindex="0" aria-sort="' + (on ? (asc ? 'ascending' : 'descending') : 'none') + '" title="누르면 정렬 · 한 번 더 누르면 반대로">' + c[1] + '<i>' + (on ? (asc ? '▲' : '▼') : '↕') + '</i></th>'; }).join('') + '</tr></thead><tbody>';
+    var rcls = function(f, kn){ var c = []; if (kn) c.push('kdxr'); if (f.inp) c.push('hin'); if (f.surg) c.push('hsu'); return c.length ? ' class="' + c.join(' ') + '"' : ''; };
     var rowR = function(r, hosp){
       var kn = kdxName(r.code);
-      return '<tr' + (kn ? ' class="kdxr"' : '') + '><td class="n">' + (r.code ? esc(r.code) : '-') + '</td><td' + (r.code ? '' : ' class="unk"') + '>' + (kn ? '<span class="kdxb">' + esc(kn) + '</span>' : '') + (r.code ? esc(r.name) : UNK) + rxTag(r, S.data && S.data.base) + (hosp ? '<small class="hos">' + esc(hosp) + '</small>' : '') + '</td><td>' + (esc(r.deptList.join(', ')) || '-') + '</td><td class="n">' + yy(r.first) + (r.first !== r.last ? ' ~ ' + yy(r.last) : '') + '</td><td class="n">' + r.days + '일</td><td class="c">' + ck(r.dx,'진단') + '</td><td class="c">' + ck(r.rx,'투약') + '</td><td class="c">' + ck(r.inp,'입원') + '</td><td class="c">' + ck(r.surg,'수술') + '</td><td class="c">' + ck(r.exam,'검사') + '</td></tr>';
+      return '<tr' + rcls(flagR(r), kn) + '><td class="n">' + (r.code ? esc(r.code) : '-') + '</td><td' + (r.code ? '' : ' class="unk"') + '>' + (kn ? '<span class="kdxb">' + esc(kn) + '</span>' : '') + (r.code ? esc(r.name) : UNK) + rxTag(r, S.data && S.data.base) + (hosp ? '<small class="hos">' + esc(hosp) + '</small>' : '') + '</td><td>' + (esc(r.deptList.join(', ')) || '-') + '</td><td class="n">' + yy(r.first) + (r.first !== r.last ? ' ~ ' + yy(r.last) : '') + '</td><td class="n">' + r.days + '일</td><td class="c">' + ck(r.dx,'진단') + '</td><td class="c">' + ck(r.rx,'투약') + '</td><td class="c">' + ck(r.inp,'입원') + '</td><td class="c">' + ck(r.surg,'수술') + '</td><td class="c">' + ck(r.exam,'검사') + '</td></tr>';
     };
     var rowV = function(v, hosp){
-      var c0 = v.codes[0], pp = ppOf(v);
+      var c0 = v.codes[0], pp = ppOf(v), kn = v.codes.map(function(c){ return kdxName(c.code); }).filter(Boolean)[0];
       var cost = v.pharmOnly ? '약국 ' + won(pp) : '병원 ' + won(v.pay) + (v.pharm.length ? '<br>약국 ' + won(pp) : '');
-      return '<tr><td class="n">' + (c0 ? esc(c0.code) : '-') + '</td><td' + (c0 ? '' : ' class="unk"') + '>' + (c0 ? esc(c0.name) + (v.codes.length > 1 ? ' <small class="note">외 ' + (v.codes.length - 1) + '</small>' : '') : UNK) + (hosp ? '<small class="hos">' + esc(hosp) + '</small>' : '') + '</td><td class="n">' + cost + '</td><td>' + (esc(Object.keys(v.depts).filter(Boolean).join(', ')) || '-') + '</td><td class="n">' + yy(v.date) + '</td><td class="n">' + (v.inp ? v.inDays : (v.outDays || 1)) + '일</td><td class="c">' + ck(!!c0,'진단') + '</td><td class="c">' + ck(v.rx || v.pharm.length,'투약') + '</td><td class="c">' + ck(v.inp,'입원') + '</td><td class="c">' + ck(v.surg.length,'수술') + '</td><td class="c">' + ck(v.exam.length,'검사') + '</td></tr>';
+      var ops = v.surg.length ? '<small class="hop">🔪 ' + esc(uniq(v.surg.map(function(s){ return String(s.item || s).replace(/\s+/g, ' ').trim(); })).slice(0, 2).join(', ')) + '</small>' : '';
+      return '<tr' + rcls(flagV(v), kn) + '><td class="n hdt">' + yy(v.date) + '</td><td class="n">' + (c0 ? esc(c0.code) : '-') + '</td><td' + (c0 ? '' : ' class="unk"') + '>' + (kn ? '<span class="kdxb">' + esc(kn) + '</span>' : '') + (c0 ? esc(c0.name) + (v.codes.length > 1 ? ' <small class="note">외 ' + (v.codes.length - 1) + '</small>' : '') : UNK) + ops + (hosp ? '<small class="hos">' + esc(hosp) + '</small>' : '') + '</td><td class="n">' + (v.inp ? '<b class="red">입원 ' + v.inDays + '일</b>' : (v.outDays || 1) + '일') + '</td><td class="n">' + cost + '</td><td>' + (esc(Object.keys(v.depts).filter(Boolean).join(', ')) || '-') + '</td><td class="c">' + ck(!!c0,'진단') + '</td><td class="c">' + ck(v.rx || v.pharm.length,'투약') + '</td><td class="c">' + ck(v.inp,'입원') + '</td><td class="c">' + ck(v.surg.length,'수술') + '</td><td class="c">' + ck(v.exam.length,'검사') + '</td></tr>';
     };
-    var row = day ? rowV : rowR, listOf = function(g){ return day ? g.visits : g.byCode; };
-    if (key === 'date') {
-      S.HI.groups.map(function(g){ var l = srt(listOf(g)); return { g: g, l: l, k: l.length ? val(l[0]) : '' }; })
+    var row = day ? rowV : rowR;
+    if (key === 'date' && !flat) {
+      S.HI.groups.map(function(g){ var l = srt(listOf(g).filter(function(x){ return pass(x, g); })); return { g: g, l: l, k: l.length ? val(l[0]) : '' }; })
+        .filter(function(x){ return x.l.length; })
         .sort(function(a, b){ return cmp(a.k, b.k); })
         .forEach(function(x){
           h += '<tr class="grp"><td colspan="' + cols.length + '">' + IC.hosp + esc(x.g.name) + (x.g.pharmList.length ? ' / ' + esc(x.g.pharmList.join(', ')) : '') + (x.g.carN ? ' <small class="note">· 🚗 교통사고(자동차보험) 진료 ' + x.g.carN + '회 포함</small>' : '') + '</td></tr>';
           x.l.forEach(function(r){ h += row(r, ''); });
         });
     } else {
-      var all = []; S.HI.groups.forEach(function(g){ listOf(g).forEach(function(r){ all.push({ r: r, g: g }); }); });
+      var all = []; S.HI.groups.forEach(function(g){ listOf(g).forEach(function(r){ if (pass(r, g)) all.push({ r: r, g: g }); }); });
       var gOf = function(r){ for (var i = 0; i < all.length; i++) if (all[i].r === r) return all[i].g; };
       srt(all.map(function(x){ return x.r; })).forEach(function(r){ h += row(r, gOf(r).name); });
     }
@@ -22512,6 +22581,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if ((t = e.target.closest('[data-hk]'))) { var hk = t.dataset.hk, wsx = document.querySelector('.ht-w'), sx = wsx ? wsx.scrollLeft : 0; if (S.hsk === hk && t.tagName === 'TH') S.hsort = S.hsort === 'asc' ? 'desc' : 'asc'; else { S.hsk = hk; S.hsort = t.dataset.hd || 'desc'; } try { localStorage.setItem('mhs_hsort', S.hsort); localStorage.setItem('mhs_hsk', S.hsk); } catch(er){} renderCustomer(); wsx = document.querySelector('.ht-w'); if (wsx) wsx.scrollLeft = sx; return; }
     if ((t = e.target.closest('[data-dgper]'))) { S.dgPer = t.dataset.dgper; var y0 = window.scrollY; renderCustomer(); window.scrollTo(0, y0); return; }
     if ((t = e.target.closest('[data-dgcls]'))) { S.dgCls = t.dataset.dgcls; var y1 = window.scrollY; renderCustomer(); window.scrollTo(0, y1); return; }
+    if ((t = e.target.closest('[data-hxf]'))) { var F0 = hfGet(); if (t.dataset.hxf === 'reset') { F0.k = 'all'; F0.p = 'all'; F0.q = ''; } else F0.k = t.dataset.hxf; hfSave(); renderCustomer(); return; }
+    if ((t = e.target.closest('[data-hxp]'))) { hfGet().p = t.dataset.hxp; hfSave(); renderCustomer(); return; }
     if ((t = e.target.closest('[data-hm]'))) { S.hmode = t.dataset.hm; try { localStorage.setItem('mhs_hmode', S.hmode); } catch(er){} renderCustomer(); return; }
     if ((t = e.target.closest('[data-pvj]'))) { var r0 = document.getElementById('pv2-' + t.dataset.pvj); if (r0) { r0.open = true; r0.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
     // 2026-11-25: '걸린 진료 보기'를 누르면 결과 제목 줄이 바로 보이게 — 예전엔 맨 위로 올려서 이름·자료 날짜 칸(휴대폰 한 화면)을 다시 내려야 결과가 보였다
@@ -24544,6 +24615,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="d3b949972507";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="668b9ec1e520";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
