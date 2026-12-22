@@ -4199,6 +4199,25 @@ table.ht.ht-d th.k-days{width:64px}
 .gcdlg .gclegal p{margin:4px 0;font-size:12.5px;color:var(--ink2);line-height:1.55}
 .gcdlg .gctx pre{white-space:pre-wrap;word-break:break-all;font-size:12.5px;line-height:1.55;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 10px;max-height:46vh;overflow:auto}
 
+/* 🌙 저녁 상담 (2026-12-22) — 색은 변수만 */
+.evt{display:flex;gap:6px;margin:12px 0}
+.evt button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink2);cursor:pointer}
+.evt button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.evb{margin:14px 0}.evbox h5{font-size:16px;margin:14px 0 8px;color:var(--ink)}
+.evd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.evd button{font:inherit;font-size:13.5px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.evd button small{color:var(--mute)}
+.evd button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.evl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;margin:0 auto 6px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink)}
+.evl.w1{width:86%}.evl.w2{width:72%}.evl b{font-size:15.5px}.evl small{display:block;color:var(--ink2);font-size:12.5px}
+.evl .evr{text-align:right}.evl em{font-style:normal;font-weight:700;font-size:13px}
+.evl.in{border-color:var(--green);background:var(--green-soft)}.evl.in em{color:var(--green)}
+.evl.out{border-style:dashed}.evl.out em{color:var(--ink2)}
+.evdoc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.evdoc span,.evdoc small{display:block;font-size:13px;color:var(--ink2)}.evdoc .btn{flex:none}
+.evbox textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+.evs summary{cursor:pointer;color:var(--ink2);font-size:13px}
+
 </style>
 </head>
 <body>
@@ -4231,7 +4250,7 @@ table.ht.ht-d th.k-days{width:64px}
     <button type="button" class="sct spl" data-pl="open" data-tb="plan"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg><b>싯플랜</b><small>ACFP 목표</small></button>
     <button type="button" class="sct sbr" id="snMap" data-tb="map"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg><b>지도</b><small>고객 지도·내 동선</small></button>
     <button type="button" class="sct smn" id="snMenu" data-tb="more"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>메뉴</b><small>액션콜·DB 가져오기·MD 등</small></button>
-    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="impBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="doorBtn" class="mstub" data-door=""></button><button type="button" id="ykBtn" class="mstub" data-yk=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
+    <button type="button" id="snCall" hidden></button><button type="button" id="mateBtn" class="mstub"></button><button type="button" id="propMenu" data-act="propScan" class="mstub"></button><button type="button" id="coDirBtn" class="mstub"></button><button type="button" id="fxCalcBtn" class="mstub"></button><button type="button" id="piBtn" class="mstub"></button><button type="button" id="wcBtn" class="mstub"></button><button type="button" id="bulkMemoBtn" class="mstub"></button><button type="button" id="briefBtn" class="mstub"></button><button type="button" id="polBtn" class="mstub"></button><button type="button" id="dvBtn" class="mstub"></button><button type="button" id="impBtn" class="mstub"></button><button type="button" id="fullBtn" class="mstub"></button><button type="button" id="cuBtn" class="mstub"></button><button type="button" id="annBtn" class="mstub"></button><button type="button" id="pnBtn" class="mstub"></button><button type="button" id="bioBtn" class="mstub"></button><button type="button" id="cardBtn" class="mstub"></button><button type="button" id="helpBtn" class="mstub" data-help=""></button><button type="button" id="doorBtn" class="mstub" data-door=""></button><button type="button" id="eveBtn" class="mstub" data-eve=""></button><button type="button" id="ykBtn" class="mstub" data-yk=""></button><button type="button" id="routeBtn" class="mstub" data-route=""></button>
     
     </div>
     <div class="clist" id="clist"></div>
@@ -11392,6 +11411,115 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
     return SCRIPT.map(function (l) { return l.replace('{소속}', String(org || '').trim()).replace('{나}', String(me || '').trim() || '담당자').replace(/\s+/g, ' ').trim(); });
   }
   root.Dolbang = { tiles: tiles, cards: cards, script: script, bad: bad, HEAD: HEAD, NOTE: NOTE, CONSENT: CONSENT, HIRA: HIRA, CARDS: CARDS };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+// 🌙 저녁 상담 (2026-12-22 대표님: "콜센터가 6시까지라 보장 확인·청약서 발급·고지 확인을 그 시간에만 할 수 있다 — 6시 이후에도 할 수 있는 방법·기능을")
+// 하는 일: ① 이 고객 보장분석 자료로 뇌·심장 진단비가 '어디까지' 인지 그림으로 ② 고객 휴대폰으로 지금 받을 수 있는 서류 안내 글 ③ 고지 점검으로 잇기 ④ 다음 날 낮에 콜센터에 물을 것 자동 정리
+// 기기 밖으로 보내는 것 없음(복사만). 관리자(대표님) 기기에서만 열림(ui.js sheetDefs vis · 보장 탭 단추).
+// 지킬 것: · 좁은 담보를 '말기 보장'이라고 쓰지 않는다(범위가 좁은 것이지 말기만 되는 것이 아님) · '지급된다/안 된다'고 단정하지 않는다(분류표 기준 + 약관 확인)
+//          · 해지를 권하는 글을 넣지 않는다(보험업법 제97조 부당승환) · 보험사별 이용 시간은 공식 안내로 확인한 것만 적는다 · 자료에 없는 담보는 '없음'이 아니라 '자료에 안 보임'
+(function (root) {
+  // row = Bunseok.rowsOf 의 행 번호 · codes = 분류표 질병코드 · 넓은 것부터
+  var BODY = [
+    { id: 'brain', ic: '🧠', t: '뇌 진단비', L: [
+      { row: 26, t: '뇌혈관질환', codes: ['I60', 'I61', 'I62', 'I63', 'I64', 'I65', 'I66', 'I67', 'I68', 'I69'], r: 'I60~I69' },
+      { row: 27, t: '뇌졸중', codes: ['I60', 'I61', 'I62', 'I63', 'I65', 'I66'], r: 'I60~I63 · I65 · I66' },
+      { row: 28, t: '뇌출혈', codes: ['I60', 'I61', 'I62'], r: 'I60~I62' }],
+      D: [['I61', '뇌내출혈'], ['I63', '뇌경색'], ['I65', '뇌로 가는 목동맥 등의 협착'], ['I67', '기타 뇌혈관질환 (뇌동맥류 등)']] },
+    { id: 'heart', ic: '❤️', t: '심장 진단비', L: [
+      { row: 31, t: '허혈성심장질환', codes: ['I20', 'I21', 'I22', 'I23', 'I24', 'I25'], r: 'I20~I25' },
+      { row: 33, t: '급성심근경색', codes: ['I21', 'I22', 'I23'], r: 'I21~I23' }],
+      D: [['I20', '협심증'], ['I21', '급성 심근경색증'], ['I25', '만성 허혈성 심장질환']] }
+  ];
+  var SRC = '뇌 담보별 코드: KB금융 「뇌혈관질환 보험, 특약별 진단비 보장 범위」 · 뇌출혈 I60~I62 · 급성심근경색 I21~I23: KDB생명 건강보험 약관 분류표 · I20~I25 허혈성 심장질환: 국제질병분류(ICD-10)';
+  function han(n) { var m = Math.round((n || 0) / 1e4); if (!m) return ''; var e = Math.floor(m / 1e4), r = m % 1e4; return ((e ? e + '억 ' : '') + (r ? r.toLocaleString('ko-KR') + '만' : '')).trim() + '원'; }
+  function live(cv, today) { return ((cv && cv.contracts) || []).filter(function (c) { return !c.end || c.end >= today; }); }
+  // 행 번호 → 그 담보가 든 계약들 (지금 유지 중 · 정액만 — 보장 현황과 같은 기준)
+  function hits(cv, today, rowsOf) {
+    var o = {};
+    live(cv, today).forEach(function (c) { (c.riders || []).forEach(function (r) { if (r.type !== '정액' || !r.amount) return; rowsOf(r).forEach(function (k) { (o[k] = o[k] || []).push({ co: c.company, product: c.product, start: c.start, name: r.name, amount: r.amount }); }); }); });
+    return o;
+  }
+  function sum(l) { return (l || []).reduce(function (s, x) { return s + x.amount; }, 0); }
+  // 다음 날 낮에 콜센터에 물을 것 — 자료에서 비거나 좁은 것만 골라 만든다
+  function asks(cv, today, rowsOf) {
+    var H = hits(cv, today, rowsOf), cs = live(cv, today);
+    if (!cs.length) return [{ co: '가입하신 보험사', q: ['유지 중인 계약의 상품명 · 계약일 · 납입기간', '뇌 · 심장 진단비 특약의 정확한 이름과 약관 분류표의 질병코드 범위', '청약서 부본(알릴 의무 답변 포함)을 받는 방법'] }];
+    return cs.map(function (c) {
+      var q = [], mine = function (row) { return (H[row] || []).filter(function (x) { return x.co === c.company && x.product === c.product && x.start === c.start; }); };
+      BODY.forEach(function (b) { b.L.forEach(function (l) { mine(l.row).forEach(function (x) { q.push('「' + x.name + '」 약관 분류표에 들어가는 질병코드 (' + l.t + '이면 보통 ' + l.r + ')와 감액 · 면책 기간'); }); }); });
+      if (!(c.riders || []).length) q.push('가입한 특약 전체와 가입금액 (자료에 담보가 안 보임)');
+      q.push('청약서 부본(알릴 의무 답변 포함)을 메일 · 앱으로 받는 방법');
+      return { co: c.company, product: c.product, start: c.start, q: q.filter(function (x, i) { return q.indexOf(x) === i; }) };
+    });
+  }
+  function askText(A) {
+    return '[콜센터에 확인할 것]\n' + A.map(function (a) { return '\n■ ' + a.co + (a.product ? ' · ' + a.product : '') + (a.start ? ' (' + a.start + ' 가입)' : '') + '\n' + a.q.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n'); }).join('\n') + '\n\n※ 계약자 본인이 전화해야 확인됩니다.';
+  }
+  // 고객에게 보낼 글 — 저녁 상담 전에(또는 자리에서) 고객 본인이 받아 둘 서류
+  function docText(name) {
+    return (name ? name + ' 고객님, ' : '고객님, ') + '저녁 상담 때 정확히 봐 드리려고 미리 부탁드립니다.\n\n가입하신 보험사 앱이나 홈페이지에 로그인하셔서 아래 화면을 찾아 캡처하거나 파일로 받아 주세요.\n\n1. 보험증권 (보통 「증명서 발급」 · 「증권 재발행」 메뉴)\n2. 청약서 부본 (가입 때 병력 질문에 답하신 부분까지)\n3. 계약 상세의 특약 이름과 가입금액\n\n가입하신 보험이 어디 것인지 모르시면 「내보험찾아줌」에서 먼저 보실 수 있습니다.\n👉 https://cont.insure.or.kr\n\n메뉴가 안 보이면 낮에 보험사 고객센터에 "증권과 청약서 부본을 메일이나 앱으로 보내 주세요"라고 하시면 됩니다. 비밀번호나 인증번호는 저에게 보내지 마세요.';
+  }
+  var DOC = [
+    { t: '내보험찾아줌', w: '어느 보험사에 무엇을 들었는지', u: 'https://cont.insure.or.kr', n: '24시간 이용(금융위원회 안내) · 가입 내역만 나오고 특약 내용은 보험사에서 확인' },
+    { t: '내보험다보여', w: '보장 내역(담보 · 금액)', u: 'https://www.credit4u.or.kr', n: '한국신용정보원 · 이용 시간과 빠지는 계약은 확인 필요' },
+    { t: '삼성화재 청약서류 확인', w: '청약서 부본 · 증권 · 약관', u: 'https://www.samsungfire.com/vh/page/VH.HPCN0100.do', n: '생년월일을 넣고 여는 화면 · 예전 계약도 되는지, 몇 시까지인지는 확인 필요' }
+  ];
+  function ui(X) {
+    var esc = X.esc, pick = {}, tab = 'cov', who = null;
+    function today() { return X.today(); }
+    function covHtml(cv) {
+      var H = cv ? hits(cv, today(), X.rowsOf) : {};
+      return (cv ? '<p class="note">보장분석 자료' + (cv.asOf ? ' ' + esc(cv.asOf) + ' 기준' : '') + ' · 지금 유지 중인 계약만</p>' : '<p class="note">보장분석 자료가 없어 담보별 범위만 보여 드립니다. 보장분석이 든 고객 화면 → 보장 → 🌙 저녁 상담으로 열면 그 고객의 가입 금액이 같이 나옵니다.</p>') +
+        BODY.map(function (b) {
+          var sel = pick[b.id];
+          return '<section class="evb"><h5>' + b.ic + ' ' + b.t + '</h5><div class="evd">' + b.D.map(function (d) { return '<button type="button" data-evd="' + b.id + ':' + d[0] + '" aria-pressed="' + (sel === d[0]) + '">' + esc(d[1]) + ' <small>' + d[0] + '</small></button>'; }).join('') + '</div>' +
+            b.L.map(function (l, i) {
+              var h = H[l.row] || [], inn = sel ? l.codes.indexOf(sel) >= 0 : null;
+              return '<div class="evl w' + i + (sel ? (inn ? ' in' : ' out') : '') + '"><div><b>' + l.t + '</b><small>' + l.r + '</small></div><div class="evr">' + (cv ? (h.length ? '<b>' + han(sum(h)) + '</b><small>' + esc(h.map(function (x) { return x.co; }).filter(function (x, k, a) { return a.indexOf(x) === k; }).join(' · ')) + '</small>' : '<small>자료에 안 보임</small>') : '') + (sel ? '<em>' + (inn ? '범위 안' : '범위 밖') + '</em>' : '') + '</div></div>';
+            }).join('') + '</section>';
+        }).join('') +
+        '<p class="note">위 진단명을 누르면 어느 담보의 분류표에 들어가는지 보입니다. 실제 지급은 가입한 상품의 약관 · 진단 확정 기준 · 감액 기간에 따라 다릅니다.</p><details class="evs"><summary>근거</summary><p class="note">' + esc(SRC) + '</p></details>';
+    }
+    function docHtml(c) {
+      return '<p class="note">조회와 로그인은 <b>고객 본인 휴대폰</b>에서 합니다.</p>' + DOC.map(function (d) { return '<div class="evdoc"><div><b>' + esc(d.t) + '</b><span>' + esc(d.w) + '</span><small>' + esc(d.n) + '</small></div><button class="btn" type="button" data-evu="' + esc(d.u) + '">열기 ↗</button></div>'; }).join('') +
+        '<p class="note">다른 보험사는 그 회사 앱의 「증명서 발급」 · 「증권 재발행」에서 찾습니다. 청약서 부본까지 나오는지는 회사마다 달라 확인이 필요합니다.</p>' +
+        '<textarea id="evDocT" rows="9" readonly>' + esc(docText(c && c.name)) + '</textarea><div class="mrow"><button class="go" type="button" data-evc="evDocT">📋 고객에게 보낼 글 복사</button></div>' +
+        '<h5>🔎 받은 청약서로 고지 확인</h5><p class="note">청약서 · 증권 캡처를 넣으면 가입한 날 이전 병원 기록과 견줘 봅니다. 콜센터 없이 됩니다.</p>' + (c ? '<div class="mrow"><button class="btn lg" type="button" data-evg="">🔎 가입 계약 고지 점검 열기</button></div>' : '<p class="note"><b>고객 화면 → 고지항목 → 🔎 가입 계약 고지 점검</b></p>');
+    }
+    function askHtml(cv) {
+      return '<p class="note">저녁에 확인하지 못한 것만 모았습니다. 고객이 다음 날 낮에 전화할 때 그대로 읽으시면 됩니다.</p><textarea id="evAskT" rows="14" readonly>' + esc(askText(asks(cv, today(), X.rowsOf))) + '</textarea><div class="mrow"><button class="go" type="button" data-evc="evAskT">📋 질문 복사</button></div>' +
+        '<p class="note">⚠ 기존 계약은 확인이 끝나기 전에 해지하지 않도록 안내하세요. 새 계약 전후 6개월 안에 기존 계약이 없어지면 비교 안내가 없을 때 부당승환으로 볼 수 있습니다(보험업법 제97조).</p>';
+    }
+    function draw() {
+      var c = who, cv = c ? X.cov() : null, box = X.$('evBody'); if (!box) return;
+      box.innerHTML = tab === 'cov' ? covHtml(cv) : tab === 'doc' ? docHtml(c) : askHtml(cv);
+      X.$('dlgBox').querySelectorAll('[data-evt]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.evt === tab)); });
+    }
+    // 메뉴에서 열면 고객 없이 — 직전에 본 다른 고객 자료가 지금 앞에 있는 고객에게 보이지 않게
+    function open(mine) {
+      var c = who = mine ? X.cur() : null; tab = 'cov'; pick = {};
+      X.openDlg('<h4>🌙 저녁 상담' + (c ? ' · ' + esc(c.name) : '') + '</h4><div class="evt" role="tablist"><button type="button" role="tab" data-evt="cov">보장 범위</button><button type="button" role="tab" data-evt="doc">서류 · 고지</button><button type="button" role="tab" data-evt="ask">내일 물을 것</button></div><div id="evBody"></div><div class="mrow"><button class="btn lg" type="button" id="evX">닫기</button></div>', 'evbox');
+      X.$('evX').onclick = X.closeDlg; draw();
+    }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var g = e.target.closest('[data-eve]'); if (g) { if (X.admin()) open(g.dataset.eve === 'cust'); return; }
+      if (!X.$('evBody')) return;
+      var t = e.target.closest('[data-evt]'); if (t) { tab = t.dataset.evt; draw(); return; }
+      var d = e.target.closest('[data-evd]'); if (d) { var p = d.dataset.evd.split(':'); pick[p[0]] = pick[p[0]] === p[1] ? '' : p[1]; draw(); return; }
+      if (e.target.closest('[data-evg]')) {
+        X.closeDlg(); var tb = document.querySelector('#main .ptab[data-ptab="prod"]'); if (tb) tb.click();
+        setTimeout(function () { var g2 = document.querySelector('#main .gckb'); if (g2) g2.click(); else X.toast('병력 자료를 먼저 넣어야 고지 점검을 할 수 있습니다'); }, 250); return;
+      }
+      var u = e.target.closest('[data-evu]'); if (u) { X.openExt(u.dataset.evu); return; }
+      var k = e.target.closest('[data-evc]'); if (k) { var el = X.$(k.dataset.evc); (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.reject()).then(function () { X.toast('복사했습니다'); }).catch(function () { el.focus(); el.select(); X.toast('글을 선택해 두었습니다 · 길게 눌러 복사하세요'); }); }
+    });
+    return { open: open };
+  }
+  root.Evening = { ui: ui, hits: hits, asks: asks, askText: askText, docText: docText, BODY: BODY };
 })(typeof window !== 'undefined' ? window : this);
 
 </script>
@@ -20780,7 +20908,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   // 메뉴·환경설정 항목 목록 — ☰ 메뉴 · ⚙ 환경설정 · PC 왼쪽 메뉴 · 🔍 통합 검색이 모두 이 목록 하나를 씀 (2026-11-17 · 목록을 두 군데 두면 한쪽만 고쳐져서)
   function sheetDefs(){
     var MENU = [
-      ['💼 영업', [['#impBtn', '📥', '가져오기 · 파일 넣기', '보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣기'], ['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#doorBtn', '🚪', '돌방 모드', '개척 현장: 내 소개 · 시각자료 · 무료 조회 QR · 연락처 (대표님 기기만)'],['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
+      ['💼 영업', [['#impBtn', '📥', '가져오기 · 파일 넣기', '보유계약 엑셀 · 출금방 · 병력 PDF · 보장분석 · 알마인드 — 종류를 알아보고 넣기'], ['#briefBtn', '📋', '오늘 브리핑', '미처리 할 일 · 해결 표시 · 텔레그램'], ['#polBtn', '📑', '계약 · 실효 · 증권 전달', '보유계약 엑셀 넣기 · 실효 위험 · 수납'], ['#dvBtn', '📮', '증권 전달 관리', '출금방 · 보유계약의 내 계약을 고객별로 · 전달한 날 · 방법 · 약속'], ['#helpBtn', '🎁', '고객 도움 서비스', '숨은 보험금 · 카드포인트 · 환급금 찾아 드리기 · 약관 확인'], ['#doorBtn', '🚪', '돌방 모드', '개척 현장: 내 소개 · 시각자료 · 무료 조회 QR · 연락처 (대표님 기기만)'], ['#eveBtn', '🌙', '저녁 상담', '콜센터 끝난 뒤: 보장 범위 · 서류 받기 · 내일 물을 것 (대표님 기기만)'], ['#routeBtn', '🚗', '상담 동선 · 이동 시간', '싯플랜 고객 지역끼리 차로 몇 분 · 카카오맵 길찾기'], ['#cardBtn', '🪪', '내 명함', '사진 · 이름 · 번호 → 문자에 명함 붙여 보내기'],['#bulkMemoBtn', '📝', '상담 메모 한꺼번에', '이름 + 할 일 여러 줄 → 고객별 반영'], ['#wcBtn', '🗓', '주마감', '싯플랜·신규 고객·계약으로 자동 작성 → 카톡'], ['#wkMenu', '📊', '이번 주 실적', '통화·만남·계약 숫자 → 팀장님께 카톡'], ['#callBtn', '☎️', '액션콜', '통화 연습']]],
       ['📚 상품 · 자료', [['#propMenu', '📄', '가입제안서 사진 기록', '사진 여러 장 → 고객별 설계 진행 자동 기록'], ['#coDirBtn', '📇', '보험사 연락처', '지점장·매니저·인콜·청구·모니터링'], ['#ykBtn', '📄', '약관 찾기', '보험사 · 상품명 → 그 회사 공시실 · 약관 PDF (대표님 기기만)'], ['#piBtn', '🔎', '상품 정보', '담보별 보험사 비교 · 원수사 문자 넣기 · 출처 표시'], ['#fxCalcBtn', '💼', '상담 화면', '같은 돈 비교 · 달러 저축전환 · 원화고정 · 원화 종신 · 연금 · 적금'], ['#mdBtn', '⭐', 'MD’s PICK', '추천 상품 노트'], ['#mdbBtn', '📚', 'MD 백과', '담보별 한도·보험료 비교']]],
       ['🌱 성장 · 소통', [['#mateBtn', '👥', '팀원', mtMenuDesc()], ['#gchip', '🏆', '내 성장', '레벨 · 퀘스트 · 배지'], ['#bugMenu', '🐞', '오류·건의', '오류·불편·아이디어 한 줄 → AI가 고침 (사진 안 보냄)'], /* 2026-11-16: '💡 건의사항'은 같은 화면을 열어 하나로 합침 */ ['#arcBtn', '🏙️', '아케이드 화면', 'AOB9 타워']]]
     ];
@@ -20793,7 +20921,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (IS_MOBILE) SET[1][1] = SET[1][1].filter(function(x){ return x[0] !== '#keysBtn'; });
     if (IS_DESKTOP) { MENU[0][1] = MENU[0][1].filter(function(x){ return x[0] !== '#callBtn'; }); SET[1][1] = SET[1][1].map(function(x){ return x[0] === '#apkBtn' ? ['#apkBtn', '📱', '휴대폰 앱 설치', 'QR로 팀원 휴대폰에 설치'] : x; }); SET[0][1] = SET[0][1].map(function(x){ return x[0] === '#connBtn' ? ['#connBtn', '🔗', '연결 · 설정', '구글·알림·AI·지도 키'] : x; }); }
     var AD = ROLE.admin ? [['#admBtn', '🛡️', '사용자 관리', 'OTP 발급 · 요청 · 정지'], ['#annBtn', '📣', '전체 공지', 'OTP 있는 팀원 모두에게 앱을 열 때 한 번 띄우기'],['#cuBtn', '📞', '액션콜 사용 현황', '팀원별 오늘 · 이번 달 통화 시간 · 한도'], ['#teamSetBtn', '🏆', '팀 서버', '팀원 공유 기능 연결'], ['[data-nx="setup"]', '🏢', 'NHC 본사 연결', '보장분석 · 숫자 보고']] : [];
-    var vis = function(x){ if (x[0] === '#wkMenu') return !!S.list.length; if (x[0] === '#doorBtn' || x[0] === '#ykBtn') return !!ROLE.admin;   /* 🚪 돌방 모드 · 📄 약관 찾기: 2026-12-07 대표님 "아직 내 화면에만" */ if (x[0] === '#bioBtn') return !!(BIO && BIO.st);   /* 이 기능이 든 앱(시험판)에서만 보임 — 예전 앱 팀원에게는 안 보임 */ if (x[0] === '#propMenu') return ocrOn();   /* 사진 읽기는 휴대폰 앱에서만 됨 */ if (x[0] === '#bugMenu' || x[0] === '#treeMenu') return true; var el = document.querySelector(x[0]); if (!el) return false; if (x[0] === '#gchip' || x[0] === '.scm') return true; return !el.hidden; };
+    var vis = function(x){ if (x[0] === '#wkMenu') return !!S.list.length; if (x[0] === '#doorBtn' || x[0] === '#ykBtn' || x[0] === '#eveBtn') return !!ROLE.admin;   /* 🚪 돌방 모드 · 📄 약관 찾기: 2026-12-07 대표님 "아직 내 화면에만" */ if (x[0] === '#bioBtn') return !!(BIO && BIO.st);   /* 이 기능이 든 앱(시험판)에서만 보임 — 예전 앱 팀원에게는 안 보임 */ if (x[0] === '#propMenu') return ocrOn();   /* 사진 읽기는 휴대폰 앱에서만 됨 */ if (x[0] === '#bugMenu' || x[0] === '#treeMenu') return true; var el = document.querySelector(x[0]); if (!el) return false; if (x[0] === '#gchip' || x[0] === '.scm') return true; return !el.hidden; };
     return { MENU: MENU, SET: SET, AD: AD, vis: vis };
   }
   function openSheet(kind, into){
@@ -20819,7 +20947,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('dlgBox').querySelectorAll('[data-fav]').forEach(function(b){ b.onclick = function(){ FIND.go(fav[+b.dataset.fav]); }; });
   }
   // 🔍 통합 검색 (finder.js · 2026-11-17 대표님 요청): 모든 메뉴·환경설정·고객 추가/보기 항목 + 고객 이름을 한 칸에서. 기기 안에서만 찾음
-  var FIND_KW = { '#ykBtn': '약관 약관찾기 약관 보기 약관 검색 공시실 상품 약관 PDF 보험 큐레이터 큐레이터 상품요약서 사업방법서 기존 계약 가입 상품', '#doorBtn': '돌방 돌격 방문 개척 현장 영업 소개 시각자료 용종 고지 위반 해지 환급금 QR 무료 조회 대본', '#impBtn':'가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
+  var FIND_KW = { '#eveBtn': '저녁 야간 밤 6시 콜센터 마감 보장 범위 뇌혈관 뇌졸중 뇌출혈 허혈성 급성심근경색 청약서 부본 증권 고지', '#ykBtn': '약관 약관찾기 약관 보기 약관 검색 공시실 상품 약관 PDF 보험 큐레이터 큐레이터 상품요약서 사업방법서 기존 계약 가입 상품', '#doorBtn': '돌방 돌격 방문 개척 현장 영업 소개 시각자료 용종 고지 위반 해지 환급금 QR 무료 조회 대본', '#impBtn':'가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
     '#connBtn': '구글 드라이브 동기화 위치 마이크 알림 AI 키 지도 권한 캘린더 통화 자동 정리 녹음 연결', '.sfoot [data-act="ntSet"]': '알림 푸시 생일 갱신 소식', '[data-sync="signout"]': '로그아웃 계정 로그인 구글', '#themeBtn': '다크 라이트 어두운 밝은 테마 화면 색 모드 블랙 화이트 검정 검은 흰색 하얀 까만 가시성 눈부심 야간', '#fullBtn': '전체 화면 풀스크린 태스크바 내비게이션 뒤로가기 홈 단추 숨기기 폴드 게임', '#keysBtn': '키보드 단축키', '#apkBtn': '앱 설치 업데이트 버전 APK 안드로이드 휴대폰', '#bkOut': '백업 저장 내보내기 파일', '#bkIn': '복원 불러오기 백업 파일', '#sample': '예시 샘플 데모 가상', '#lockBtn': '잠금 비밀번호 잠그기', '#privBtn': '개인정보 동의 통계 약관 방침',
     '#admBtn': 'OTP 입장 코드 사용자 발급 정지 관리자', '#annBtn': '공지 공지사항 알림 전체 팀원 모두 안내 방송', '#bioBtn': '지문 얼굴 생체 인증 페이스 아이디 바이오 잠금 해제 비밀번호 없이', '#pnBtn': '패치노트 업데이트 새 기능 새로운 기능 변경 사항 추가 기능 뭐가 바뀌었','#cuBtn': '액션콜 사용 현황 통계 팀원 누가 몇 분 통화 시간 요금 한도 회사 연결 AI 전화', '#teamSetBtn': '팀 서버 앱스 스크립트 코드 업데이트', '[data-nx="setup"]': 'NHC 본사 보장분석부서 연결',
     'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사 회사DB 연동 동기화 북마크 휴대폰 폰', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
@@ -20855,6 +20983,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       if (ps && ps.gone2) a.push({ ic: '⛔', t: '실효 의심', n: ps.gone2 + '건', cls: 'r', run: function(){ POL.show({ f: 'lgone' }); } });
       return a; } });
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-find]'); if (t && !$('shell').hidden) FIND.open(); });
+  // 🌙 저녁 상담 (evening.js · 2026-12-22 대표님) — 관리자 기기에서만. 여는 길: ☰ 메뉴 → 영업 · 고객 화면 보장 탭 · 🔍 검색
+  if (window.Evening) Evening.ui({ $: $, esc: esc, openDlg: openDlg, closeDlg: closeDlg, toast: toast, openExt: openExt, today: todayStr, admin: function(){ return !!ROLE.admin; }, cur: function(){ return S.cur; }, cov: function(){ return S.data && S.data.coverage; }, rowsOf: function(r){ return window.Bunseok ? Bunseok.rowsOf(r) : []; } });
   function sheetGo(px){ try { FIND.used('px:' + px); } catch(e){} var el = document.querySelector(px); if (px === '#wkMenu') { showWeek(0); return; } if (px === '#bugMenu') { bugReport(); return; } if (px === '#treeMenu') { showTree(); return; } if (el) { if (el.hidden && el.id === 'gchip') { showGame && showGame(); return; } el.click(); } }
   // PC: 왼쪽 메뉴 칸(넓은 화면)에 메뉴를 늘 펼쳐 두기 + 창이 화면(작업 표시줄)보다 길어 아래가 가려지면 보이는 높이만 쓰기
   (function(){
@@ -22219,7 +22349,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var kpi = [['암 진단', [['일반암', rv(12) + rv(13), 1], ['유사암', rv(14)]]], ['뇌 진단', [['뇌혈관', rv(26), 1], ['뇌졸중', rv(27), 1], ['뇌출혈', rv(28), 1]]], ['심장 진단', [['허혈성', rv(31), 1], ['급성심근경색', rv(33), 1], ['부정맥 등', rv(32)]]], ['사망', [['질병사망', rv(49) + rv(50), 1], ['상해사망', rv(51), 1]]]];
     h += '<section class="cvhero"><div><span class="eyebrow">보유 계약 · ' + esc((cv.kinds || []).map(function(k){ return k === 'kb' ? 'KB 보장분석' : k === 'capture' ? '앱 캡처' : '메리츠 M보장분석'; }).join(' + ')) + (cv.asOf ? ' · ' + dot(cv.asOf) + ' 기준' : '') + '</span><b class="kh-num">' + cs.length + '<small>건</small></b><span class="kh-sub">월 보험료 합계 <b>' + won(prem) + '</b> · 실손 ' + (plan.length ? plan.map(function(p){ return '<i class="gen">' + p.gen + '세대</i> ' + esc(p.company); }).join(', ') : '없음') + '</span></div>' +
       '<div class="cvk">' + kpi.map(function(k){ return '<div><small>' + k[0] + '</small>' + k[1].filter(function(x){ return x[1] || x[2]; }).map(function(x){ return '<p class="cvkl"><span>' + x[0] + '</span><b>' + (x[1] ? man(x[1]) : '없음') + '</b></p>'; }).join('') + '</div>'; }).join('') + '</div>' +
-      '<div class="kh-act">' + (ocrOn() ? '<button class="btn lg ghost" type="button" data-act="capUpd">📷 앱 캡처로 특약 업데이트</button>' : '') + '<button class="btn lg ghost" type="button" data-act="files">' + IC.clip + '보장분석 다시 넣기</button><button class="btn lg ghost" type="button" data-ptab="claim">' + IC.won + '청구할 만한 건 보기</button><button class="btn lg ghost" type="button" data-act="bsx">📊 보장분석표 ' + ((S.data.proposals || []).length ? '(전)·(후)' : '(전)') + ' 엑셀</button></div></section>' + propCard() + renderPathRevs();
+      '<div class="kh-act">' + (ROLE.admin ? '<button class="btn lg ghost" type="button" data-eve="cust">🌙 저녁 상담</button>' : '') + (ocrOn() ? '<button class="btn lg ghost" type="button" data-act="capUpd">📷 앱 캡처로 특약 업데이트</button>' : '') + '<button class="btn lg ghost" type="button" data-act="files">' + IC.clip + '보장분석 다시 넣기</button><button class="btn lg ghost" type="button" data-ptab="claim">' + IC.won + '청구할 만한 건 보기</button><button class="btn lg ghost" type="button" data-act="bsx">📊 보장분석표 ' + ((S.data.proposals || []).length ? '(전)·(후)' : '(전)') + ' 엑셀</button></div></section>' + propCard() + renderPathRevs();
     if (ROLE.admin) h += nhcPane();
     h += '<div class="cvlist">' + cs.map(function(c, i){
       var g = c.silson ? Cv.silsonGen(c.start) : 0, live = !c.end || c.end >= todayStr();
@@ -24802,6 +24932,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="44f9c9774688";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="91e866bddc63";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
