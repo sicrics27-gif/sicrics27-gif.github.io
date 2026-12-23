@@ -11928,6 +11928,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 93, d: '2026-12-23', ic: '📅', t: '결과 정리 복사에 입원 기간 · 수술 날짜', s: "결과 정리 복사의 입원·수술 줄 아래에 '입원 2025.01.22~2025.01.25 (4일)' · '수술 2025.01.22 충수절제술'처럼 입원은 기간, 수술은 날짜와 이름을 한 줄씩 적습니다(재료·기구 이름은 빼고).", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
     { id: 92, d: '2026-12-23', ic: '🔠', t: '진료이력·고지 표 글자 크게 · 간편 결과 정리 순서', s: "진료이력·고지항목 표의 글자를 키우고 굵게 했습니다. 간편 결과 정리 복사는 3개월 이내 병원 → 5년 이내 입원·수술 → 5년 이내 중대질환 순서이고, 중대질환은 있는 병만 적습니다(고혈압·당뇨 2형도 이 칸에).", w: '고객 화면 → 진료이력 · 고지항목 → [📋 결과 정리 복사]' },
     { id: 91, d: '2026-12-23', ic: '👥', t: '같은 고객 두 줄 → 자동으로 한 명', s: "이름이 같은데 한쪽 생년월일이 서류 날짜로 잘못 읽힌 고객(예: '0세 · 올해 날짜 생')은 이제 믿을 만한 생년월일 쪽으로 합쳐집니다. 이름·생년월일이 같은 두 줄은 병원 자료가 양쪽에 다 있어도 '동일인 확인'으로 남기지 않고 한 명으로 합칩니다 — 병원 자료는 버리지 않고 같은 줄은 한 번만 남겨 합칩니다. 번호와 생년월일이 둘 다 다르면 다른 사람으로 보고 그대로 둡니다. 서류 속 날짜를 주민번호로 잘못 읽던 것도 고쳤습니다.", w: '앱을 열면 자동' },
     { id: 90, d: '2026-12-23', ic: '📋', t: '결과 정리 복사: 줄 나눔 · 고객 답 넣기 · 간편에 안 묻는 것 빼기', s: "결과 정리 복사가 카톡에서 옆으로 길게 이어지지 않게 한 병을 여러 줄(병명 / 기간 → 일수 → 고지 사유)로 나눠 적습니다. 3개월 탭의 '진단명 없는 방문'·'약만 늘어난 진료'에 고객에게 들은 진단명과 추가검사·수술·입원 권유 있음/없음을 적으면 결과 정리 복사에 '(고객 답)'으로 들어갑니다. 진단명 없는 방문은 병원 이름을 같이 적고, 같은 약을 '확인 필요'에 또 적지 않습니다. 간편은 고혈압·당뇨를 '고혈압 / 당뇨 2형'처럼 한 칸에만 적고, 간편 질문에 없는 30일 이상 투약 · 7일 합산은 카드·간단 고지양식·자료 점검에서 뺐습니다(재가보험의 2년 7일·30일은 그대로).", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → 3개월 탭 · [📋 결과 정리 복사]' },
@@ -22638,6 +22639,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function sumRange(a, b){ return sumD(a) + (b && b !== a ? '~' + sumD(b) : ''); }
   function sumNm(code, name){ return (code ? code + ' ' : '') + String(name || '').replace(/ \(.*\)$/, ''); }
   function sumOps(c){ var su = {}; (c.surg || []).forEach(function(s){ var k = s.hosp + '|' + s.date; if (!su[k]) su[k] = String(s.item || '').replace(/[\[(].*$/, '').replace(/\s+/g, ' ').trim(); }); return Object.keys(su).map(function(k){ return su[k]; }); }
+  // 2026-12-23 대표님(매니저 "입원 / 수술 날짜가 없어요"): 입원은 기간(들어간 날~나온 날), 수술은 날짜 · 이름을 한 줄씩
+  //   수술 이름은 짧게 — 재료·기구 줄('…에 사용한 …', 절삭기류 등)은 이름으로 쓰지 않는다
+  function opNm(t){ t = String(t || '').replace(/[\[(].*$/, '').replace(/\s+/g, ' ').trim(); if (/사용한|재료|기류|치료재료|BURR|SAW/i.test(t)) return ''; return t.length > 18 ? t.slice(0, 18) + '…' : t; }
+  function sumDates(c, from){
+    var L = [], seen = {};
+    (c.visits || []).filter(function(v){ return v.inp && (v.end || v.date) >= (from || ''); }).sort(function(a, b){ return a.date < b.date ? -1 : 1; }).forEach(function(v){
+      if (seen[v.date]) return; seen[v.date] = 1;
+      var e = v.end && v.end !== v.date ? v.end : (+v.days > 1 ? addDay(v.date, +v.days - 1) : '');
+      L.push('입원 ' + sumD(v.date) + (e ? '~' + sumD(e) : '') + ' (' + (+v.days || 1) + '일)');
+    });
+    var ops = {};
+    (c.surg || []).filter(function(s){ return s.date >= (from || ''); }).forEach(function(s){ var n = opNm(s.item); if (!ops[s.date]) ops[s.date] = []; if (n && ops[s.date].indexOf(n) < 0) ops[s.date].push(n); });
+    Object.keys(ops).sort().forEach(function(d){ L.push('수술 ' + sumD(d) + (ops[d].length ? ' ' + ops[d].slice(0, 2).join(', ') : '')); });
+    return L;
+  }
   function sumHow(c){
     var t = [], ops = sumOps(c);
     if (c.outDays) t.push('통원 ' + c.outDays + '일');
@@ -22662,7 +22678,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     var labs = []; items.forEach(function(d){ var l = discLabel(d, R); if (labs.indexOf(l) < 0) labs.push(l); });
     var nm = c.masked || !c.code ? '(진단명 확인 필요)' : sumNm(nodot(c.code), c.name);
     // 2026-12-23 대표님: 카톡에서 옆으로 길게 이어지지 않게 — 1줄 병명 / 기간 · 2줄 통원·입원·수술 · 3줄 고지 사유
-    var L = [(c._new ? '🆕 ' : '') + nm + ' / ' + sumRange(c.first, c.last), sumHow(c)];
+    var L = [(c._new ? '🆕 ' : '') + nm + ' / ' + sumRange(c.first, c.last), sumHow(c).replace(/(^| · )수술 (\d+)회\(.*\)$/, '$1수술 $2회')].concat(sumDates(c));
     if (labs.length) L.push('→ ' + (lv === 'c' ? '확인: ' : '고지: ') + labs.join(', '));
     if (lv === 'c') items.filter(function(d){ return d.lv === 'c'; }).forEach(function(d){ L.push('  ※ ' + d.t); });
     return L.join('\n');
@@ -22685,7 +22701,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       (c.visits || []).forEach(function(v){ if (v.inp && (v.end || v.date) >= from && !inD.some(function(x){ return x === v.date; })) { inp += +v.days || 1; inD.push(v.date); } });
       (c.surg || []).forEach(function(s){ if (s.date >= from) ops[s.date] = 1; });
       var od = Object.keys(ops).sort();
-      return { inp: inp, inD: inD.sort(), ops: od, txt: [inp ? '입원 ' + inp + '일(' + inD.map(sumD).join(', ') + ')' : '', od.length ? '수술 ' + od.length + '회(' + od.map(sumD).join(', ') + ')' : ''].filter(Boolean).join(' · ') };
+      // 2026-12-23: 입원은 기간 · 수술은 날짜 · 이름을 한 줄씩 (sumDates)
+      var head = [inp ? '입원 ' + inp + '일' : '', od.length ? '수술 ' + od.length + '회' : ''].filter(Boolean).join(' · ');
+      return { inp: inp, inD: inD.sort(), ops: od, txt: head ? [head].concat(sumDates(c, from)).join('\n') : '' };
     };
     var hasY = function(c, k){ return c.disc.some(function(d){ return d.lv === 'y' && d.k === k; }); };
     out.push('성명 ' + (meta.name || ''));
@@ -25188,6 +25206,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="e8a9088f5ce8";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="94aeec31ff54";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
