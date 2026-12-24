@@ -4258,6 +4258,32 @@ body{font-weight:500}
 .chone i{font-style:normal;font-size:20px}
 .chone small{font-size:13px;color:var(--ink2);font-weight:600}
 .chc{width:60px;height:56px}
+/* 2026-12-24 대표님: 진행 = 한 줄 · 고객 화면 탭 = 옆으로 안 밀어도 다 보이게 · 진료이력 코드별 거르기 */
+.flow1{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.flow1>summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;font-size:15px;flex-wrap:wrap}
+.flow1>summary::-webkit-details-marker{display:none}
+.flow1>summary::after{content:'▾';margin-left:auto;color:var(--mute);font-size:13px}
+.flow1[open]>summary::after{content:'▴'}
+.flow1>summary small{font-weight:800;color:var(--mute)}
+.flow1>summary b{font-weight:800;color:var(--ink)}
+.flow1 .fbn{font-size:13.5px;color:var(--ink2);font-weight:700}
+.flow1 .fbg{display:inline-block;width:70px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.flow1 .fbg i{display:block;height:100%;background:#1FA971;border-radius:4px}
+.flow1 .fbx{font-size:13.5px;font-weight:700;color:var(--accent,#4F7DFF)}
+.flow1 .fbx.w{color:#b88a00}.flow1 .fbx.ok{color:#1FA971}
+:root[data-theme="dark"] .flow1 .fbx.w{color:#F2C230}
+.flow1 .flowbar{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.flow1:has(+ #ptabAt){margin-bottom:0}
+.ptabs{flex-wrap:wrap}
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
+  .ptabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));overflow:visible;gap:4px;padding:6px 0}
+  .ptab{flex:none;min-width:0;height:auto;min-height:40px;padding:4px 4px;justify-content:center;white-space:normal;line-height:1.15;text-align:center;font-size:13.5px}
+  .ptab>svg{display:none}
+  .ptab .cnt{margin-left:3px}
+}
+.hfc2{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
+.hfc2 .hfc.c-major{border-color:#d33}
+.hfc2 .hfc.c-major.on{background:#d33;color:#fff}
 
 </style>
 </head>
@@ -11954,6 +11980,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 97, d: '2026-12-24', ic: '🧭', t: '고객 화면 간단하게 · 진료이력 코드별 보기', s: "맨 위 진행 7단계를 한 줄(어디까지 · 몇 단계 · 다음 할 것)로 줄였습니다(누르면 펼쳐짐). 고객 화면 탭은 휴대폰에서도 옆으로 밀지 않고 두 줄로 다 보입니다. 진료이력에 코드별 거르기(🚨 중대질병 · 고혈압 · 당뇨 · 고지혈증 · C 암 · D · I · E · F · G · J · K · M · N · S·T 상해 · H · R)를 더했습니다.", w: '고객 화면 맨 위 · 진료이력 탭 거르기 줄 아래' },
     { id: 96, d: '2026-12-24', ic: '📋', t: '결과 정리 복사: 입원 칸에 질병코드 · 약국 상병에 날짜', s: "'입원 · 수술' 칸에도 늘 질병코드 · 병명 줄을 먼저 적고, 중대질환 칸의 약국 조제 상병에도 조제 날짜와 횟수를 적습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
     { id: 95, d: '2026-12-24', ic: '📋', t: '결과 정리 복사: 입원은 입원·수술 칸에 · 정신과 약(3개월)', s: "간편 결과 정리에서 3개월 병원의 예전 입원·수술은 아래 '입원 · 수술' 칸에 날짜와 함께 적습니다. 3개월 안에 정신과 약 처방이 있으면 종류(수면·안정제, 우울·불안 등)만 3개월 칸에 적습니다(약 이름·병원 이름 없음). 신장 코드는 코드 뜻 그대로(N19 = 신부전(상세불명)) 적습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
     { id: 94, d: '2026-12-24', ic: '🔠', t: '앱 전체 글자 굵게·크게 · 영업 채널 칸 간단히', s: "작은 글자를 모두 한 단계 키우고 굵게, 흐린 회색 글자는 진하게 바꿨습니다. 고객 화면 진행 탭의 영업 채널은 이미 고른 채널 하나만 보이고, 바꾸려면 그 단추(바꾸기 ▾)를 누르면 전체가 펼쳐집니다.", w: '고객 화면 → 진행 탭 → 영업 채널' },
@@ -16611,7 +16638,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       (F.PI ? qItem('flow:proc', '📋 프로세스 체크하러 가기', false, '고객 화면') : '') + qItem('flow:open', IC.user + '고객 화면 열기');
   }
   // 고객 화면 맨 위: 같은 진행 현황을 글자로 한 줄
-  function flowBar(c){ var F = flowOf(c); return '<div class="flowbar" data-flowbar title="이미 있는 기록으로 자동 표시됩니다"><small>진행</small>' + FLOW.map(function(f, i){ var ok = F.on[f[0]]; return '<span class="' + (ok ? 'on' : '') + (f[0] === 'dv' && F.need ? ' w' : '') + '" title="' + esc(F.why[f[0]] || '') + '"><i>' + (ok ? '✓' : i + 1) + '</i>' + (f[0] === 'dv' ? (F.need ? '증권 미전달' + (F.cnt > 1 ? ' ' + F.cnt : '') : '증권 전달') : f[0] === 'cv' ? '보장분석' : f[1]) + '</span>'; }).join('<em>›</em>') + '</div>'; }
+  // 2026-12-24 대표님: "연락·상담·병력·보장분석·제안·계약·증권 전달은 칸 한 개로 어디까지 됐는지만" → 한 줄(어디까지 · N/7 · 막대 · 다음 할 것), 누르면 예전 7단계 줄이 펼쳐짐
+  function flowBar(c){
+    var F = flowOf(c), n = 0, last = -1, nx = null;
+    var nm = function(f){ return f[0] === 'dv' ? (F.need ? '증권 미전달' + (F.cnt > 1 ? ' ' + F.cnt : '') : '증권 전달') : f[0] === 'cv' ? '보장분석' : f[1]; };
+    FLOW.forEach(function(f, i){ if (F.on[f[0]]) { n++; last = i; } });
+    FLOW.forEach(function(f, i){ if (!nx && i > last && !F.on[f[0]]) nx = f; });   // 다음 = 지나온 마지막 단계 뒤의 첫 단계(앞에 빈 단계가 있어도)
+    var full = '<div class="flowbar">' + FLOW.map(function(f, i){ var ok = F.on[f[0]]; return '<span class="' + (ok ? 'on' : '') + (f[0] === 'dv' && F.need ? ' w' : '') + '" title="' + esc(F.why[f[0]] || '') + '"><i>' + (ok ? '✓' : i + 1) + '</i>' + nm(f) + '</span>'; }).join('<em>›</em>') + '</div>';
+    var nxt = nx ? '<span class="fbx' + (nx[0] === 'dv' && F.need ? ' w' : '') + '">다음 · ' + (nx[0] === 'dv' ? '증권 전달' + (F.cnt > 1 ? ' ' + F.cnt + '건' : '') : esc(nm(nx))) + '</span>' : '<span class="fbx ok">✓ 모두 완료</span>';
+    return '<details class="flow1" data-flowbar title="이미 있는 기록으로 자동 표시됩니다 · 누르면 단계별로"><summary><small>진행</small><b>' + (last >= 0 ? esc(nm(FLOW[last]).replace(/ \d+$/, '')) + (FLOW[last][0] === 'dv' && F.need ? '' : '까지') : '시작 전') + '</b><span class="fbn">' + n + '/' + FLOW.length + '</span><i class="fbg"><i style="width:' + Math.round(n / FLOW.length * 100) + '%"></i></i>' + nxt + '</summary>' + full + '</details>';
+  }
   // 목록에서 바로: 계약 장부가 없는 고객의 '증권 전달' 체크 (계약 후 프로세스에 오늘 날짜로)
   async function procMark(id, k){
     var c = S.list.find(function(x){ return x.id === id; }); if (!c || c.sample) return false;
@@ -21916,11 +21952,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   //   입원 줄은 빨강 띠, 수술 줄은 보라 띠 · 거르면 '표시 N / 전체 N' · 걸린 것이 없는 병원 묶음은 숨김
   var HF_K = [['all','전체',''],['inp','🏥 입원','입원'],['surg','🔪 수술','수술'],['exam','🔬 검사','정밀·영상 검사'],['rx','💊 투약','약 처방·조제'],['kdx','⭐ 주요 병력','고혈압·당뇨·암 같은 주요 병력']];
   var HF_P = [['all','5년 전체',0],['3m','3개월',90],['1y','1년',365],['2y','2년',730]];
+  // 2026-12-24 대표님: "C·D·I·E·F 코드, 당뇨·고혈압, 중대질병, 상해 S·질병 M·신장 N 코드별로도 볼 수 있게"
+  //   코드별 거르기 = 위 칩(입원·수술…)과 함께(그리고) 걸림 · 걸린 것이 있는 묶음만 칩으로 보임 · 보기 위한 거르기일 뿐 판정은 고지항목 탭
+  var HF_MAJOR = /^(C|D0\d|D3[7-9]|D4[0-8]|I0[5-8]|I2[0-5]|I3[4-9]|I6\d|K74|K703|N1[7-9]|Z49|Z992|G20|G122|F0[0-3]|G30|B2[0-4])/;
+  var HF_C = [['all','전체 코드',null,''],
+    ['major','🚨 중대질병',HF_MAJOR,'보험사가 흔히 묻는 중대질병: 암(C·D0 제자리·D37~48 경계성) · 뇌혈관(I60~69) · 심근경색·협심증·허혈성(I20~25) · 심장판막(I05~08·I34~39) · 간경화(K74) · 신부전·투석(N17~19·Z49) · 파킨슨(G20) · 루게릭(G12.2) · 치매(F00~03·G30) · 에이즈(B20~24) — 상품마다 다름'],
+    ['bp','고혈압',/^I1[0-5]/,'I10~I15'],['dm','당뇨',/^E1[0-4]|^O24/,'E10~E14'],['lip','고지혈증',/^E78/,'E78'],
+    ['C','C 암',/^C/,'악성 신생물'],['D','D 종양·혈액',/^D/,'제자리암·양성/경계성 종양·혈액 질환'],['I','I 심장·뇌혈관',/^I/,'순환기'],['E','E 내분비',/^E/,'당뇨·갑상선·고지혈증 등'],
+    ['F','F 정신',/^F/,'정신·행동'],['G','G 신경',/^G/,'신경계'],['J','J 호흡기',/^J/,'호흡기'],['K','K 소화기·간',/^K/,'소화기'],['M','M 근골격',/^M/,'디스크·관절 등'],
+    ['N','N 비뇨·신장',/^N/,'신장·비뇨생식'],['ST','S·T 상해',/^[ST]/,'다침·중독'],['H','H 눈·귀',/^H/,'눈·귀'],['R','R 증상',/^R/,'진단 전 증상·이상 소견']];
+  function hfCode(x){ return String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function hfGet(){
-    if (!S.hf) { var o = {}; try { o = JSON.parse(localStorage.getItem('mhs_hf') || '{}') || {}; } catch(e){} S.hf = { k: o.k || 'all', p: o.p || 'all', q: '' }; }
+    if (!S.hf) { var o = {}; try { o = JSON.parse(localStorage.getItem('mhs_hf') || '{}') || {}; } catch(e){} S.hf = { k: o.k || 'all', p: o.p || 'all', c: o.c || 'all', q: '' }; }
+    if (!S.hf.c) S.hf.c = 'all';
     return S.hf;
   }
-  function hfSave(){ try { localStorage.setItem('mhs_hf', JSON.stringify({ k: S.hf.k, p: S.hf.p })); } catch(e){} }
+  function hfSave(){ try { localStorage.setItem('mhs_hf', JSON.stringify({ k: S.hf.k, p: S.hf.p, c: S.hf.c })); } catch(e){} }
   function renderHistory(){
     if (!S.hsk) { try { S.hsk = localStorage.getItem('mhs_hsk') || 'date'; } catch(e){ S.hsk = 'date'; } }
     var F = hfGet(), flat = S.hmode === 'flat', day = S.hmode === 'day' || flat, asc = S.hsort === 'asc', cols = H_COLS[day ? 'day' : 'code'];
@@ -21934,21 +21981,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     // 거르기 — 줄마다 '입원·수술·검사·투약·주요 병력' 여부와 날짜
     var base = (S.data && S.data.base) || todayStr(), pd = HF_P.filter(function(p){ return p[0] === F.p; })[0] || HF_P[0];
     var cut = pd[2] ? addDay(base, -pd[2]) : '';
-    var flagR = function(r){ return { inp: !!r.inp, surg: !!r.surg, exam: !!r.exam, rx: !!r.rx, kdx: !!kdxName(r.code), d: r.last }; };
-    var flagV = function(v){ return { inp: !!v.inp, surg: !!v.surg.length, exam: !!v.exam.length, rx: !!(v.rx || v.pharm.length), kdx: v.codes.some(function(c){ return !!kdxName(c.code); }), d: v.date }; };
+    var flagR = function(r){ return { inp: !!r.inp, surg: !!r.surg, exam: !!r.exam, rx: !!r.rx, kdx: !!kdxName(r.code), d: r.last, cs: r.code ? [hfCode(r.code)] : [] }; };
+    var flagV = function(v){ return { inp: !!v.inp, surg: !!v.surg.length, exam: !!v.exam.length, rx: !!(v.rx || v.pharm.length), kdx: v.codes.some(function(c){ return !!kdxName(c.code); }), d: v.date, cs: v.codes.map(function(c){ return hfCode(c.code); }).filter(Boolean) }; };
     var flag = day ? flagV : flagR;
     var q = String(F.q || '').replace(/\s+/g, '').toLowerCase();
     var txtOf = function(x, g){ return (day ? x.codes.map(function(c){ return c.code + c.name; }).join(' ') + Object.keys(x.depts).join(' ') : (x.code || '') + (x.name || '') + x.deptList.join(' ')) + ' ' + (g ? g.name : ''); };
-    var pass = function(x, g, k){ var f = flag(x); if (cut && f.d < cut) return false; k = k || F.k; if (k !== 'all' && !f[k]) return false; if (q && txtOf(x, g).replace(/\s+/g, '').toLowerCase().indexOf(q) < 0) return false; return true; };
+    var cRe = function(c){ var o = HF_C.filter(function(z){ return z[0] === c; })[0]; return o ? o[2] : null; };
+    if (!cRe(F.c) && F.c !== 'all') F.c = 'all';
+    var pass = function(x, g, k, c){ var f = flag(x); if (cut && f.d < cut) return false; k = k || F.k; if (k !== 'all' && !f[k]) return false; c = c || F.c; var re = c !== 'all' && cRe(c); if (re && !f.cs.some(function(z){ return re.test(z); })) return false; if (q && txtOf(x, g).replace(/\s+/g, '').toLowerCase().indexOf(q) < 0) return false; return true; };
     var listOf = function(g){ return day ? g.visits : g.byCode; };
-    var total = 0, shown = 0, cnt = {}; HF_K.forEach(function(k){ cnt[k[0]] = 0; });
-    S.HI.groups.forEach(function(g){ listOf(g).forEach(function(x){ total++; HF_K.forEach(function(k){ if (pass(x, g, k[0])) cnt[k[0]]++; }); if (pass(x, g)) shown++; }); });
+    var total = 0, shown = 0, cnt = {}, ccnt = {}; HF_K.forEach(function(k){ cnt[k[0]] = 0; }); HF_C.forEach(function(z){ ccnt[z[0]] = 0; });
+    S.HI.groups.forEach(function(g){ listOf(g).forEach(function(x){ total++; HF_K.forEach(function(k){ if (pass(x, g, k[0])) cnt[k[0]]++; }); HF_C.forEach(function(z){ if (pass(x, g, null, z[0])) ccnt[z[0]]++; }); if (pass(x, g)) shown++; }); });
     var unit = day ? '번' : '건';
     var h = '<div class="hbar"><div class="seg" role="group"><button type="button" data-hm="code" aria-pressed="' + !day + '">진단별 요약</button><button type="button" data-hm="day" aria-pressed="' + (day && !flat) + '">병원별 일자</button><button type="button" data-hm="flat" aria-pressed="' + flat + '">📅 날짜순 전체</button></div><button class="btn lg pri sp" type="button" data-ptab="claim">' + IC.won + '미청구 보험금 예상액 조회</button></div>';
     h += '<div class="hfbar"><div class="hfk" role="group" aria-label="거르기">' + HF_K.map(function(k){ return '<button type="button" class="hfc k-' + k[0] + (F.k === k[0] ? ' on' : '') + '" data-hxf="' + k[0] + '" aria-pressed="' + (F.k === k[0]) + '"' + (k[2] ? ' title="' + k[2] + '만 보기"' : '') + '>' + k[1] + ' <b>' + cnt[k[0]] + '</b></button>'; }).join('') + '</div>' +
       '<div class="hfp" role="group" aria-label="기간">' + HF_P.map(function(p){ return '<button type="button" class="hfc' + (F.p === p[0] ? ' on' : '') + '" data-hxp="' + p[0] + '" aria-pressed="' + (F.p === p[0]) + '">' + p[1] + '</button>'; }).join('') + '</div>' +
       '<input id="hq" class="hfq" type="search" placeholder="병명·코드·병원 찾기" value="' + esc(F.q || '') + '" autocomplete="off"></div>';
-    h += '<div class="hfsum">' + (flat ? '📅 날짜순 — 병원·병명 묶음 없이 진료한 날마다 한 줄' : day ? '병원별로 묶어 진료한 날마다 한 줄' : '병원별로 묶어 병명마다 한 줄') + ' · <b>' + shown + unit + '</b>' + (shown !== total ? ' / 전체 ' + total + unit + (F.k !== 'all' || F.p !== 'all' || q ? ' · <button type="button" class="lnk" data-hxf="reset">거르기 풀기</button>' : '') : '') + (key !== 'date' && !flat ? ' · <b>' + cols.filter(function(c){ return c[0] === key; })[0][1] + '</b> 순 · <button type="button" class="lnk" data-hk="date">병원별로 다시 묶기</button>' : '') + ' · 표 머리글을 누르면 정렬 · <i class="hlg inp"></i>입원 <i class="hlg surg"></i>수술</div>';
+    h += '<div class="hfc2" role="group" aria-label="코드별">' + HF_C.filter(function(z){ return z[0] === 'all' || z[0] === F.c || ccnt[z[0]]; }).map(function(z){ return '<button type="button" class="hfc c-' + z[0] + (F.c === z[0] ? ' on' : '') + '" data-hxc="' + z[0] + '" aria-pressed="' + (F.c === z[0]) + '"' + (z[3] ? ' title="' + esc(z[3]) + '"' : '') + '>' + z[1] + ' <b>' + ccnt[z[0]] + '</b></button>'; }).join('') + '</div>';
+    h += '<div class="hfsum">' + (flat ? '📅 날짜순 — 병원·병명 묶음 없이 진료한 날마다 한 줄' : day ? '병원별로 묶어 진료한 날마다 한 줄' : '병원별로 묶어 병명마다 한 줄') + ' · <b>' + shown + unit + '</b>' + (shown !== total ? ' / 전체 ' + total + unit + (F.k !== 'all' || F.p !== 'all' || F.c !== 'all' || q ? ' · <button type="button" class="lnk" data-hxf="reset">거르기 풀기</button>' : '') : '') + (key !== 'date' && !flat ? ' · <b>' + cols.filter(function(c){ return c[0] === key; })[0][1] + '</b> 순 · <button type="button" class="lnk" data-hk="date">병원별로 다시 묶기</button>' : '') + ' · 표 머리글을 누르면 정렬 · <i class="hlg inp"></i>입원 <i class="hlg surg"></i>수술</div>';
     if (!S.HI.groups.length) return h + '<div class="empty">진료 기록이 없습니다.</div>';
     if (!shown) return h + '<div class="empty">고른 조건에 맞는 진료가 없습니다. <button type="button" class="lnk" data-hxf="reset">거르기 풀기</button></div>' + NOTES_HTML;
     h += '<div class="tw ht-w"><table class="t ht ' + (day ? 'ht-d' : 'ht-c') + '"><thead><tr>' + cols.map(function(c){ var on = c[0] === key; return '<th class="hk k-' + c[0] + (on ? ' on' : '') + '" data-hk="' + c[0] + '" data-hd="' + (c[2] === 't' ? 'asc' : 'desc') + '" role="button" tabindex="0" aria-sort="' + (on ? (asc ? 'ascending' : 'descending') : 'none') + '" title="누르면 정렬 · 한 번 더 누르면 반대로">' + c[1] + '<i>' + (on ? (asc ? '▲' : '▼') : '↕') + '</i></th>'; }).join('') + '</tr></thead><tbody>';
@@ -23116,7 +23166,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if ((t = e.target.closest('[data-hk]'))) { var hk = t.dataset.hk, wsx = document.querySelector('.ht-w'), sx = wsx ? wsx.scrollLeft : 0; if (S.hsk === hk && t.tagName === 'TH') S.hsort = S.hsort === 'asc' ? 'desc' : 'asc'; else { S.hsk = hk; S.hsort = t.dataset.hd || 'desc'; } try { localStorage.setItem('mhs_hsort', S.hsort); localStorage.setItem('mhs_hsk', S.hsk); } catch(er){} renderCustomer(); wsx = document.querySelector('.ht-w'); if (wsx) wsx.scrollLeft = sx; return; }
     if ((t = e.target.closest('[data-dgper]'))) { S.dgPer = t.dataset.dgper; var y0 = window.scrollY; renderCustomer(); window.scrollTo(0, y0); return; }
     if ((t = e.target.closest('[data-dgcls]'))) { S.dgCls = t.dataset.dgcls; var y1 = window.scrollY; renderCustomer(); window.scrollTo(0, y1); return; }
-    if ((t = e.target.closest('[data-hxf]'))) { var F0 = hfGet(); if (t.dataset.hxf === 'reset') { F0.k = 'all'; F0.p = 'all'; F0.q = ''; } else F0.k = t.dataset.hxf; hfSave(); renderCustomer(); return; }
+    if ((t = e.target.closest('[data-hxf]'))) { var F0 = hfGet(); if (t.dataset.hxf === 'reset') { F0.k = 'all'; F0.p = 'all'; F0.q = ''; F0.c = 'all'; } else F0.k = t.dataset.hxf; hfSave(); renderCustomer(); return; }
+    if ((t = e.target.closest('[data-hxc]'))) { hfGet().c = t.dataset.hxc; hfSave(); renderCustomer(); return; }
     if ((t = e.target.closest('[data-hxp]'))) { hfGet().p = t.dataset.hxp; hfSave(); renderCustomer(); return; }
     if ((t = e.target.closest('[data-hm]'))) { S.hmode = t.dataset.hm; try { localStorage.setItem('mhs_hmode', S.hmode); } catch(er){} renderCustomer(); return; }
     if ((t = e.target.closest('[data-pvj]'))) { var r0 = document.getElementById('pv2-' + t.dataset.pvj); if (r0) { r0.open = true; r0.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
@@ -25277,6 +25328,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="1cc71e43d02b";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="7f1fd7bceb5d";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
