@@ -4284,6 +4284,19 @@ body{font-weight:500}
 .hfc2{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
 .hfc2 .hfc.c-major{border-color:#d33}
 .hfc2 .hfc.c-major.on{background:#d33;color:#fff}
+/* 2026-12-26 미청구 보험금: 병원별 떼 올 서류 */
+.khosp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:6px 0 14px}
+.khc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh1)}
+.khc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.khc-h b{font-size:16.5px;font-weight:800;color:var(--ink);margin-right:auto}
+.khc-h .mono{font-weight:700;color:var(--ink)}
+.khc-d{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.khc-d li{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:10px;background:var(--soft)}
+.khc-d li b{font-size:14.5px;color:var(--ink)}
+.khc-d li span{font-size:14px;color:var(--ink2);line-height:1.55;font-variant-numeric:tabular-nums}
+.khc-d li.ph b{color:var(--ink2)}
+.khc-r{margin-top:6px}.khc-r summary{cursor:pointer;font-size:14px;color:var(--ink2)}
+.khc-r table{margin-top:4px}
 
 </style>
 </head>
@@ -11980,6 +11993,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 98, d: '2026-12-26', ic: '🏥', t: '미청구 보험금: 병원별 떼 올 서류 · 카톡 안내 전부', s: '같은 병원 진료를 한 장으로 묶어 병원마다 떼 올 서류(영수증 · 처방전 · 세부내역서 · 입퇴원확인서 · 진단서)와 날짜를 전부 보여 줍니다. 카톡 청구 안내문도 \'그 밖에 N건\' 없이 병원별로 날짜를 다 적습니다.', w: '고객 화면 → 미청구 보험금 탭 → 병원별 떼 올 서류 · [카톡 청구 안내문]' },
     { id: 97, d: '2026-12-24', ic: '🧭', t: '고객 화면 간단하게 · 진료이력 코드별 보기', s: "맨 위 진행 7단계를 한 줄(어디까지 · 몇 단계 · 다음 할 것)로 줄였습니다(누르면 펼쳐짐). 고객 화면 탭은 휴대폰에서도 옆으로 밀지 않고 두 줄로 다 보입니다. 진료이력에 코드별 거르기(🚨 중대질병 · 고혈압 · 당뇨 · 고지혈증 · C 암 · D · I · E · F · G · J · K · M · N · S·T 상해 · H · R)를 더했습니다.", w: '고객 화면 맨 위 · 진료이력 탭 거르기 줄 아래' },
     { id: 96, d: '2026-12-24', ic: '📋', t: '결과 정리 복사: 입원 칸에 질병코드 · 약국 상병에 날짜', s: "'입원 · 수술' 칸에도 늘 질병코드 · 병명 줄을 먼저 적고, 중대질환 칸의 약국 조제 상병에도 조제 날짜와 횟수를 적습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
     { id: 95, d: '2026-12-24', ic: '📋', t: '결과 정리 복사: 입원은 입원·수술 칸에 · 정신과 약(3개월)', s: "간편 결과 정리에서 3개월 병원의 예전 입원·수술은 아래 '입원 · 수술' 칸에 날짜와 함께 적습니다. 3개월 안에 정신과 약 처방이 있으면 종류(수면·안정제, 우울·불안 등)만 3개월 칸에 적습니다(약 이름·병원 이름 없음). 신장 코드는 코드 뜻 그대로(N19 = 신부전(상세불명)) 적습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
@@ -22069,6 +22083,66 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       soon: silOpen.concat(flatOpen).filter(function(x){ return x.left <= 90; }) };
   }
   function claimCount(){ if (!S.BN) return 0; var c = claimSets(); return c.silOpen.length + c.flatOpen.length; }
+  // 2026-12-26 대표님: "같은 병원끼리 묶어 · 고객이 실제로 가서 며칠 날짜에 어떤 서류를 떼 와야 하는지 · 카톡도 외 N건 말고 전부"
+  //   실손 서류 기준(통원 진료비 = 그날 병원 본인부담): 3만 원 이하 영수증 · 3만~10만 원 + 질병분류기호 처방전 · 10만 원 초과 + 진단서·소견서 등 병명 확인 서류
+  //   (금융감독원 실손의료보험 길라잡이 2015-01-16 · ABL생명 사고유형별 구비서류) · 입원 = 영수증 + 세부내역서 + 입퇴원확인서(질병코드)
+  //   2017.04 이후 계약(3세대~)은 세부내역서도 기본(ABL 구비서류) · 서류는 보험사마다 다를 수 있음 → 화면에 '보험사 확인'
+  function clDocs(r, g){
+    var D = [];
+    if (r.pharm) return ['약제비 영수증(처방전 겸용)'];
+    D.push('진료비 영수증');
+    if (r.inp) { D.push('진료비 세부내역서', '입퇴원확인서(질병코드 기재)'); if (r.surg) D.push('수술확인서'); return D; }
+    if (g >= 3) D.push('진료비 세부내역서');
+    var h = r.h == null ? 30001 : r.h;
+    if (h > 1e5) D.push('진단서·소견서 등 병명 확인 서류');
+    else if (h > 3e4) D.push('질병분류기호 적힌 처방전');
+    return D;
+  }
+  var FL_DOC = { '진단': '진단서(진단명·질병코드)', '수술': '수술확인서', '입원': '입퇴원확인서(질병코드 기재)', '상해': '진단서 또는 소견서' };
+  function claimHosp(C){
+    var g = genChosen().g || 0, M = {}, ord = [];
+    var at = function(h){ var k = String(h || '병원 이름 없음').replace(/\s+/g, ''); if (!M[k]) { M[k] = { hosp: h || '병원 이름 없음', rows: [], sum: 0, left: 1e9, docs: {}, pharm: [] }; ord.push(k); } return M[k]; };
+    var add = function(G, doc, d){ (G.docs[doc] = G.docs[doc] || []).indexOf(d) < 0 && G.docs[doc].push(d); };
+    C.silOpen.forEach(function(r){
+      var G = at(r.hosp), ph = /약국$/.test(String(r.hosp || '').trim());
+      G.rows.push({ date: r.date, kind: r.inp ? '입원' + (r.surg ? '·수술' : '') : ph ? '약국' : '통원', amt: r.amt, left: r.left, deadline: r.deadline, h: r.h, p: r.p });
+      G.sum += r.amt; G.left = Math.min(G.left, r.left);
+      clDocs({ inp: r.inp, surg: r.surg, h: r.h, pharm: ph }, g).forEach(function(d){ add(G, d, r.date); });
+      if (!ph && r.p) G.pharm.push(r.date);
+    });
+    C.flatOpen.forEach(function(x){
+      var G = at(x.hosp);
+      G.rows.push({ date: x.date, kind: x.label + (x.inp ? ' (입원 ' + x.inDays + '일)' : ''), amt: x.amt, left: x.left, deadline: x.deadline, flat: 1 });
+      G.sum += x.amt; G.left = Math.min(G.left, x.left);
+      add(G, FL_DOC[x.grp] || '진단서 또는 소견서', x.date);
+      if (x.inp) add(G, '입퇴원확인서(질병코드 기재)', x.date);
+    });
+    var L = ord.map(function(k){ var G = M[k]; G.rows.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.flat || 0) - (b.flat || 0); }); Object.keys(G.docs).forEach(function(d){ G.docs[d].sort(); }); G.pharm.sort(); return G; });
+    return L.sort(function(a, b){ return a.left - b.left || b.sum - a.sum; });
+  }
+  var DOC_ORD = ['진료비 영수증', '약제비 영수증(처방전 겸용)', '질병분류기호 적힌 처방전', '진료비 세부내역서', '입퇴원확인서(질병코드 기재)', '수술확인서', '진단서(진단명·질병코드)', '진단서·소견서 등 병명 확인 서류', '진단서 또는 소견서'];
+  function docKeys(G){ return Object.keys(G.docs).sort(function(a, b){ var i = DOC_ORD.indexOf(a), j = DOC_ORD.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); }
+  function hospHtml(C){
+    var L = claimHosp(C);
+    if (!L.length) return '';
+    return '<div class="ksec"><h3>' + IC.doc + '병원별 떼 올 서류 <span class="cnt">' + L.length + '곳</span></h3><span class="note">같은 병원 진료를 한 번에 모았습니다. 원무과에서 아래 날짜의 서류를 한꺼번에 떼면 됩니다 · 서류는 보험사마다 조금 다를 수 있어 보험사 확인</span></div>' +
+      '<div class="khosp">' + L.map(function(G){
+        return '<article class="khc"><div class="khc-h"><b>' + esc(G.hosp) + '</b><span class="mono">' + won(G.sum) + '</span><span class="dd ' + ddCls(G.left) + '">' + ddTxt(G.left) + '</span></div>' +
+          '<ul class="khc-d">' + docKeys(G).map(function(d){ return '<li><b>' + esc(d) + '</b><span>' + G.docs[d].map(dot).join(' · ') + '</span></li>'; }).join('') +
+          (G.pharm.length ? '<li class="ph"><b>약제비 영수증(처방전 겸용) — 처방받은 약국에서</b><span>' + G.pharm.map(dot).join(' · ') + '</span></li>' : '') + '</ul>' +
+          '<details class="khc-r"><summary>진료 ' + G.rows.length + '건 자세히</summary><table class="t kl"><tbody>' + G.rows.map(function(r){ return '<tr><td class="n">' + yy(r.date) + '</td><td>' + esc(r.kind) + '</td><td class="r">' + won(r.amt) + '</td><td><span class="dd ' + ddCls(r.left) + '">' + dot(r.deadline) + '</span></td></tr>'; }).join('') + '</tbody></table></details></article>';
+      }).join('') + '</div>';
+  }
+  function hospText(C){
+    var L = claimHosp(C), out = [];
+    L.forEach(function(G, i){
+      out.push('');
+      out.push('🏥 ' + (i + 1) + '. ' + G.hosp + ' — 약 ' + won(G.sum) + (G.left <= 90 ? ' ⏰' + ddTxt(G.left) : ''));
+      docKeys(G).forEach(function(d){ out.push('  ▸ ' + d); out.push('    ' + G.docs[d].map(dot).join(', ')); });
+      if (G.pharm.length) { out.push('  ▸ 약제비 영수증(처방받은 약국에서)'); out.push('    ' + G.pharm.map(dot).join(', ')); }
+    });
+    return out;
+  }
   function stBtns(k, st){
     return '<span class="stb" role="group" aria-label="처리 상태">' + [['', '후보'], ['done', '청구 완료'], ['skip', '제외']].map(function(b){ return '<button type="button" data-mk="' + esc(k) + '" data-st="' + b[0] + '" aria-pressed="' + ((st || '') === b[0] || (b[0] === '' && st === 'sent')) + '">' + b[1] + '</button>'; }).join('') + '</span>';
   }
@@ -22085,6 +22159,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     h += '<section class="kgen"><div class="kg-l"><span class="eyebrow">실손 세대</span>' + gtxt + '</div><div class="kg-r"><div class="gseg" role="group" aria-label="실손 세대 선택"><button type="button" data-gen="" aria-pressed="' + !d.silGen + '">자동' + (BN.plan.length ? '' : '') + '</button>' + [1,2,3,4,5].map(function(g){ return '<button type="button" data-gen="' + g + '" aria-pressed="' + (+d.silGen === g) + '">' + g + '세대</button>'; }).join('') + '</div>' + (!BN.hasCov ? '<button type="button" class="lnk2" data-act="files">' + IC.clip + '보장분석 PDF 넣기</button>' : '') + '</div></section>';
     if (!CL.hasCost && !BN.flat.length) return h + '<div class="empty">진료비 금액이 있는 자료가 없습니다. 심평원 <b>기본진료정보</b> PDF(내가 낸 의료비 칸)나 공단 <b>요양급여내역서</b>를 넣고 다시 분석하세요.</div>';
     if (C.soon.length) h += '<div class="gapban r">' + IC.warn + '<span>청구 기한(진료일부터 3년)이 <b>90일 안에 끝나는 건이 ' + C.soon.length + '건</b> 있습니다. 가장 빠른 마감 ' + dot(C.soon.map(function(x){ return x.deadline; }).sort()[0]) + ' — 먼저 청구하세요.</span></div>';
+    h += hospHtml(C);
     // 정액 특약
     if (BN.hasCov) {
       h += '<div class="ksec"><h3>' + IC.shield2 + '가입 특약으로 청구해 볼 만한 건 <span class="cnt">' + C.flatOpen.length + '</span></h3><span class="note">진료 기록의 상병코드·입원·수술을 가입 특약과 대조했습니다. 지급 조건은 약관 확인이 필요합니다.</span></div>';
@@ -22163,19 +22238,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     }
     if (C.silOpen.length) {
       L2.push(''); L2.push('■ 실손의료비' + (plan ? ' (' + plan.company + ' · ' + gc.g + '세대)' : gc.g ? ' (' + gc.g + '세대 기준)' : '') + ' — ' + C.silOpen.length + '건, 약 ' + won(C.silSum));
-      var big = C.silOpen.filter(function(r){ return r.amt >= 5000 || r.left <= 90; });
-      var top = big.slice().sort(function(a, b){ return a.left - b.left || b.amt - a.amt; }).slice(0, 15).sort(function(a, b){ return a.date < b.date ? 1 : -1; });
-      top.forEach(function(r, i){ L2.push((i + 1) + ') ' + dot(r.date) + ' ' + r.hosp + (r.inp ? ' (입원)' : '') + ' — ' + won(r.amt) + (r.left <= 90 ? ' ⏰' + ddTxt(r.left) : '')); });
-      var rest = C.silOpen.filter(function(r){ return top.indexOf(r) < 0; });
-      if (rest.length) L2.push('   그 밖에 ' + rest.length + '건 (합계 ' + won(rest.reduce(function(a, r){ return a + r.amt; }, 0)) + ')');
     }
+    // 2026-12-26 대표님: '외 N건' 없이 전부 — 병원마다 떼 올 서류와 날짜를 빠짐없이
+    L2.push(''); L2.push('■ 병원별로 떼 오실 서류 (날짜 전부)');
+    hospText(C).forEach(function(x){ L2.push(x); });
     if (C.soon.length) { L2.push(''); L2.push('⏰ 보험금은 진료일부터 3년이 지나면 청구할 수 없습니다. 기한이 가까운 ' + C.soon.length + '건은 먼저 청구하시길 권해 드립니다.'); }
-    L2.push(''); L2.push('📄 준비 서류');
-    if (C.silOpen.length) L2.push('· 실손: 진료비 영수증 + 진료비 세부내역서 (\'실손24\' 앱으로 병원·약국 서류를 바로 보낼 수도 있어요)');
-    if (C.flatOpen.some(function(x){ return x.grp === '진단'; })) L2.push('· 진단비: 진단서(진단명·코드 기재), 조직검사 결과지 등');
-    if (C.flatOpen.some(function(x){ return x.grp === '수술' || /수술/.test(x.label); })) L2.push('· 수술비: 수술확인서');
-    if (C.flatOpen.some(function(x){ return x.grp === '입원'; })) L2.push('· 입원일당: 입·퇴원 확인서');
-    if (C.flatOpen.some(function(x){ return x.grp === '상해'; })) L2.push('· 골절·화상·깁스: 진단서 또는 소견서');
+    L2.push(''); L2.push('📄 함께 준비하실 것');
+    L2.push('· 보험금 청구서(보험사 양식) · 신분증');
+    L2.push('· 병원 원무과에 위 날짜를 한꺼번에 말씀하시면 한 번에 떼 주십니다');
+    if (C.silOpen.length) L2.push('· \'실손24\' 앱에 연결된 병원·약국은 서류 없이 앱으로 바로 보낼 수 있어요');
+    L2.push('· 필요한 서류는 보험사마다 조금 다를 수 있어 청구 전에 한 번 확인해 드릴게요');
     L2.push(''); L2.push('※ 금액은 진료 기록으로 계산한 예상액이며, 실제 지급액은 보험사 심사와 약관에 따라 달라질 수 있습니다.');
     L2.push('서류 준비나 청구가 번거로우시면 편하게 말씀해 주세요. 제가 함께 도와드리겠습니다.');
     var s = sig(); L2.push(''); L2.push(s || '담당 설계사 드림');
@@ -23125,6 +23197,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       (plan.length ? '<div class="subt">가입 실손: ' + plan.map(function(p){ return esc(p.company + ' ' + p.product) + ' (' + dot(p.start) + ' 가입, ' + p.gen + '세대)'; }).join(' / ') + '</div>' : '');
     if (C.flatOpen.length) body += '<h3 class="rh3">가입 특약으로 청구해 볼 만한 건</h3><div class="tw"><table class="t kl"><thead><tr><th>진료일</th><th>의료기관</th><th>해당 특약</th><th>상병</th><th>가입 특약</th><th class="r hl">예상액</th><th>기한</th></tr></thead><tbody>' + C.flatOpen.map(function(x){ return '<tr><td class="n">' + yy(x.date) + '</td><td>' + esc(x.hosp) + '</td><td><b>' + esc(x.label) + '</b></td><td>' + esc(x.code) + ' ' + esc(x.cname) + '</td><td>' + x.items.map(function(i){ return esc(i.company + ' ' + shortRider(i.name)) + ' ' + won(i.est) + (i.cond ? ' (조건 확인)' : ''); }).join('<br>') + '</td><td class="r hl">' + won(x.amt) + '</td><td><span class="dd ' + ddCls(x.left) + '">' + dot(x.deadline) + '</span></td></tr>'; }).join('') + '</tbody></table></div>';
     body += '<h3 class="rh3">실손 의료비 (' + (gc.g ? gc.g + '세대 기준' : '세대 미선택') + ')</h3><div class="tw"><table class="t kl"><thead><tr><th>진료일</th><th>의료기관</th><th>구분</th><th class="r">병원</th><th class="r">약국</th><th class="r hl">예상 지급액</th><th>청구 기한</th></tr></thead><tbody>' + C.silOpen.map(function(r){ return '<tr><td class="n">' + yy(r.date) + '</td><td>' + esc(r.hosp) + '</td><td>' + (r.inp ? '입원' : '통원') + '</td><td class="r">' + (r.h == null ? '-' : won(r.h)) + '</td><td class="r">' + (r.p == null ? '-' : won(r.p)) + '</td><td class="r hl">' + won(r.amt) + '</td><td><span class="dd ' + ddCls(r.left) + '">' + dot(r.deadline) + ' · ' + ddTxt(r.left) + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
+      hospHtml(C).replace(/<details class="khc-r">/g, '<details class="khc-r" open>') +
       '<h3 class="rh3">세대별 비교</h3><div class="gcards">' + CL.tot.g.map(function(x, i){ return '<div class="gc' + (gc.g === i + 1 ? ' on' : '') + '"><span>' + GEN[i][0] + ' 실손</span><b>' + won(x) + '</b><small>' + GEN[i][1] + ' 가입</small></div>'; }).join('') + '</div>' + NOTES_HTML + '<ul class="notes"><li>' + GEN_NOTE + '</li><li>가입 특약 예상액은 상병코드·입원·수술 기록으로 추정한 금액이며, 실제 지급 여부와 금액은 약관과 보험사 심사에 따릅니다.</li></ul>';
     return docShell(S.cur.name + ' 청구 가능 보험금', body, '', '@page{size:A4 landscape;margin:12mm}thead{display:table-header-group}tr{page-break-inside:avoid}.tw{overflow:visible}');
   }
@@ -25328,6 +25401,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="7f1fd7bceb5d";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="11e1c6c8531b";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
