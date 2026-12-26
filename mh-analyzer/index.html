@@ -4297,6 +4297,9 @@ body{font-weight:500}
 .khc-d li.ph b{color:var(--ink2)}
 .khc-r{margin-top:6px}.khc-r summary{cursor:pointer;font-size:14px;color:var(--ink2)}
 .khc-r table{margin-top:4px}
+/* 2026-12-26 미청구: 약국별 떼 올 서류 */
+.khc.khp{border-left:4px solid var(--ok, #2f9e6b)}
+.khc .note{margin:2px 2px 6px;font-size:13.5px}
 
 </style>
 </head>
@@ -5983,7 +5986,7 @@ function HealthUI(root, H) {
       var pp = v.pharm.reduce(function (s, p) { return s + p.pay; }, 0);
       if (!v.pay && !pp) return;
       var lv = level(v.hospDisp);
-      rows.push({ key: v.key, date: v.date, hosp: v.hospDisp, inp: v.inp, inDays: v.inDays, codes: v.codes, h: v.pay, p: v.pharm.length ? pp : null, lv: lv, g: gens(v.pay, pp, lv, v.inp), surg: v.surg.length > 0, surgItems: v.surg });
+      rows.push({ key: v.key, date: v.date, hosp: v.hospDisp, inp: v.inp, inDays: v.inDays, codes: v.codes, h: v.pay, p: v.pharm.length ? pp : null, lv: lv, g: gens(v.pay, pp, lv, v.inp), surg: v.surg.length > 0, surgItems: v.surg, ph: v.pharm.map(function (p) { return { n: p.hospDisp || p.hosp || '', pay: p.pay || 0, d: p.date }; }) });
     });
     Object.keys(M.pharms).forEach(function (k) {
       var p = M.pharms[k]; if (p.link || !p.pay) return;
@@ -11993,6 +11996,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 99, d: '2026-12-26', ic: '💊', t: '미청구 보험금: 약국별 떼 올 서류', s: '약값 영수증을 병원 칸에서 빼서 약국마다 카드로 따로 모았습니다. 어느 약국에서 어느 병원 처방분을 며칠 날짜로 떼야 하는지 다 보여 주고, 카톡 청구 안내문에도 약국 칸이 따로 들어갑니다.', w: '고객 화면 → 미청구 보험금 탭 → 💊 약국별 떼 올 서류 · [카톡 청구 안내문]' },
     { id: 98, d: '2026-12-26', ic: '🏥', t: '미청구 보험금: 병원별 떼 올 서류 · 카톡 안내 전부', s: '같은 병원 진료를 한 장으로 묶어 병원마다 떼 올 서류(영수증 · 처방전 · 세부내역서 · 입퇴원확인서 · 진단서)와 날짜를 전부 보여 줍니다. 카톡 청구 안내문도 \'그 밖에 N건\' 없이 병원별로 날짜를 다 적습니다.', w: '고객 화면 → 미청구 보험금 탭 → 병원별 떼 올 서류 · [카톡 청구 안내문]' },
     { id: 97, d: '2026-12-24', ic: '🧭', t: '고객 화면 간단하게 · 진료이력 코드별 보기', s: "맨 위 진행 7단계를 한 줄(어디까지 · 몇 단계 · 다음 할 것)로 줄였습니다(누르면 펼쳐짐). 고객 화면 탭은 휴대폰에서도 옆으로 밀지 않고 두 줄로 다 보입니다. 진료이력에 코드별 거르기(🚨 중대질병 · 고혈압 · 당뇨 · 고지혈증 · C 암 · D · I · E · F · G · J · K · M · N · S·T 상해 · H · R)를 더했습니다.", w: '고객 화면 맨 위 · 진료이력 탭 거르기 줄 아래' },
     { id: 96, d: '2026-12-24', ic: '📋', t: '결과 정리 복사: 입원 칸에 질병코드 · 약국 상병에 날짜', s: "'입원 · 수술' 칸에도 늘 질병코드 · 병명 줄을 먼저 적고, 중대질환 칸의 약국 조제 상병에도 조제 날짜와 횟수를 적습니다.", w: '고객 화면 → 고지항목 → 걸린 진료 보기 → [📋 결과 정리 복사]' },
@@ -22101,14 +22105,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   var FL_DOC = { '진단': '진단서(진단명·질병코드)', '수술': '수술확인서', '입원': '입퇴원확인서(질병코드 기재)', '상해': '진단서 또는 소견서' };
   function claimHosp(C){
     var g = genChosen().g || 0, M = {}, ord = [];
-    var at = function(h){ var k = String(h || '병원 이름 없음').replace(/\s+/g, ''); if (!M[k]) { M[k] = { hosp: h || '병원 이름 없음', rows: [], sum: 0, left: 1e9, docs: {}, pharm: [] }; ord.push(k); } return M[k]; };
+    // 2026-12-26 대표님: "약제비 따로 정리 — 병원처럼 어디 약국에서 뭘 받아야 되는지" → 약국은 따로 카드(ph:1) · 약국 이름은 진료 자료의 조제 기록(claims.js rows[].ph)
+    var at = function(h, ph){ var k = (ph ? '~' : '') + String(h || '병원 이름 없음').replace(/\s+/g, ''); if (!M[k]) { M[k] = { hosp: h || '병원 이름 없음', ph: ph ? 1 : 0, rows: [], sum: 0, pay: 0, left: 1e9, docs: {}, pharm: [], from: {} }; ord.push(k); } return M[k]; };
     var add = function(G, doc, d){ (G.docs[doc] = G.docs[doc] || []).indexOf(d) < 0 && G.docs[doc].push(d); };
+    var CR = {}; ((S.CL && S.CL.rows) || []).forEach(function(x){ CR['S|' + x.key] = x; });
+    var PH_DOC = '약제비 영수증(처방전 겸용)';
+    var addPh = function(name, d, pay, r, from){
+      var P = at(name, 1), known = !/^처방받은 약국/.test(name);
+      P.rows.push({ date: d, kind: '약국' + (from ? ' · ' + from + ' 처방' : ''), amt: pay, left: r.left, deadline: r.deadline, pay: 1 });
+      P.pay += pay || 0; P.left = Math.min(P.left, r.left);
+      add(P, PH_DOC, d); if (from) (P.from[from] = P.from[from] || []).indexOf(d) < 0 && P.from[from].push(d);
+      P.unk = !known;
+    };
     C.silOpen.forEach(function(r){
-      var G = at(r.hosp), ph = /약국$/.test(String(r.hosp || '').trim());
-      G.rows.push({ date: r.date, kind: r.inp ? '입원' + (r.surg ? '·수술' : '') : ph ? '약국' : '통원', amt: r.amt, left: r.left, deadline: r.deadline, h: r.h, p: r.p });
+      var ph = /약국$/.test(String(r.hosp || '').trim());
+      if (ph) { addPh(String(r.hosp).trim(), r.date, r.p || 0, r, ''); return; }
+      var G = at(r.hosp);
+      G.rows.push({ date: r.date, kind: r.inp ? '입원' + (r.surg ? '·수술' : '') : '통원', amt: r.amt, left: r.left, deadline: r.deadline, h: r.h, p: r.p });
       G.sum += r.amt; G.left = Math.min(G.left, r.left);
-      clDocs({ inp: r.inp, surg: r.surg, h: r.h, pharm: ph }, g).forEach(function(d){ add(G, d, r.date); });
-      if (!ph && r.p) G.pharm.push(r.date);
+      clDocs({ inp: r.inp, surg: r.surg, h: r.h }, g).forEach(function(d){ add(G, d, r.date); });
+      if (r.p) {
+        var ps = ((CR[r.key] || {}).ph || []).filter(function(p){ return p.pay > 0; });
+        if (ps.length) ps.forEach(function(p){ addPh(p.n || '처방받은 약국', p.d || r.date, p.pay, r, G.hosp); });
+        else addPh('처방받은 약국 (' + G.hosp + ' 처방)', r.date, r.p, r, G.hosp);
+        G.pharm.push(r.date);
+      }
     });
     C.flatOpen.forEach(function(x){
       var G = at(x.hosp);
@@ -22123,24 +22144,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   var DOC_ORD = ['진료비 영수증', '약제비 영수증(처방전 겸용)', '질병분류기호 적힌 처방전', '진료비 세부내역서', '입퇴원확인서(질병코드 기재)', '수술확인서', '진단서(진단명·질병코드)', '진단서·소견서 등 병명 확인 서류', '진단서 또는 소견서'];
   function docKeys(G){ return Object.keys(G.docs).sort(function(a, b){ var i = DOC_ORD.indexOf(a), j = DOC_ORD.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); }
   function hospHtml(C){
-    var L = claimHosp(C);
-    if (!L.length) return '';
-    return '<div class="ksec"><h3>' + IC.doc + '병원별 떼 올 서류 <span class="cnt">' + L.length + '곳</span></h3><span class="note">같은 병원 진료를 한 번에 모았습니다. 원무과에서 아래 날짜의 서류를 한꺼번에 떼면 됩니다 · 서류는 보험사마다 조금 다를 수 있어 보험사 확인</span></div>' +
-      '<div class="khosp">' + L.map(function(G){
-        return '<article class="khc"><div class="khc-h"><b>' + esc(G.hosp) + '</b><span class="mono">' + won(G.sum) + '</span><span class="dd ' + ddCls(G.left) + '">' + ddTxt(G.left) + '</span></div>' +
-          '<ul class="khc-d">' + docKeys(G).map(function(d){ return '<li><b>' + esc(d) + '</b><span>' + G.docs[d].map(dot).join(' · ') + '</span></li>'; }).join('') +
-          (G.pharm.length ? '<li class="ph"><b>약제비 영수증(처방전 겸용) — 처방받은 약국에서</b><span>' + G.pharm.map(dot).join(' · ') + '</span></li>' : '') + '</ul>' +
-          '<details class="khc-r"><summary>진료 ' + G.rows.length + '건 자세히</summary><table class="t kl"><tbody>' + G.rows.map(function(r){ return '<tr><td class="n">' + yy(r.date) + '</td><td>' + esc(r.kind) + '</td><td class="r">' + won(r.amt) + '</td><td><span class="dd ' + ddCls(r.left) + '">' + dot(r.deadline) + '</span></td></tr>'; }).join('') + '</tbody></table></details></article>';
-      }).join('') + '</div>';
+    var A = claimHosp(C), L = A.filter(function(G){ return !G.ph; }), P = A.filter(function(G){ return G.ph; });
+    if (!A.length) return '';
+    var card = function(G){
+      var ds = G.ph ? Object.keys(G.from).sort().map(function(h){ return '<li><b>' + esc(PHD) + ' — ' + esc(h) + ' 처방분</b><span>' + G.from[h].sort().map(dot).join(' · ') + '</span></li>'; }) : [];
+      var own = G.ph ? (G.docs[PHD] || []).filter(function(d){ return !Object.keys(G.from).some(function(h){ return G.from[h].indexOf(d) >= 0; }); }) : null;
+      var lis = G.ph ? ds.join('') + (own.length ? '<li><b>' + esc(PHD) + '</b><span>' + own.map(dot).join(' · ') + '</span></li>' : '')
+        : docKeys(G).map(function(d){ return '<li><b>' + esc(d) + '</b><span>' + G.docs[d].map(dot).join(' · ') + '</span></li>'; }).join('') + (G.pharm.length ? '<li class="ph"><span>💊 이 병원 처방 약값은 아래 약국 칸에 따로 적었습니다</span></li>' : '');
+      return '<article class="khc' + (G.ph ? ' khp' : '') + '"><div class="khc-h"><b>' + (G.ph ? '💊 ' : '') + esc(G.hosp) + '</b><span class="mono">' + (G.ph ? '약값 ' + won(G.pay) : won(G.sum)) + '</span><span class="dd ' + ddCls(G.left) + '">' + ddTxt(G.left) + '</span></div>' +
+        '<ul class="khc-d">' + lis + '</ul>' + (G.unk ? '<div class="note">약국 이름이 자료에 없어 처방한 병원으로 묶었습니다 — 그날 약을 받은 약국에서 떼면 됩니다</div>' : '') +
+        '<details class="khc-r"><summary>' + (G.ph ? '조제 ' : '진료 ') + G.rows.length + '건 자세히</summary><table class="t kl"><tbody>' + G.rows.map(function(r){ return '<tr><td class="n">' + yy(r.date) + '</td><td>' + esc(r.kind) + '</td><td class="r">' + (r.pay ? '약값 ' : '') + won(r.amt) + '</td><td><span class="dd ' + ddCls(r.left) + '">' + dot(r.deadline) + '</span></td></tr>'; }).join('') + '</tbody></table></details></article>';
+    };
+    return (L.length ? '<div class="ksec"><h3>' + IC.doc + '병원별 떼 올 서류 <span class="cnt">' + L.length + '곳</span></h3><span class="note">같은 병원 진료를 한 번에 모았습니다. 원무과에서 아래 날짜의 서류를 한꺼번에 떼면 됩니다 · 서류는 보험사마다 조금 다를 수 있어 보험사 확인</span></div>' +
+      '<div class="khosp">' + L.map(card).join('') + '</div>' : '') +
+      (P.length ? '<div class="ksec"><h3>💊 약국별 떼 올 서류 <span class="cnt">' + P.length + '곳</span></h3><span class="note">약값은 약국에서 따로 뗍니다. 약국에 아래 날짜를 말씀하시면 약제비 영수증(처방전 겸용)을 한꺼번에 뽑아 줍니다 · 금액은 그날 낸 약값(본인부담)</span></div>' +
+      '<div class="khosp">' + P.map(card).join('') + '</div>' : '');
   }
+  var PHD = '약제비 영수증(처방전 겸용)';
   function hospText(C){
-    var L = claimHosp(C), out = [];
+    var A = claimHosp(C), out = [], L = A.filter(function(G){ return !G.ph; }), P = A.filter(function(G){ return G.ph; });
     L.forEach(function(G, i){
       out.push('');
       out.push('🏥 ' + (i + 1) + '. ' + G.hosp + ' — 약 ' + won(G.sum) + (G.left <= 90 ? ' ⏰' + ddTxt(G.left) : ''));
       docKeys(G).forEach(function(d){ out.push('  ▸ ' + d); out.push('    ' + G.docs[d].map(dot).join(', ')); });
-      if (G.pharm.length) { out.push('  ▸ 약제비 영수증(처방받은 약국에서)'); out.push('    ' + G.pharm.map(dot).join(', ')); }
     });
+    if (P.length) {
+      out.push(''); out.push('■ 약국별로 떼 오실 서류 (날짜 전부)');
+      P.forEach(function(G, i){
+        out.push('');
+        out.push('💊 ' + (i + 1) + '. ' + G.hosp + ' — 약값 ' + won(G.pay) + (G.left <= 90 ? ' ⏰' + ddTxt(G.left) : ''));
+        var hs = Object.keys(G.from).sort(), used = {};
+        hs.forEach(function(h){ out.push('  ▸ ' + PHD + ' — ' + h + ' 처방분'); out.push('    ' + G.from[h].sort().map(dot).join(', ')); G.from[h].forEach(function(d){ used[d] = 1; }); });
+        var own = (G.docs[PHD] || []).filter(function(d){ return !used[d]; });
+        if (own.length) { out.push('  ▸ ' + PHD); out.push('    ' + own.map(dot).join(', ')); }
+        if (G.unk) out.push('    (그날 약을 받으신 약국에서 떼시면 됩니다)');
+      });
+    }
     return out;
   }
   function stBtns(k, st){
@@ -25401,6 +25440,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="11e1c6c8531b";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="8c8a8bce9f4a";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
