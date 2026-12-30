@@ -4307,6 +4307,31 @@ body{font-weight:500}
 .fxpre .btn[aria-pressed="true"]{border-color:var(--gold, #c9a96a);font-weight:700}
 .fxpre small{flex-basis:100%;color:var(--mute);font-size:13.5px}
 
+/* ===== 2026-12-30 대표님: "검은 바탕이라 잘 안 보인다 · 글자·아이콘을 다른 앱 크기로 · 폴드든 어떤 폰이든" =====
+   아래 메뉴 줄 = 흔한 앱(안드로이드·아이폰 아래 탭) 크기에 맞춤: 높이 58 · 그림 26 · 글자 13.5 · 어두운 화면 글자 더 밝게
+   휴대폰·폴드(터치)만 본문 기본 글자 16 · 위 동그란 단추 44 (손가락 누르는 칸 권장 크기) */
+@media (max-width:900px), (max-width:1100px) and (pointer:coarse) and (hover:none){
+  .tabbar button{height:58px;font-size:13.5px;gap:4px;font-weight:700}
+  .tabbar svg{width:26px;height:26px}
+  :root[data-theme="dark"] .tabbar button{color:#b3bac7}
+  :root[data-theme="light"] .tabbar button{color:#4b5563}
+  .fab{bottom:calc(86px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+  .fbbtn{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  html.narrow .tabbar button{font-size:13px;height:56px}html.narrow .tabbar svg{width:24px;height:24px}
+}
+@media (max-width:900px) and (max-height:500px), (max-width:1100px) and (max-height:500px) and (pointer:coarse) and (hover:none){.tabbar button{height:44px}.tabbar svg{width:21px;height:21px}}
+html.split .tabbar button{height:54px;font-size:14.5px}
+html.split .tabbar svg{width:24px;height:24px}
+@media (pointer:coarse){
+  body{font-size:16px}
+  #topFind,.tmenu,.topbtn{min-width:44px;min-height:44px}
+}
+/* 밝은 화면 배경: 희미한 금색 AFG 마크 (어두운 화면의 bg-main.jpg 자리) */
+:root[data-theme="light"] body{background:#f7f5f0 url(lib/bg-light.jpg) center 52%/min(84vw,620px) auto fixed no-repeat}
+:root[data-theme="light"] .side{background:color-mix(in srgb,var(--side) 62%,transparent)}
+:root[data-theme="light"] .side .citem{background:rgba(255,255,255,.82)!important}
+
 </style>
 </head>
 <body>
@@ -12002,6 +12027,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 102, d: '2026-12-30', ic: '🔠', t: '아래 메뉴 줄 크게 · 밝은 화면 금색 마크', s: '휴대폰·폴드 아래 메뉴 줄의 그림과 글자를 다른 앱들 크기로 키우고 어두운 화면에서 더 잘 보이게 했습니다. 휴대폰 기본 글자도 한 단계 키웠고, 밝은 화면 배경에는 희미한 금색 AFG 마크가 보입니다.', w: '휴대폰·폴드 아래 메뉴 줄 · 밝은 화면' },
     { id: 101, d: '2026-12-30', ic: '💵', t: '달러 저축전환: 전환 시점 · 환급률 직접 넣기', s: '저축전환 시점(N년 1일차)과 그때 환급률을 직접 넣거나 예시 단추(건강체 124.8% · 간편 121%)로 고르고, 그 뒤 공시이율 복리로 보고 싶은 해(예: 20년 · 30년)까지 계산합니다. 5년납도 같은 계산이 됩니다.', w: '아래 메뉴 줄 🧮 계산기 → 💵 달러 저축전환' },
     { id: 100, d: '2026-12-30', ic: '🧮', t: '아래 메뉴 줄에 계산기 · 지도는 메뉴로', s: '아래 메뉴 줄의 \'지도\' 자리가 🧮 계산기로 바뀌었습니다. 누르면 상담 화면(한눈에 비교 · 달러 저축전환 · 원화고정납입 · 원화 종신 · 연금형 · 적금)이 바로 열리고 칸에 직접 숫자를 넣어 계산합니다. 지도는 ☰ 메뉴 → 영업 → 🗺 지도 · 내 동선으로 옮겼습니다(🔍 \'지도\'로도 찾음).', w: '아래 메뉴 줄 🧮 계산기 · ☰ 메뉴 → 영업 → 🗺 지도' },
     { id: 99, d: '2026-12-26', ic: '💊', t: '미청구 보험금: 약국별 떼 올 서류', s: '약값 영수증을 병원 칸에서 빼서 약국마다 카드로 따로 모았습니다. 어느 약국에서 어느 병원 처방분을 며칠 날짜로 떼야 하는지 다 보여 주고, 카톡 청구 안내문에도 약국 칸이 따로 들어갑니다.', w: '고객 화면 → 미청구 보험금 탭 → 💊 약국별 떼 올 서류 · [카톡 청구 안내문]' },
@@ -25460,6 +25486,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="d4ce5853e17b";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="411950bd2881";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
