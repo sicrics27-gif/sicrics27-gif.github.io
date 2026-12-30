@@ -4344,6 +4344,20 @@ html.split .tabbar svg{width:24px;height:24px}
 .fxhist .fxleg i.dt{background:transparent;border:2px solid #3a7bd5;border-radius:50%;width:10px;height:10px}
 .fxhist .fxleg i.nw{background:#d9534f;height:2px}
 
+/* 💼 상담 화면: 메뉴 왼쪽 세로 · 크게 (2026-12-31) — 색은 변수 */
+.fxdlg .fxlay{display:flex;gap:12px;align-items:flex-start}
+.fxdlg .fxside{flex-direction:column;flex-wrap:nowrap;flex:0 0 108px;width:108px;margin:0;padding:6px;gap:6px;position:sticky;top:0;height:auto;overflow:visible}
+.fxdlg .fxside button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:10px 4px;font-size:15px;font-weight:700;line-height:1.2;text-align:center;white-space:normal;word-break:keep-all}
+.fxdlg .fxside button i{font-style:normal;font-size:24px;line-height:1}
+.fxdlg .fxmain{flex:1 1 auto;min-width:0}
+.fxdlg #fxOut{cursor:pointer}
+.fxdlg .fxcphint{margin:8px 0 0}
+.fxclose{position:fixed;top:12px;right:14px;z-index:10000;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;font-weight:700}
+@media (max-width:480px){.fxdlg .fxside{flex-basis:84px;width:84px;padding:4px;gap:5px}.fxdlg .fxside button{min-height:60px;font-size:13.5px;padding:8px 2px}.fxdlg .fxside button i{font-size:22px}.fxdlg .fxlay{gap:8px}}
+.fxdlg .fxmain{overflow-x:auto}
+.fxdlg .fxmain .fxt th:first-child{min-width:80px;word-break:keep-all}
+@media (max-width:480px){.fxdlg .fxmain .fxt{font-size:13px}.fxdlg .fxmain .fxt td{white-space:nowrap}}
+
 </style>
 </head>
 <body>
@@ -12039,6 +12053,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 왼쪽에 세로로 크게 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
     { id: 103, d: '2026-12-31', ic: '📈', t: '계산기: 건강체·간편 비교 · 환율 10·20년 그래프', s: '🩺 건강체·간편 탭은 달러종신(7년납) 가입제안서의 해약환급률로 건강체와 간편을 해마다 나란히 보여 줍니다. 📈 환율 10·20년 탭은 2006년부터 원/달러 환율 그래프와 20년 전 · 10년 전 · 1년 전 · 지금의 달러 원화 가치를 보여 줍니다(한국은행 기준). 달러 저축전환에는 공시이율 예시 단추(최저보증 · 평균 · 현재 · 엑셀)와 제안서 방식(계약관리비용 뺀) 줄이 생겼습니다.', w: '아래 메뉴 줄 🧮 계산기 → 🩺 건강체·간편 / 📈 환율 10·20년 / 💵 달러 저축전환' },
     { id: 102, d: '2026-12-30', ic: '🔠', t: '아래 메뉴 줄 크게 · 밝은 화면 금색 마크', s: '휴대폰·폴드 아래 메뉴 줄의 그림과 글자를 다른 앱들 크기로 키우고 어두운 화면에서 더 잘 보이게 했습니다. 휴대폰 기본 글자도 한 단계 키웠고, 밝은 화면 배경에는 희미한 금색 AFG 마크가 보입니다.', w: '휴대폰·폴드 아래 메뉴 줄 · 밝은 화면' },
     { id: 101, d: '2026-12-30', ic: '💵', t: '달러 저축전환: 전환 시점 · 환급률 직접 넣기', s: '저축전환 시점(N년 1일차)과 그때 환급률을 직접 넣거나 예시 단추(건강체 124.8% · 간편 121%)로 고르고, 그 뒤 공시이율 복리로 보고 싶은 해(예: 20년 · 30년)까지 계산합니다. 5년납도 같은 계산이 됩니다.', w: '아래 메뉴 줄 🧮 계산기 → 💵 달러 저축전환' },
@@ -14495,7 +14510,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         if (Object.keys(now).length) PL.d.gsync[d] = now; else delete PL.d.gsync[d];
       }
       PL.d.gcal.last = Date.now(); if (PL.d.gcal.err) { PL.d.gcal.err = ''; connBadge(); } await planSave();
-      if (!quiet || up || del) toast('구글 캘린더에 맞췄습니다' + (up || del ? ' · 올림 ' + up + ' · 지움 ' + del : ' · 바뀐 일정 없음'));
+      // 2026-12-31 대표님: "구글 캘린더에 맞췄습니다" 알림 글은 띄우지 않음 — 맞추기는 그대로 뒤에서 (실패는 연결 표시·직접 누른 때만 알림)
       return { up: up, del: del };
     } catch(e){
       var m = gcErrTxt(e); if (PL.d.gcal) { PL.d.gcal.err = m; try { await planSave(); } catch(e2){} }
@@ -21002,9 +21017,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   function openFxCalc(){
     var tabs = [['cmp', '📊 한눈에 비교'], ['fx', '💵 달러 저축전환'], ['hs', '🩺 건강체·간편'], ['hist', '📈 환율 10·20년'], ['fix', '🔒 원화고정납입'], ['won', '🇰🇷 원화 종신'], ['pen', '🧓 연금형'], ['sav', '🏦 적금'], ['info', '📌 장점·조건']];
-    openDlg('<h4>💼 상담 화면 <button type="button" class="btn fxshowb" id="fxShow">' + (FXC.show ? '✕ 크게 보기 끄기' : '🖥 고객에게 크게 보여주기') + '</button></h4><div class="seg fxtabs">' + tabs.map(function(t){ return '<button type="button" data-fxtab="' + t[0] + '" aria-pressed="' + (FXC.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div><div class="form fxwrap" id="fxBox">' + fxBody() + '</div>' +
-      '<p class="note fxwarn">예시·참고용 계산입니다. 보험은 예·적금과 구조가 다르고, 중도해지·환율 하락 때 원금 손실이 날 수 있습니다. 세금·환전비용은 빠져 있고 실제 금액은 설계서·약관 기준입니다.</p>' +
-      '<div class="mrow"><button class="btn lg" type="button" id="fxRst" style="margin-right:auto">↺ 기본값</button><button class="btn lg" type="button" id="fxCp">📋 글로 복사</button><button class="go" type="button" id="fxX">닫기</button></div>', 'fxdlg' + (FXC.show ? ' fxshow' : ''));
+    // 2026-12-31 대표님: 메뉴는 왼쪽에 세로로 크게 · 결과 글자를 누르면 글로 복사 · 아래 기본값·글로 복사·닫기 단추는 없앰 (닫기 = 창 밖 누르기 · 뒤로 가기 · 크게 보기일 땐 위 ✕)
+    openDlg('<h4>💼 상담 화면 <button type="button" class="btn fxshowb" id="fxShow">' + (FXC.show ? '✕ 크게 보기 끄기' : '🖥 고객에게 크게 보여주기') + '</button></h4>' +
+      '<div class="fxlay"><div class="seg fxtabs fxside">' + tabs.map(function(t){ var sp = t[1].indexOf(' '); return '<button type="button" data-fxtab="' + t[0] + '" aria-pressed="' + (FXC.tab === t[0]) + '"><i>' + t[1].slice(0, sp) + '</i><span>' + t[1].slice(sp + 1) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="fxmain"><div class="form fxwrap" id="fxBox">' + fxBody() + '</div>' +
+      '<p class="note fxcphint">📋 결과 숫자를 누르면 글로 복사됩니다</p>' +
+      '<p class="note fxwarn">예시·참고용 계산입니다. 보험은 예·적금과 구조가 다르고, 중도해지·환율 하락 때 원금 손실이 날 수 있습니다. 세금·환전비용은 빠져 있고 실제 금액은 설계서·약관 기준입니다.</p></div></div>' +
+      (FXC.show ? '<button type="button" class="fxclose" id="fxX" aria-label="닫기">✕</button>' : ''), 'fxdlg' + (FXC.show ? ' fxshow' : ''));
     fxOut(); fxWire();
   }
   function fxWire(){
@@ -21020,10 +21039,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     box.querySelectorAll('[data-fxy]').forEach(function(b){ b.onclick = function(){ FXC.v.yrs = +b.dataset.fxy; fxSave(); openFxCalc(); }; });
     box.querySelectorAll('[data-fxk]').forEach(function(b){ b.onclick = function(){ FXC.v.sk = b.dataset.fxk; fxSave(); openFxCalc(); }; });
     box.querySelectorAll('[data-fxt]').forEach(function(b){ b.onclick = function(){ FXC.v.st2 = b.dataset.fxt; fxSave(); openFxCalc(); }; });
-    $('fxX').onclick = closeDlg;
+    if ($('fxX')) $('fxX').onclick = closeDlg;
     $('fxShow').onclick = function(){ FXC.show = !FXC.show; openFxCalc(); };
-    $('fxRst').onclick = function(){ FXC.v = fxDef(); fxSave(); openFxCalc(); };
-    $('fxCp').onclick = async function(){ var t = fxText(); if (!t) { toast('계산할 값을 먼저 넣어 주세요'); return; } try { await navigator.clipboard.writeText(t); toast('복사했습니다 · 카톡에 붙여 넣으세요'); } catch(e){ toast('복사가 막혀 있습니다'); } };
+    // 결과(숫자·표)를 누르면 글로 복사 — 칸·단추를 누른 것은 빼고
+    $('fxBox').onclick = async function(e){
+      var t0 = e.target; if (!t0.closest('#fxOut') || t0.closest('button,input,select,textarea,a,label,summary')) return;
+      var t = fxText(); if (!t) { toast('계산할 값을 먼저 넣어 주세요'); return; }
+      try { await navigator.clipboard.writeText(t); toast('글로 복사했습니다 · 카톡에 붙여 넣으세요'); } catch(er){ toast('복사가 막혀 있습니다'); }
+    };
   }
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('#fxCalcBtn'); if (t) openFxCalc(); });
   // ---------- 🔎 상품 정보 (2026-11-07 대표님: "네 가지 다 만들어") ----------
@@ -25556,6 +25579,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="1ab7128c3c31";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="3fd9527a8362";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
