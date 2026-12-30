@@ -4357,6 +4357,11 @@ html.split .tabbar svg{width:24px;height:24px}
 .fxdlg .fxmain{overflow-x:auto}
 .fxdlg .fxmain .fxt th:first-child{min-width:80px;word-break:keep-all}
 @media (max-width:480px){.fxdlg .fxmain .fxt{font-size:13px}.fxdlg .fxmain .fxt td{white-space:nowrap}}
+/* 💼 상담 화면: 메뉴는 위에 (2026-12-31 02시 대표님 "동그라미 친 탭을 위로") — 그림 위·글 아래 큰 칸 그대로, 내용은 아래 전체 폭 */
+.fxdlg .fxlay{display:block}
+.fxdlg .fxside{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));width:auto;flex:none;position:static;margin:4px 0 12px;padding:6px;gap:6px}
+.fxdlg .fxside button{min-height:64px}
+@media (max-width:480px){.fxdlg .fxside{grid-template-columns:repeat(3,1fr);width:auto;padding:5px;gap:5px}.fxdlg .fxside button{min-height:58px}}
 
 </style>
 </head>
@@ -12053,7 +12058,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
-    { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 왼쪽에 세로로 크게 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
+    { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 위쪽에 큰 칸(그림 위·글 아래)으로 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
     { id: 103, d: '2026-12-31', ic: '📈', t: '계산기: 건강체·간편 비교 · 환율 10·20년 그래프', s: '🩺 건강체·간편 탭은 달러종신(7년납) 가입제안서의 해약환급률로 건강체와 간편을 해마다 나란히 보여 줍니다. 📈 환율 10·20년 탭은 2006년부터 원/달러 환율 그래프와 20년 전 · 10년 전 · 1년 전 · 지금의 달러 원화 가치를 보여 줍니다(한국은행 기준). 달러 저축전환에는 공시이율 예시 단추(최저보증 · 평균 · 현재 · 엑셀)와 제안서 방식(계약관리비용 뺀) 줄이 생겼습니다.', w: '아래 메뉴 줄 🧮 계산기 → 🩺 건강체·간편 / 📈 환율 10·20년 / 💵 달러 저축전환' },
     { id: 102, d: '2026-12-30', ic: '🔠', t: '아래 메뉴 줄 크게 · 밝은 화면 금색 마크', s: '휴대폰·폴드 아래 메뉴 줄의 그림과 글자를 다른 앱들 크기로 키우고 어두운 화면에서 더 잘 보이게 했습니다. 휴대폰 기본 글자도 한 단계 키웠고, 밝은 화면 배경에는 희미한 금색 AFG 마크가 보입니다.', w: '휴대폰·폴드 아래 메뉴 줄 · 밝은 화면' },
     { id: 101, d: '2026-12-30', ic: '💵', t: '달러 저축전환: 전환 시점 · 환급률 직접 넣기', s: '저축전환 시점(N년 1일차)과 그때 환급률을 직접 넣거나 예시 단추(건강체 124.8% · 간편 121%)로 고르고, 그 뒤 공시이율 복리로 보고 싶은 해(예: 20년 · 30년)까지 계산합니다. 5년납도 같은 계산이 됩니다.', w: '아래 메뉴 줄 🧮 계산기 → 💵 달러 저축전환' },
@@ -25579,6 +25584,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="3fd9527a8362";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="ae6729cb7376";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
