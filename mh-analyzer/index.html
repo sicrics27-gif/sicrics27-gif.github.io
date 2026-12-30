@@ -4362,6 +4362,20 @@ html.split .tabbar svg{width:24px;height:24px}
 .fxdlg .fxside{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));width:auto;flex:none;position:static;margin:4px 0 12px;padding:6px;gap:6px}
 .fxdlg .fxside button{min-height:64px}
 @media (max-width:480px){.fxdlg .fxside{grid-template-columns:repeat(3,1fr);width:auto;padding:5px;gap:5px}.fxdlg .fxside button{min-height:58px}}
+/* 📞 해지·해약 ARS 순서 (2026-12-31) */
+.arsbox{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:var(--paper)}
+.arsbox>summary{display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;list-style:none;font-size:15.5px}.arsbox>summary::-webkit-details-marker{display:none}
+.arsbox>summary small{margin-left:auto;color:var(--mute);font-size:13px}
+.arslist{display:grid;gap:8px;padding:0 10px 10px}
+.arsr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px}
+.arsr .arsn b{font-size:15.5px}.arsr .arsn small{display:block;color:var(--mute);font-size:13px}
+.arsr .arsq,.cdars .arsq{grid-column:1/-1;font-size:15px;line-height:1.7;color:var(--ink)}
+.arsr .argr{grid-column:1/-1;justify-self:start}
+.arn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700;font-size:15px;margin:0 1px}
+.argr{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.argr.g{color:#2e8b57}.argr.m{color:var(--mute)}.argr.r{color:#c0392b}
+.cdars{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.arsbox .note{padding:0 14px 12px;font-size:13.5px}
 
 </style>
 </head>
@@ -11767,6 +11781,53 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Policy;
 
 </script>
 <script>
+// 📞 보험사 해지·해약 ARS 누르는 번호 순서 (2026-12-31 대표님이 보내신 안내표 사진을 옮겨 적음)
+// 출처: 인스타그램 @bohumdiet '보험사 해지전화·ARS 누르는 번호 순서 안내표'(2026-12-14 게시 · "자료 기준 2026년 12월 · 각 보험사 공식 콜센터/ARS 안내 기준")
+// g = 그 표의 근거 표시: o 공식(홈페이지에 단축번호 게시) · s 2차(공식 안내를 옮긴 자료) · c 확인필요(통화로 확인)
+// 우리가 직접 전화로 눌러 본 것은 아니다 — ARS 메뉴는 바뀔 수 있어 통화 때 안내 음성이 기준.
+// k 는 ui.js coKey() 로 연락처 카드의 보험사와 맞춘다. 고객 정보 없음.
+(function (root) {
+  var L = [
+    ['손해', '하나손해보험', '1566-3000', '5 운전자·질병·상해 계약변경 → 0 상담사', 's'],
+    ['손해', '라이나손해보험', '1566-5800', '해약 4 → 2 · 상담원 7 → 2', 'o', '구 에이스손보'],
+    ['손해', 'AIG손해보험', '1544-2792', '0 상담원 → "계약 해지" 요청', 'c'],
+    ['손해', '예별손해보험', '1588-5959', '1 보험료·계약 → 4 계약내용·상담사 연결', 'o', '구 MG손해보험'],
+    ['손해', 'NH농협손해보험', '1644-9000', '3 계약해지·환급금 → 2 해약환급금 조회 · 상담원 0', 'o'],
+    ['손해', 'KB손해보험', '1544-0114', '4 → 2 계약조회·변경·해지 → 0 상담사', 'o'],
+    ['손해', 'DB손해보험', '1588-0100', '5 → 2 보험계약 해지 → 0 상담사', 'o'],
+    ['손해', '롯데손해보험', '1588-3344', '5 장기보험 → 4 계약변경·해지 → 7 상담사 (0번 없음)', 'o'],
+    ['손해', '메리츠화재', '1566-7711', '4 → 2 질병·상해·운전자 해지 → 0 상담사', 's'],
+    ['손해', '삼성화재', '1588-5114', '3 → 3 보험해지문의 → 0 상담사', 'o'],
+    ['손해', '한화손해보험', '1566-8000', '4 질병·상해 계약관리 → 6 해지·중도·만기 → 0 상담사', 's'],
+    ['손해', '현대해상', '1588-5656', '4 → 2 계약조회·변경·해지 → 0 상담사', 'o'],
+    ['손해', '흥국화재', '1688-1688', '5 장기보험 → 3 해지·중도·만기 → 0 · 지름길 0 → 1', 'o'],
+    ['생명', 'KB라이프생명', '1588-3374', '1 거래고객 — 바로 상담사 연결', 's', '구 푸르덴셜·KB생명'],
+    ['생명', '미래에셋생명', '1588-0220', '0 상담원 → 4 해약 상담', 's'],
+    ['생명', '메트라이프생명', '1588-9600', '6 해약 상담', 's'],
+    ['생명', '푸본현대생명', '1577-3311', '주민번호 인증 → 0 기타·상담원', 's'],
+    ['생명', '처브라이프생명', '1599-4600', '1 → 1 해약환급금 조회 · 상담사 0', 's'],
+    ['생명', 'AIA생명', '1588-9898', '2 계약내용확인 → 상담사 연결', 'o'],
+    ['생명', 'ABL생명', '1588-6500', '2 음성ARS → 0 상담원', 's'],
+    ['생명', 'KDB생명', '1588-4040', '3 계약해지 → 1 해약환급금 문의·신청', 's'],
+    ['생명', 'NH농협생명', '1544-4000', '5 해지·환급금 · 상담원 0', 's'],
+    ['생명', 'DB생명', '1588-3131', '0 상담사 → 1 대출·해약 (ARS로 해약 접수 불가)', 's'],
+    ['생명', '삼성생명', '1588-3114', '0 상담사 → 5 보험 관련 일반문의', 's'],
+    ['생명', '한화생명', '1588-6363', '2 음성ARS → 2 보험금·해지 · 상담원 0', 's'],
+    ['생명', '교보생명', '1588-1001', '주민번호 13자리 → 0 상담사 → 4 보험 일반·해약', 's'],
+    ['생명', '신한라이프', '1588-5580', '0 상담사 → 6 계약조회·해지', 's'],
+    ['생명', '하나생명', '1577-1112', '5 보험업무·계약관리 → 0 상담사', 's'],
+    ['생명', '흥국생명', '1588-2288', '0 상담사 → 2 납입·지급 상담', 's'],
+    ['생명', '동양생명', '1577-1004', '0 음성ARS 상담원 · 9 보이는ARS 상담원', 's'],
+    ['생명', '라이나생명', '1588-0058', '주민번호 + * → 0 상담원 → "계약 해지" 요청', 'c'],
+    ['생명', '우체국보험', '1599-0100', '0 상담사 → 5 해약·만기·배당·휴면', 'o']
+  ].map(function (r) { return { k: r[0], n: r[1], ph: r[2], seq: r[3], g: r[4], old: r[5] || '' }; });
+  var G = { o: ['공식', 'g'], s: ['2차 자료', 'm'], c: ['확인 필요', 'r'] };
+  var SRC = '자료: 인스타그램 @bohumdiet 안내표(2026년 12월 기준 · 각 보험사 콜센터 ARS 안내) — 직접 눌러 확인한 값이 아닙니다. ARS 메뉴는 바뀔 수 있어 통화 때 안내 음성이 기준이고, 상담원 연결은 보통 평일 09:00~18:00입니다.';
+  root.Ars = { list: L, grade: G, src: SRC, date: '2026-12' };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 // 🔍 통합 검색 (2026-11-17 대표님 요청): 화면 오른쪽 위 🔍 → 모든 메뉴·환경설정·고객 추가/보기 항목과 고객 이름을 한 칸에서 찾는다.
 // · 찾기는 이 기기 안에서만 한다 — 검색어·고객 이름은 어디로도 보내지 않는다.
 // · '자주 쓰는 메뉴'는 메뉴 이름표(id)와 누른 횟수만 기기에 기억한다(aob_find · 고객 정보 없음).
@@ -12058,6 +12119,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 105, d: '2026-12-31', ic: '📞', t: '보험사 해지·해약 ARS 누르는 번호 순서', s: '보험사 32곳(손보 13 · 생보·우체국 19)의 대표번호와 해지·해약 상담까지 누르는 번호 순서를 넣었습니다. 번호를 누르면 전화, [복사]는 대표번호만. 근거 표시(공식 · 2차 자료 · 확인 필요)가 같이 나오고, ARS 메뉴는 바뀔 수 있어 통화 때 안내 음성이 기준입니다. 지점 연락처 카드 안에도 그 보험사 줄이 붙습니다.', w: '전화 탭 → 보험사(📇 보험사 연락처) → 맨 위 "📞 해지·해약 ARS"' },
     { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 위쪽에 큰 칸(그림 위·글 아래)으로 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
     { id: 103, d: '2026-12-31', ic: '📈', t: '계산기: 건강체·간편 비교 · 환율 10·20년 그래프', s: '🩺 건강체·간편 탭은 달러종신(7년납) 가입제안서의 해약환급률로 건강체와 간편을 해마다 나란히 보여 줍니다. 📈 환율 10·20년 탭은 2006년부터 원/달러 환율 그래프와 20년 전 · 10년 전 · 1년 전 · 지금의 달러 원화 가치를 보여 줍니다(한국은행 기준). 달러 저축전환에는 공시이율 예시 단추(최저보증 · 평균 · 현재 · 엑셀)와 제안서 방식(계약관리비용 뺀) 줄이 생겼습니다.', w: '아래 메뉴 줄 🧮 계산기 → 🩺 건강체·간편 / 📈 환율 10·20년 / 💵 달러 저축전환' },
     { id: 102, d: '2026-12-30', ic: '🔠', t: '아래 메뉴 줄 크게 · 밝은 화면 금색 마크', s: '휴대폰·폴드 아래 메뉴 줄의 그림과 글자를 다른 앱들 크기로 키우고 어두운 화면에서 더 잘 보이게 했습니다. 휴대폰 기본 글자도 한 단계 키웠고, 밝은 화면 배경에는 희미한 금색 AFG 마크가 보입니다.', w: '휴대폰·폴드 아래 메뉴 줄 · 밝은 화면' },
@@ -20022,7 +20084,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (ok) toast('👥 팀원 모두의 앱에도 자동으로 들어갑니다'); else if (CDT.st === 'old' && ROLE.admin) toast('팀 서버를 한 번 업데이트하면 팀원 모두에게 자동으로 공유됩니다 · 보험사 연락처 화면 아래 안내');
     if (S.view === 'codir') showCoDir();
   }
-  var CO_KEYS = [[/메리츠/, '메리츠'], [/현대(해상)?/, '현대해상'], [/롯데/, '롯데손보'], [/흥국(화재|손)/, '흥국화재'], [/흥국생명/, '흥국생명'], [/KB\s*(손|손해)/i, 'KB손보'], [/KB\s*(라이프|생명)|푸르덴셜/i, 'KB라이프'], [/한화\s*(손|손해)/, '한화손보'], [/한화생명/, '한화생명'], [/KDB/i, 'KDB생명'], [/DB\s*(손|손해)|동부화재/i, 'DB손보'], [/DB\s*생명|동부생명/i, 'DB생명'], [/삼성화재/, '삼성화재'], [/삼성생명/, '삼성생명'], [/라이나\s*(손|손해)|처브\s*(손|손해)/, '라이나손보'], [/라이나생명/, '라이나생명'], [/처브\s*라이프/, '처브라이프'], [/농협\s*(손|손해)|NH\s*농협\s*손/i, '농협손보'], [/농협\s*생명|NH\s*농협\s*생명/i, '농협생명'], [/하나\s*(손|손해)/, '하나손보'], [/하나\s*생명/, '하나생명'], [/미래에셋/, '미래에셋생명'], [/카디프|BNP/i, '카디프생명'], [/메트라이프/, '메트라이프'], [/ABL/i, 'ABL생명'], [/i\s*M\s*라이프|DGB생명/i, 'iM라이프'], [/신한(라이프|생명)|오렌지라이프/, '신한라이프'], [/동양생명/, '동양생명'], [/교보생명/, '교보생명'], [/AIA/i, 'AIA생명']];
+  var CO_KEYS = [[/메리츠/, '메리츠'], [/푸본/, '푸본현대생명'], [/현대(해상)?/, '현대해상'], [/롯데/, '롯데손보'], [/흥국(화재|손)/, '흥국화재'], [/흥국생명/, '흥국생명'], [/KB\s*(손|손해)/i, 'KB손보'], [/KB\s*(라이프|생명)|푸르덴셜/i, 'KB라이프'], [/한화\s*(손|손해)/, '한화손보'], [/한화생명/, '한화생명'], [/KDB/i, 'KDB생명'], [/DB\s*(손|손해)|동부화재/i, 'DB손보'], [/DB\s*생명|동부생명/i, 'DB생명'], [/삼성화재/, '삼성화재'], [/삼성생명/, '삼성생명'], [/라이나\s*(손|손해)|처브\s*(손|손해)/, '라이나손보'], [/라이나생명/, '라이나생명'], [/처브\s*라이프/, '처브라이프'], [/농협\s*(손|손해)|NH\s*농협\s*손/i, '농협손보'], [/농협\s*생명|NH\s*농협\s*생명/i, '농협생명'], [/하나\s*(손|손해)/, '하나손보'], [/하나\s*생명/, '하나생명'], [/미래에셋/, '미래에셋생명'], [/카디프|BNP/i, '카디프생명'], [/메트라이프/, '메트라이프'], [/ABL/i, 'ABL생명'], [/i\s*M\s*라이프|DGB생명/i, 'iM라이프'], [/신한(라이프|생명)|오렌지라이프/, '신한라이프'], [/동양생명/, '동양생명'], [/교보생명/, '교보생명'], [/AIA/i, 'AIA생명']];
   function coKey(s){ s = String(s || ''); for (var i = 0; i < CO_KEYS.length; i++) if (CO_KEYS[i][0].test(s)) return CO_KEYS[i][1]; return s.replace(/\s|\(주\)|주식회사|보험/g, ''); }
   function cdFind(name){ var k = coKey(name); return (CD.d && CD.d.cos || []).find(function(c){ return c.key === k; }) || null; }
   var CD_ROLES = ['부지점장', '지점장', '설계매니저', '야간매니저', '교육매니저', '지원실장', '일반청약매니저', '매니저', '총무', '차장', '팀장', '프로'];
@@ -20138,8 +20200,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         (IS_DESKTOP ? '' : '<a class="pb" href="tel:' + cdTel(p.ph) + '">📞 전화</a><a class="pb" href="sms:' + cdTel(p.ph) + '">💬 문자</a><button type="button" class="pb kk" data-cdkk="' + esc(c.key) + '|' + i + '">카톡</button>') + '<button type="button" class="pb" data-cdadd="' + esc(c.key) + '|' + i + '">👤 저장</button><button type="button" class="pb" data-cdcard="' + esc(c.key) + '|' + i + '" title="보험사 · 이름 · 직함 + 번호를 복사">복사</button></span></div>'; }).join('') +   // 복사 = "미래에셋 김영주 야간매니저" + 다음 줄에 번호 (2026-11-17)
       (c.svc.length ? '<div class="cds">' + c.svc.map(function(s){ return '<div class="cdsv"><span class="cdl">' + esc(s.l) + '</span><span class="cdv">' + s.phs.map(function(p){ return tb(p); }).join('') + (s.mails || []).map(function(m){ return '<span class="cdn"><b>' + esc(m) + '</b><button type="button" class="pb" data-cdcp="' + esc(m) + '">복사</button></span>'; }).join('') + '</span></div>'; }).join('') + '</div>' : '') +
       c.links.map(function(l, i){ return '<div class="cdlk"><span class="cdl">🔗 ' + esc(l.l) + '</span><span class="cda"><button type="button" class="pb" data-cdopen="' + esc(l.u) + '">열기</button><button type="button" class="pb gold" data-cdlink="' + esc(c.key) + '|' + i + '">💬 고객에게 카톡</button><button type="button" class="pb" data-cdcp="' + esc(l.u) + '">복사</button></span></div>'; }).join('') +
+      arsLine(arsOf(c.key)) +
       (c.notes.length ? '<details class="cdnote"><summary>안내 ' + c.notes.length + '줄</summary><p>' + c.notes.map(esc).join('<br>') + '</p></details>' : '') +
       (c.people.length > 1 ? '<button type="button" class="btn" data-cdaddco="' + esc(c.key) + '">👤 ' + esc(c.n) + ' 담당자 모두 연락처 파일로</button>' : '') + '</div></details>';
+  }
+  // 📞 해지·해약 ARS 누르는 번호 순서 (2026-12-31 대표님 "보험사 연락처 · 전화 - 보험사에 이걸 토대로 기능 추가" · 자료 ars.js)
+  function arsOf(key){ var L = (window.Ars && Ars.list) || []; for (var i = 0; i < L.length; i++) if (coKey(L[i].n) === key) return L[i]; return null; }
+  function arsSeq(s){ return esc(s).split(' ').map(function(w){ return /^[0-9*]$/.test(w) ? '<i class="arn">' + w + '</i>' : w; }).join(' '); }
+  function arsGrade(a){ var g = (Ars.grade || {})[a.g] || ['', 'm']; return '<span class="argr ' + g[1] + '">' + g[0] + '</span>'; }
+  function arsLine(a){ if (!a) return ''; return '<div class="cdars"><span class="cdl">📞 해지·해약 ARS</span><span class="cdn"><b>' + esc(a.ph) + '</b>' + (IS_DESKTOP ? '' : '<a class="pb" href="tel:' + cdTel(a.ph) + '">📞</a>') + '<button type="button" class="pb" data-cdcp="' + esc(a.ph) + '">복사</button></span><span class="arsq">' + arsSeq(a.seq) + '</span>' + arsGrade(a) + '</div>'; }
+  function arsBox(q){
+    if (!window.Ars) return '';
+    var L = Ars.list.filter(function(a){ if (CD.k !== 'all' && a.k !== CD.k) return false; return !q || qHit(a.n + ' ' + a.old + ' ' + a.ph + ' ' + a.seq + ' 해지 해약 ARS', qToks(q)); });
+    if (!L.length) return '';
+    return '<details class="arsbox"' + (q || CD.ars ? ' open' : '') + ' data-arsbox="1"><summary>📞 <b>해지·해약 ARS 누르는 번호 순서</b><small>' + L.length + '곳 · ' + esc(Ars.date) + ' 기준</small></summary>' +
+      '<div class="arslist">' + L.map(function(a){ return '<div class="arsr"><span class="tag ' + (a.k === '생명' ? 'b' : '') + '">' + a.k + '</span><span class="arsn"><b>' + esc(a.n) + '</b>' + (a.old ? '<small>' + esc(a.old) + '</small>' : '') + '</span>' +
+        '<span class="cdn"><b>' + esc(a.ph) + '</b>' + (IS_DESKTOP ? '' : '<a class="pb" href="tel:' + cdTel(a.ph) + '">📞 전화</a>') + '<button type="button" class="pb" data-cdcp="' + esc(a.ph) + '">복사</button></span>' +
+        '<span class="arsq">' + arsSeq(a.seq) + '</span>' + arsGrade(a) + '</div>'; }).join('') + '</div>' +
+      '<div class="note">' + esc(Ars.src) + ' 고객의 해지 문의를 돕는 용도이며, 다른 보험으로 갈아타게 하려고 해지를 권하는 것은 보험업법 제97조(부당 승환) 문제가 될 수 있습니다.</div></details>';
   }
   function cdTeamNote(){
     if (CDT.st === 'ok') return '<p class="note cdteam on">👥 <b>팀 공유 켜짐</b> · 팀원 누구든 새 글을 넣으면 모두의 앱에 자동으로 들어옵니다 (기준일이 새 글이 이김)</p>';
@@ -20152,15 +20230,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     S.cur = null; S.data = null; S.view = 'codir'; $('shell').classList.add('has-c'); armBack(); renderList();
     var d = CD.d, old = d.cos.length && (d.date || '').slice(0, 7) < todayStr().slice(0, 7), head = '<div class="chead"><button class="btn back" type="button" data-act="back">‹ 목록</button><h2 data-i="☎">전화</h2><span class="cmeta">' + (d.cos.length ? '보험사 ' + d.cos.length + '곳' + (d.date ? ' · ' + esc(d.date) + ' 기준' : '') : '지점장·매니저·인콜·청구 번호') + '</span></div>' + ctSeg('codir') +
       (d.cos.length ? '<div class="cdupd' + (old ? ' old' : '') + '"><span>' + (old ? '📅 <b>' + (+String(d.date).slice(5, 7)) + '월 기준</b> 연락처입니다 · 이번 달 새 글을 받으면 바꿔 주세요' : '📅 매달 새 연락처 글을 받으면 카톡에서 <b>전체 복사</b> 후 오른쪽 버튼 한 번') + '</span><button type="button" class="' + (old ? 'go' : 'btn') + '" data-cdclip="1">📋 복사한 글로 업데이트</button></div>' : '');
-    if (!d.cos.length) { $('main').innerHTML = head + '<section class="pcard"><p>아직 연락처가 없습니다. 팀원 누군가 넣으면 <b>여기에 자동으로</b> 들어옵니다. 먼저 받으셨다면 카톡의 <b>보험사 지점장 · 설계매니저 연락처</b> 글을 붙여 넣어 주세요 (팀원 모두에게 같이 들어갑니다).</p><button type="button" class="go" data-cdimp="1">📋 연락처 글 붙여넣기</button></section>'; window.scrollTo(0, 0); if (!CD.tried) { CD.tried = 1; cdTeamPull(true); } return; }
+    if (!d.cos.length) { $('main').innerHTML = head + '<section class="pcard"><p>아직 연락처가 없습니다. 팀원 누군가 넣으면 <b>여기에 자동으로</b> 들어옵니다. 먼저 받으셨다면 카톡의 <b>보험사 지점장 · 설계매니저 연락처</b> 글을 붙여 넣어 주세요 (팀원 모두에게 같이 들어갑니다).</p><button type="button" class="go" data-cdimp="1">📋 연락처 글 붙여넣기</button></section>' + arsBox(''); var ab0 = $('main').querySelector('details.arsbox'); if (ab0) ab0.ontoggle = function(){ CD.ars = ab0.open; }; window.scrollTo(0, 0); if (!CD.tried) { CD.tried = 1; cdTeamPull(true); } return; }
     if (Date.now() - (CD.pulled || 0) > 3600e3) { CD.pulled = Date.now(); cdTeamPull(true); }
     var q = CD.q.trim(), list = d.cos.filter(function(c){ if (CD.k !== 'all' && c.k !== CD.k) return false; if (!q) return true; return qHit(c.n + ' ' + c.key + ' ' + c.k + ' ' + c.people.map(function(p){ return p.nm + p.role + p.ph; }).join(' ') + ' ' + c.svc.map(function(s){ return s.l; }).join(' ') + ' ' + c.links.map(function(l){ return l.l; }).join(' '), qToks(q)); });
     var all = []; d.cos.forEach(function(c){ all = all.concat(cdPeopleOf(c)); });
     $('main').innerHTML = head + '<div class="cdtool"><input type="search" id="cdQ" placeholder="보험사 · 이름 · 인콜 · 청구 검색" value="' + esc(CD.q) + '"><span class="stb" role="group">' + ['all', '손해', '생명'].map(function(k){ return '<button type="button" data-cdk="' + k + '" aria-pressed="' + (CD.k === k) + '">' + (k === 'all' ? '전체' : k) + '</button>'; }).join('') + '</span></div>' +
+      arsBox(q) +
       '<div class="cdlist">' + (list.map(function(c){ return cdCard(c, !!q || CD.open === c.key); }).join('') || '<p class="note">찾는 보험사가 없습니다</p>') + '</div>' +
       '<div class="cdfoot"><button type="button" class="btn" data-cdimp="1">🔄 새 글로 바꾸기</button><button type="button" class="btn" data-cdall="1">👤 전체 ' + all.length + '명 연락처 파일 (.vcf)</button>' + (ROLE.admin && d.raw && CDT.st !== 'ok' ? '<button type="button" class="btn" data-cdteam="1">📤 팀원에게 보내기 (카톡)</button>' : '') + '</div>' + cdTeamNote() +
       '<p class="note">💡 고객 화면 보장 목록의 보험사 이름 옆 <b>📇</b>, 설계 요청 창의 <b>매니저에게 문자</b>로도 바로 연락할 수 있습니다.</p>';
     window.scrollTo(0, 0);
+    var ab = $('main').querySelector('details.arsbox'); if (ab) ab.ontoggle = function(){ if (!CD.q.trim()) CD.ars = ab.open; };
     var qi = $('cdQ'); qi.oninput = function(){ CD.q = this.value; clearTimeout(CD.t); CD.t = setTimeout(function(){ var p = qi.selectionStart; showCoDir(); var n = $('cdQ'); n.focus(); try { n.setSelectionRange(p, p); } catch(e){} }, 250); };
     if (CD.open) { var el = $('main').querySelector('[data-cdco="' + CD.open + '"]'); if (el) setTimeout(function(){ el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); CD.open = ''; }
   }
@@ -21222,7 +21302,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('dlgBox').querySelectorAll('[data-fav]').forEach(function(b){ b.onclick = function(){ FIND.go(fav[+b.dataset.fav]); }; });
   }
   // 🔍 통합 검색 (finder.js · 2026-11-17 대표님 요청): 모든 메뉴·환경설정·고객 추가/보기 항목 + 고객 이름을 한 칸에서. 기기 안에서만 찾음
-  var FIND_KW = { '#eveBtn': '저녁 야간 밤 6시 콜센터 마감 보장 범위 뇌혈관 뇌졸중 뇌출혈 허혈성 급성심근경색 청약서 부본 증권 고지', '#ykBtn': '약관 약관찾기 약관 보기 약관 검색 공시실 상품 약관 PDF 보험 큐레이터 큐레이터 상품요약서 사업방법서 기존 계약 가입 상품', '#doorBtn': '돌방 돌격 방문 개척 현장 영업 소개 시각자료 용종 고지 위반 해지 환급금 QR 무료 조회 대본', '#impBtn':'가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
+  var FIND_KW = { '#eveBtn': '저녁 야간 밤 6시 콜센터 마감 보장 범위 뇌혈관 뇌졸중 뇌출혈 허혈성 급성심근경색 청약서 부본 증권 고지', '#ykBtn': '약관 약관찾기 약관 보기 약관 검색 공시실 상품 약관 PDF 보험 큐레이터 큐레이터 상품요약서 사업방법서 기존 계약 가입 상품', '#doorBtn': '돌방 돌격 방문 개척 현장 영업 소개 시각자료 용종 고지 위반 해지 환급금 QR 무료 조회 대본', '#impBtn':'가져오기 올리기 업로드 넣기 파일 첨부 불러오기 보유계약 리스트 계약 리스트 엑셀 출금방 알림톡 카톡 내보내기 병력 PDF 압축 zip 보장분석 가입제안서 알마인드 고객표 연락처 드래그 끌어다 놓기 던지기', '#helpBtn': '도움 서비스 접점 숨은 돈 잠자는 돈 찾아주기 찾아 드리기 숨은보험금 휴면보험금 내보험찾아줌 카드포인트 여신금융협회 라이프캐치 실손 미청구 환급금 환급 보험큐레이터 큐레이터 약관 어카운트인포 휴면예금 통신비 미환급금 스마트초이스 건강보험 본인부담상한 정부24 국세 지방세 실손24 내보험다보여 파인 자동차보험 과납', '#routeBtn': '이동 시간 이동시간 동선 길찾기 네비 내비 카카오맵 거리 몇분 소요 운전 차 지도 오늘 내일 상담 지역', '#cardBtn': '명함 내명함 모바일명함 온라인명함 디지털명함 프로필 사진 얼굴 직급 연락처 등록번호 자격 소개', '#briefBtn': '할 일 아침 텔레그램 미처리 브리핑', '#polBtn': '보유계약 계약 장부 실효 실효관리 부활 미납 연체 수금 최종납입 증권번호 보험료 계약금액 증권 전달 엑셀', '#dvBtn': '증권 전달 증권전달 미전달 전달 완료 전달일 전달 약속 증권 줬는지 안 준 증권 출금방 알림톡 청약 중 프로세스 고객별 계약', '#bulkMemoBtn': '메모 일괄 여러 명 한번에', '#wcBtn': '주간 마감 위클리 보고 주마감', '#wkMenu': '실적 주간 보고 통계 숫자 팀장', '#callBtn': '통화 연습 롤플레이 AI 전화 가상 고객 사투리', '#propMenu': '제안서 설계 사진 기록', '#coDirBtn': '지점장 매니저 인콜 청구 팩스 번호 전화번호 원수사 콜센터 해지 해약 ARS 해지전화 상담원 연결 누르는 번호', '#piBtn': '담보 비교 한도 보험료 원수사 문자 공시', '#fxCalcBtn': '달러 환율 종신 연금 적금 비교 계산기 저축 상담', '#mdBtn': '추천 상품 엠디 픽 노트', '#mdbBtn': '담보 한도 백과 스펙 엠디', '#mateBtn': '동료 팀원 교환 보내기 접속 한마디', '#gchip': '레벨 퀘스트 배지 게임 경험치', '#bugMenu': '오류 신고 건의 불편 버그 아이디어 건의사항', '#arcBtn': '타워 게임 아케이드',
     '#connBtn': '구글 드라이브 동기화 위치 마이크 알림 AI 키 지도 권한 캘린더 통화 자동 정리 녹음 연결', '.sfoot [data-act="ntSet"]': '알림 푸시 생일 갱신 소식', '[data-sync="signout"]': '로그아웃 계정 로그인 구글', '#themeBtn': '다크 라이트 어두운 밝은 테마 화면 색 모드 블랙 화이트 검정 검은 흰색 하얀 까만 가시성 눈부심 야간', '#fullBtn': '전체 화면 풀스크린 태스크바 내비게이션 뒤로가기 홈 단추 숨기기 폴드 게임', '#keysBtn': '키보드 단축키', '#apkBtn': '앱 설치 업데이트 버전 APK 안드로이드 휴대폰', '#bkOut': '백업 저장 내보내기 파일', '#bkIn': '복원 불러오기 백업 파일', '#sample': '예시 샘플 데모 가상', '#lockBtn': '잠금 비밀번호 잠그기', '#privBtn': '개인정보 동의 통계 약관 방침',
     '#admBtn': 'OTP 입장 코드 사용자 발급 정지 관리자', '#annBtn': '공지 공지사항 알림 전체 팀원 모두 안내 방송', '#bioBtn': '지문 얼굴 생체 인증 페이스 아이디 바이오 잠금 해제 비밀번호 없이', '#pnBtn': '패치노트 업데이트 새 기능 새로운 기능 변경 사항 추가 기능 뭐가 바뀌었','#cuBtn': '액션콜 사용 현황 통계 팀원 누가 몇 분 통화 시간 요금 한도 회사 연결 AI 전화', '#teamSetBtn': '팀 서버 앱스 스크립트 코드 업데이트', '[data-nx="setup"]': 'NHC 본사 보장분석부서 연결',
     'add:all': '가져오기 불러오기 파일 업로드 넣기 엑셀 알마인드 마인드맵 보유계약 연락처 vcf 보장분석 PDF 알림톡 카톡 내보내기 DB 디비 북마크 붙여넣기 한꺼번에 통합', 'add:form': '새 고객 신규 등록 입력', 'add:paste': '붙여넣기 카톡 메모 복사', 'add:cam': '명함 사진 카메라 글자 읽기', 'add:pick': '연락처 주소록', 'add:vcf': '연락처 파일 vcf 주소록 메모', 'add:db': 'AFG DB 디비 배분 회사 회사DB 연동 동기화 북마크 휴대폰 폰', 'add:xlsx': '엑셀 고객표 가져오기', 'add:emm': '알마인드 마인드맵', 'add:cov': '보장분석 PDF 메리츠 KB 여러 명', 'add:pol': '계약 리스트 보유계약 엑셀 증권 수납 장부 넣기', 'add:note': '보험사 알림톡 카톡 카카오톡 내보내기 입금 완료 체결 증권번호 증서번호 보험료 계약금액 영업지원 미래에셋 메리츠', 'add:reg': '보험사 등록 팩스 고객등록 동의서',
@@ -25584,6 +25664,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="ae6729cb7376";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="7a3558012c72";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
