@@ -4376,6 +4376,27 @@ html.split .tabbar svg{width:24px;height:24px}
 .argr.g{color:#2e8b57}.argr.m{color:var(--mute)}.argr.r{color:#c0392b}
 .cdars{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 .arsbox .note{padding:0 14px 12px;font-size:13.5px}
+/* 💥 계산기 큰 숫자 (2026-12-31 대표님 "임팩트 있게 · 최고 예상 금액 · 가시성") — 색은 금색 강조 + 변수 */
+.fxbig{position:relative;margin:12px 0 14px;padding:18px 18px 14px;border-radius:18px;border:2px solid #e0a43a;background:linear-gradient(135deg,rgba(224,164,58,.22),rgba(224,164,58,.06) 60%);box-shadow:0 6px 22px rgba(224,164,58,.18);overflow:hidden}
+.fxbig .fxbt{font-size:15px;font-weight:700;color:var(--ink2)}
+.fxbig .fxbn{font-size:clamp(34px,9vw,58px);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.fxbig .fxbs{font-size:17px;font-weight:600;color:var(--ink)}
+.fxbig .fxbs b{font-weight:800}.fxbig .fxbs b.g{color:#b9770e;font-size:20px}
+:root[data-theme="dark"] .fxbig .fxbs b.g{color:#f0b84c}
+.fxbig .fxbc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fxbig .fxbc span{font-size:14.5px;padding:5px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.fxbig .fxbc span.up{border-color:#3fae7a;color:#1f7a50;background:rgba(63,174,122,.1)}
+:root[data-theme="dark"] .fxbig .fxbc span.up{color:#7fd8a9}
+.fxbig .fxbc span.dn{border-color:#d9534f;color:#b03a36;background:rgba(217,83,79,.08)}
+:root[data-theme="dark"] .fxbig .fxbc span.dn{color:#ff9a96}
+.fxbig .fxba{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.5}
+.fxshow .fxbig .fxbn{font-size:clamp(44px,8vw,80px)}.fxshow .fxbig .fxbs{font-size:22px}.fxshow .fxbig .fxbc span{font-size:18px}
+.fxhero>div:not(.hi){opacity:.85}
+.fxhero .hi b{color:#b9770e}:root[data-theme="dark"] .fxhero .hi b{color:#f0b84c}
+.fxb:not(.hl) i{opacity:.55}
+.fxb.hl i{box-shadow:0 0 0 2px rgba(224,164,58,.45)}
+.fxb.hl em{font-weight:800;color:#b9770e;font-size:13.5px}:root[data-theme="dark"] .fxb.hl em{color:#f0b84c}
+.fxt tr.tot td b{color:#b9770e;font-size:1.08em}:root[data-theme="dark"] .fxt tr.tot td b{color:#f0b84c}
 
 </style>
 </head>
@@ -12119,6 +12140,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 106, d: '2026-12-31', ic: '💥', t: '계산기 결과를 큰 숫자로', s: '계산기 맨 위에 최대 예상 금액을 큰 숫자(억·만 원)로 보여 줍니다. 낸 돈 대비 몇 배인지, 적금·원화 종신보다 얼마 더인지도 같이 나옵니다. 가정(환급률·공시이율·환율)은 숫자 바로 아래에 늘 같이 나오고, 그래프는 달러 저축전환 막대만 진하게 보입니다.', w: '아래 메뉴 줄 🧮 계산기 → 아무 탭' },
     { id: 105, d: '2026-12-31', ic: '📞', t: '보험사 해지·해약 ARS 누르는 번호 순서', s: '보험사 32곳(손보 13 · 생보·우체국 19)의 대표번호와 해지·해약 상담까지 누르는 번호 순서를 넣었습니다. 번호를 누르면 전화, [복사]는 대표번호만. 근거 표시(공식 · 2차 자료 · 확인 필요)가 같이 나오고, ARS 메뉴는 바뀔 수 있어 통화 때 안내 음성이 기준입니다. 지점 연락처 카드 안에도 그 보험사 줄이 붙습니다.', w: '전화 탭 → 보험사(📇 보험사 연락처) → 맨 위 "📞 해지·해약 ARS"' },
     { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 위쪽에 큰 칸(그림 위·글 아래)으로 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
     { id: 103, d: '2026-12-31', ic: '📈', t: '계산기: 건강체·간편 비교 · 환율 10·20년 그래프', s: '🩺 건강체·간편 탭은 달러종신(7년납) 가입제안서의 해약환급률로 건강체와 간편을 해마다 나란히 보여 줍니다. 📈 환율 10·20년 탭은 2006년부터 원/달러 환율 그래프와 20년 전 · 10년 전 · 1년 전 · 지금의 달러 원화 가치를 보여 줍니다(한국은행 기준). 달러 저축전환에는 공시이율 예시 단추(최저보증 · 평균 · 현재 · 엑셀)와 제안서 방식(계약관리비용 뺀) 줄이 생겼습니다.', w: '아래 메뉴 줄 🧮 계산기 → 🩺 건강체·간편 / 📈 환율 10·20년 / 💵 달러 저축전환' },
@@ -20951,7 +20973,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   function fxBars(rows){
     var keys = [['P', '납입 원금', 'var(--ink2)'], ['sav', '적금', '#8a9bb0'], ['won', '원화 종신', '#3fae7a'], ['usd', '달러 저축전환', '#e0a43a']];
     var mx = 0; rows.forEach(function(r){ keys.forEach(function(k){ if (isFinite(r[k[0]]) && r[k[0]] > mx) mx = r[k[0]]; }); }); if (!mx) return '';
-    return '<div class="fxbars">' + rows.map(function(r){ return '<div class="fxbg"><div class="fxbcol">' + keys.map(function(k){ var x = r[k[0]]; return '<div class="fxb" title="' + k[1] + '"><i style="height:' + (isFinite(x) ? Math.max(2, x / mx * 100) : 0) + '%;background:' + k[2] + '"></i><em>' + (isFinite(x) ? fxMan(x).replace('만', '') : '') + '</em></div>'; }).join('') + '</div><b>' + r.k + '년</b></div>'; }).join('') + '</div><div class="fxleg">' + keys.map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('') + '<span class="note">단위: 만 원</span></div>';
+    return '<div class="fxbars">' + rows.map(function(r){ return '<div class="fxbg"><div class="fxbcol">' + keys.map(function(k){ var x = r[k[0]]; return '<div class="fxb' + (k[0] === 'usd' ? ' hl' : '') + '" title="' + k[1] + '"><i style="height:' + (isFinite(x) ? Math.max(2, x / mx * 100) : 0) + '%;background:' + k[2] + '"></i><em>' + (isFinite(x) ? fxMan(x).replace('만', '') : '') + '</em></div>'; }).join('') + '</div><b>' + r.k + '년</b></div>'; }).join('') + '</div><div class="fxleg">' + keys.map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('') + '<span class="note">단위: 만 원</span></div>';
   }
   // 📈 원/달러 연평균 환율 선(2006~2026) + 그해 마지막 고시 점 + 지금 선
   function fxHistSvg(){
@@ -21012,15 +21034,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         '<h5>중도인출 · 추가납입</h5><ul><li>인출 수수료: 인출금액의 0.2%와 2달러 중 작은 금액 · 연 4회까지 면제 · 100달러 이상 10달러 단위</li><li>한 달 2회까지, 계약 후 10년 안 총 인출은 실제 낸 보험료 총액 이내 · 인출 후 해약환급금이 기본보험료의 20% 이상</li><li>중도인출하면 보험금·해약환급금이 줄어들 수 있음</li><li>추가납입은 수시로 가능, 수수료 없음 · 한도 = 기본보험료 총액 + 추가납입 한도 (인출한 만큼 한도에 더함)</li></ul>' +
         '<p class="note">예시: 40세 남자, 저해약환급금형, 일반심사형, 7년납, 가입금액 10만 달러, 10년+1일 시점 전환 → 해약환급률 124.8%. 상품마다 조건이 다르니 약관·사업방법서를 꼭 확인하세요.</p></div>';
     }
-    return h;
+    return '<div id="fxBigAt"></div>' + h;
   }
+  // 💥 큰 숫자 한 줄 (2026-12-31 대표님: "임팩트 있게 · 최고 예상 금액으로 · 가시성 좋게") — 가정은 숫자 바로 아래에 늘 같이 (예시라는 표시를 빼지 않는다)
+  function fxEok(n){ if (!isFinite(n)) return '–'; var a = Math.abs(Math.round(n / 10000)), e = Math.floor(a / 10000), m = a % 10000; return (n < 0 ? '-' : '') + (e ? e + '억' + (m ? ' ' + m.toLocaleString('ko-KR') + '만' : '') : m.toLocaleString('ko-KR') + '만') + '원'; }
+  function fxBig(o){
+    return '<div class="fxbig' + (o.down ? ' down' : '') + '"><div class="fxbt">' + o.t + '</div><div class="fxbn">' + o.n + '</div>' +
+      (o.sub ? '<div class="fxbs">' + o.sub + '</div>' : '') + (o.chips && o.chips.length ? '<div class="fxbc">' + o.chips.map(function(c){ return '<span' + (c[1] ? ' class="' + c[1] + '"' : '') + '>' + c[0] + '</span>'; }).join('') + '</div>' : '') +
+      (o.as ? '<div class="fxba">' + o.as + '</div>' : '') + '</div>';
+  }
+  function fxX(a, b){ return b > 0 ? (a / b).toFixed(1).replace(/\.0$/, '') + '배' : ''; }
   function fxRow(l, vals, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th>' + l + '</th>' + vals.map(function(x){ return '<td>' + x + '</td>'; }).join('') + '</tr>'; }
   function fxOut(){
     var o = $('fxOut'); if (!o) return; var v = fxLoad(), h = '';
     if (FXC.tab === 'cmp') {
       var m = fxCmp(v); if (!m) { o.innerHTML = '<p class="note">월 납입액을 넣으면 바로 비교됩니다.</p>'; return; }
       var best = m.rows[m.rows.length - 1];
-      h = '<div class="fxhero"><div><small>' + m.y + '년 동안 낸 원금</small><b>' + fxMan(m.P) + '원</b></div><div><small>20년 뒤 · 적금</small><b>' + fxMan(m.rows[2].sav) + '</b></div><div><small>20년 뒤 · 원화 종신</small><b>' + fxMan(m.rows[2].won) + '</b></div><div class="hi"><small>20년 뒤 · 달러 저축전환</small><b>' + fxMan(m.rows[2].usd) + '</b></div></div>' + fxBars(m.rows) +
+      h = fxBig({ t: best.k + '년 뒤 최대 예상 · 달러 저축전환', n: fxEok(best.usd), sub: '낸 돈 <b>' + fxEok(m.P) + '</b> → <b class="g">' + fxX(best.usd, m.P) + '</b>',
+        chips: [['적금보다 <b>+' + fxEok(best.usd - best.sav) + '</b>', 'up'], ['원화 종신보다 <b>+' + fxEok(best.usd - best.won) + '</b>', 'up'], ['20년 뒤 <b>' + fxEok(m.rows[2].usd) + '</b>']],
+        as: '가정 예시: 10년째 환급률 ' + esc(v.r7) + '% · 전환 후 공시이율 ' + esc(v.ir) + '% · 환율 ' + esc(v.fx) + '% · 실제 금액은 설계서 기준 · 환율이 내리면 줄어듭니다' }) +
+        '<div class="fxhero"><div><small>' + m.y + '년 동안 낸 원금</small><b>' + fxMan(m.P) + '원</b></div><div><small>20년 뒤 · 적금</small><b>' + fxMan(m.rows[2].sav) + '</b></div><div><small>20년 뒤 · 원화 종신</small><b>' + fxMan(m.rows[2].won) + '</b></div><div class="hi"><small>20년 뒤 · 달러 저축전환</small><b>' + fxMan(m.rows[2].usd) + '</b></div></div>' + fxBars(m.rows) +
         '<table class="fxt"><tr><th></th>' + m.rows.map(function(r){ return '<th>' + r.k + '년</th>'; }).join('') + '</tr>' +
         fxRow('적금 → 같은 이율로 계속', m.rows.map(function(r){ return fxMan(r.sav) + '<small>' + fxP(r.sav / r.P) + '</small>'; })) +
         fxRow('원화 종신 (확정금리)', m.rows.map(function(r){ return fxMan(r.won) + '<small>' + fxP(r.won / r.P) + '</small>'; })) +
@@ -21029,19 +21062,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     } else if (FXC.tab === 'won') {
       var pw = fxN(v.pay); if (!(pw > 0)) { o.innerHTML = '<p class="note">월 납입액을 넣어 주세요.</p>'; return; }
       var Pw = pw * 84, yy = [1, 3, 5, 7, 10, 15, 20, 30, 40, 50, 60];
-      h = '<div class="fxhero"><div><small>7년 동안 낸 원금</small><b>' + fxMan(Pw) + '원</b></div><div><small>7년 (납입 완료)</small><b>' + fxMan(Pw * 0.9) + '</b></div><div class="hi"><small>10년</small><b>' + fxMan(Pw * 1.195) + '</b></div><div><small>20년</small><b>' + fxMan(Pw * 1.344) + '</b></div></div>' +
+      h = fxBig({ t: '30년 뒤 예상 해약환급금 · 원화 종신', n: fxEok(Pw * wonRt(30)), sub: '낸 돈 <b>' + fxEok(Pw) + '</b> → <b class="g">' + fxP(wonRt(30)) + '</b>', chips: [['10년 <b>' + fxEok(Pw * 1.195) + '</b> (119.5%)', 'up'], ['20년 <b>' + fxEok(Pw * 1.344) + '</b>']], as: '설명서 예시 환급률 기준 · 7년 안에 해지하면 원금보다 적습니다' }) +
+        '<div class="fxhero"><div><small>7년 동안 낸 원금</small><b>' + fxMan(Pw) + '원</b></div><div><small>7년 (납입 완료)</small><b>' + fxMan(Pw * 0.9) + '</b></div><div class="hi"><small>10년</small><b>' + fxMan(Pw * 1.195) + '</b></div><div><small>20년</small><b>' + fxMan(Pw * 1.344) + '</b></div></div>' +
         '<table class="fxt one"><tr><th>경과</th><td>예상 해약환급금 · 환급률</td></tr>' + yy.map(function(y){ var r = wonRt(y); return fxRow(y + '년', ['<b>' + fxMan(Math.min(y, 7) * pw * 12 * r) + '</b><small>' + fxP(r) + '</small>'], y === 10 ? 'tot' : (y < 7 ? 'sub' : '')); }).join('') + '</table>' +
         '<div class="fxinfo"><h5>신한 (간편가입)모아더드림Plus종신 핵심</h5><ul><li><b>확정금리</b>: 10년 이내 연복리 2.75% · 10년 초과 1.50% (금리가 내려가도 그대로)</li><li><b>보너스</b>: 7년 납입완료 때 환급률 90%, 10년 시점 119.5%로 맞춰 주고(장기유지보너스 I), 20년에 한 번 더(장기유지보너스 II · 7년납 합산보너스 36.5%)</li><li><b>사망보험금 체증</b>: 7년까지 가입금액 100% → 7년부터 매년 5%씩 → 27년부터 200%</li><li><b>납입 끝난 뒤</b>: 계약자적립액 인출 연 12회(수수료 없음, 인출 후 적립액 ≥ 연간 기본보험료) · 추가납입특약Ⅱ로 수시 추가납입(공시이율 적립)</li><li><b>New연금전환특약</b>: 계약 5년 지나면 30~85세에 연금으로 전환(종신·확정·상속형)</li><li><b>주의</b>: 해약환급금 일부지급형 — 7년 안에 해지하면 일반형의 50%만(3년 36.7%, 5년 39.4%) · 보장성보험이라 저축 목적에는 맞지 않다는 설명 필수</li></ul></div>' +
         '<p class="note">설명서 예시(간편심사형·여자 34세·월 100만 원 7년납) 환급률을 월 납입액에 곱한 값입니다. 7년 90%·10년 119.5%는 나이와 상관없이 같고, 그 밖의 해는 나이·성별에 따라 조금 다릅니다. 정확한 금액은 가입설계서로 확인하세요.</p>';
     } else if (FXC.tab === 'fix') {
       var q = fxFix(v); if (q.err) { o.innerHTML = '<p class="ferr">' + esc(q.err) + '</p>'; return; }
-      h = '<div class="fxhero"><div><small>원화환산보험료 (기준)</small><b>' + fxW(q.won0) + '</b></div><div><small>미화 기본보험료</small><b>$' + q.usd.toFixed(2) + '</b></div><div class="hi"><small>매월 고정 납입</small><b>' + fxW(q.fixp) + '</b></div><div><small>이 환율을 넘으면 고정액보다 커짐</small><b>' + Math.round(q.be).toLocaleString('ko-KR') + '원</b></div></div>' +
+      h = fxBig({ t: '매월 내는 돈은 이 금액으로 고정', n: fxW(q.fixp), sub: '1달러가 <b>' + Math.round(q.be).toLocaleString('ko-KR') + '원</b>이 넘기 전까지는 더 내지 않습니다', chips: [['원화환산보험료 ' + fxW(q.won0)], ['미화 $' + q.usd.toFixed(2)]], as: '환율이 낮아 남는 돈은 달러로 더 쌓입니다' }) +
+        '<div class="fxhero"><div><small>원화환산보험료 (기준)</small><b>' + fxW(q.won0) + '</b></div><div><small>미화 기본보험료</small><b>$' + q.usd.toFixed(2) + '</b></div><div class="hi"><small>매월 고정 납입</small><b>' + fxW(q.fixp) + '</b></div><div><small>이 환율을 넘으면 고정액보다 커짐</small><b>' + Math.round(q.be).toLocaleString('ko-KR') + '원</b></div></div>' +
         '<table class="fxt"><tr><th>환율</th><th>원화환산보험료</th><th>이번 달 내는 돈</th><th>남는 돈 → 달러로 적립</th></tr>' + q.sc.map(function(x){ return '<tr' + (x.now ? ' class="tot"' : '') + '><th>' + Math.round(x.r).toLocaleString('ko-KR') + '원' + (x.now ? ' (지금)' : x.d ? ' (' + (x.d > 0 ? '+' : '') + Math.round(x.d) + '%)' : ' (신청일)') + '</th><td>' + fxW(x.conv) + '</td><td>' + fxW(x.pay) + '</td><td>' + (x.diff >= 0 ? fxW(x.diff) : '<span class="ferr">' + fxW(-x.diff) + ' 부족 → 적립액에서 자동 인출</span>') + '</td></tr>'; }).join('') + '</table>' +
         '<div class="fxinfo"><h5>원화고정납입 옵션 설명</h5><ul><li>원화환산보험료(미화 기본보험료 × 신청일 납입기준환율)의 <b>110~130%를 매월 같은 원화</b>로 냅니다 (천 원 단위).</li><li>환율이 낮아 남는 돈은 <b>원화고정납입용 추가보험료</b>로 달러 적립됩니다 — 환율이 쌀 때 달러를 더 모으는 효과.</li><li>환율이 올라 환산보험료가 고정액보다 커지면, 그 차액(고정납초과보험료)은 쌓아 둔 추가 적립액에서 <b>자동 중도인출</b>되어 냅니다. 적립액이 모자라면 회사가 안내하고 고정액을 다시 정하거나 환산보험료를 내야 합니다.</li><li>원화고정납입옵션과 고정납초과보험료 자동인출 옵션은 <b>같이 신청·같이 해지</b>만 됩니다.</li></ul></div>';
     } else if (FXC.tab === 'fx') {
       var c = fxCalc(v); if (!c) { o.innerHTML = '<p class="note">월 납입액과 환급률을 넣으면 바로 계산됩니다.</p>'; return; }
-      var cs = c.cols, sv = fxSaving({ sp: c.pay, sm: c.y * 12, sr: v.sr, sk: v.sk, st2: v.st2 });
-      h = '<p class="note">단위: 만 원 · 글로 복사하면 원 단위로 나갑니다</p><table class="fxt"><tr><th></th>' + cs.map(function(x){ return '<th>' + x.l + '</th>'; }).join('') + '</tr>' +
+      var cs = c.cols, sv = fxSaving({ sp: c.pay, sm: c.y * 12, sr: v.sr, sk: v.sk, st2: v.st2 }), lc = cs[cs.length - 1];
+      h = fxBig({ t: lc.l + ' 최대 예상 원화 환급금', n: fxEok(lc.total), sub: '낸 돈 <b>' + fxEok(lc.P) + '</b> → <b class="g">' + fxP(lc.ratio) + ' · ' + fxX(lc.total, lc.P) + '</b>',
+        chips: [['원금보다 <b>+' + fxEok(lc.total - lc.P) + '</b>', 'up'], sv ? ['적금 만기 ' + fxEok(sv.net) + '보다 <b>+' + fxEok(lc.total - sv.net) + '</b>', 'up'] : null, ['제안서 방식 ' + fxEok(lc.totf)]].filter(Boolean),
+        as: '가정 예시: 전환 시점 환급률 ' + esc(v[v.yrs == 5 ? 'r5' : 'r7']) + '% · 공시이율 ' + esc(v.ir) + '% · 환율 ' + esc(v.fx) + '% · 공시이율·환율은 바뀝니다' }) +
+        '<p class="note">단위: 만 원 · 글로 복사하면 원 단위로 나갑니다</p><table class="fxt"><tr><th></th>' + cs.map(function(x){ return '<th>' + x.l + '</th>'; }).join('') + '</tr>' +
         fxRow('① 원금 · 총납입액', cs.map(function(x){ return fxMan(x.P); })) +
         fxRow('② 환급 증감분', cs.map(function(x){ return fxMan(x.gain); })) +
         fxRow('　저축전환 후 증가분', cs.map(function(x){ return fxMan(x.after); }), 'sub') +
@@ -21055,8 +21093,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         (sv ? '<div class="fxcmp">같은 돈 ' + fxW(c.pay) + '을 적금(연 ' + esc(v.sr) + '% ' + (v.sk === 'comp' ? '월복리' : '단리') + ', 세금 ' + esc(v.st2) + '%)에 ' + c.y + '년 넣으면 만기 <b>' + fxW(sv.net) + '</b> (' + fxP(sv.net / sv.P) + ') · 적금 탭에서 이율을 바꿀 수 있습니다</div>' : '');
     } else if (FXC.tab === 'hs') {
       var ph = fxN(v.pay); if (!(ph > 0)) { o.innerHTML = '<p class="note">월 납입액을 넣어 주세요.</p>'; return; }
-      var Ph = ph * 84, r10 = HS_RT[7], r20 = HS_RT[9];
-      h = '<div class="fxhero"><div><small>7년 동안 낸 원금</small><b>' + fxMan(Ph) + '원</b></div><div class="hi"><small>10년 1일 · 건강체</small><b>' + fxMan(Ph * r10[2] / 100) + '</b></div><div><small>10년 1일 · 간편</small><b>' + fxMan(Ph * r10[3] / 100) + '</b></div><div><small>20년 차이 (건강체 − 간편)</small><b>' + fxMan(Ph * (r20[2] - r20[3]) / 100) + '</b></div></div>' +
+      var Ph = ph * 84, r10 = HS_RT[7], r20 = HS_RT[9], rl = HS_RT[HS_RT.length - 1];
+      h = fxBig({ t: rl[0] + ' 예상 해약환급금 · 건강체', n: fxEok(Ph * rl[2] / 100), sub: '낸 돈 <b>' + fxEok(Ph) + '</b> → <b class="g">' + rl[2].toFixed(1) + '%</b>', chips: [['간편(유병자) <b>' + fxEok(Ph * rl[3] / 100) + '</b>'], ['10년 1일 <b>' + fxEok(Ph * r10[2] / 100) + '</b>', 'up']], as: '메트라이프 가입제안서(26.12) 환급률 · 건강체 35세 남 · 간편 70세 여' }) +
+        '<div class="fxhero"><div><small>7년 동안 낸 원금</small><b>' + fxMan(Ph) + '원</b></div><div class="hi"><small>10년 1일 · 건강체</small><b>' + fxMan(Ph * r10[2] / 100) + '</b></div><div><small>10년 1일 · 간편</small><b>' + fxMan(Ph * r10[3] / 100) + '</b></div><div><small>20년 차이 (건강체 − 간편)</small><b>' + fxMan(Ph * (r20[2] - r20[3]) / 100) + '</b></div></div>' +
         '<table class="fxt"><tr><th>경과</th><th>건강체 (35세 남)</th><th>간편 (70세 여)</th><th>차이</th></tr>' + HS_RT.map(function(r){ var P = ph * 12 * Math.min(r[1], 7); return fxRow(r[0], ['<b>' + fxMan(P * r[2] / 100) + '</b><small>' + r[2].toFixed(2) + '%</small>', fxMan(P * r[3] / 100) + '<small>' + r[3].toFixed(2) + '%</small>', fxMan(P * (r[2] - r[3]) / 100)], r[4] ? 'tot' : (r[1] < 7 ? 'sub' : '')); }).join('') + '</table>' +
         '<div class="fxpre"><span>이 환급률로 계산</span><button type="button" class="btn" data-fxhs="' + r10[2] + '">건강체 10년 1일 ' + r10[2] + '% → 달러 저축전환</button><button type="button" class="btn" data-fxhs="' + r10[3] + '">간편 10년 1일 ' + r10[3] + '% → 달러 저축전환</button></div>' +
         '<div class="fxinfo"><h5>제안서에서 본 것 (메트라이프 백만인을 위한 달러종신보험Plus 저해약환급금형Ⅱ · 7년납)</h5><ul>' +
@@ -21071,22 +21110,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       var ud = fxN(v.usd); if (!(ud > 0)) { o.innerHTML = '<p class="note">달러 금액을 넣어 주세요.</p>'; return; }
       var r20 = FX_END[2006], r10 = FX_END[2016], r1 = FX_END[2025], rn = FX_NOW.r;
       var pts = [[20, '20년 전 (2006년 말)', r20], [10, '10년 전 (2016년 말)', r10], [1, '1년 전 (2025년 말)', r1], [0, '지금 (' + FX_NOW.d + ')', rn]];
-      h = '<div class="fxhero">' + pts.map(function(p){ return '<div' + (p[0] === 0 ? ' class="hi"' : '') + '><small>' + p[1] + ' · 1달러 ' + p[2].toLocaleString('ko-KR') + '원</small><b>' + fxMan(ud * p[2]) + '원</b></div>'; }).join('') + '</div>' + fxHistSvg() +
+      var hup = ud * (rn - r20);
+      h = fxBig({ t: Math.round(ud).toLocaleString('ko-KR') + '달러의 지금 원화 가치', n: fxEok(ud * rn), sub: '20년 전(' + fxEok(ud * r20) + ')보다 <b class="g">' + (hup >= 0 ? '+' : '') + fxEok(hup) + ' · ▲' + ((rn / r20 - 1) * 100).toFixed(0) + '%</b>', chips: [['10년 전보다 <b>' + ((rn / r10 - 1) * 100 >= 0 ? '▲' : '▼') + Math.abs((rn / r10 - 1) * 100).toFixed(1) + '%</b>', 'up'], ['1년 전보다 <b>' + ((rn / r1 - 1) * 100 >= 0 ? '▲' : '▼') + Math.abs((rn / r1 - 1) * 100).toFixed(1) + '%</b>', rn < r1 ? 'dn' : 'up']], as: '한국은행 ECOS 매매기준율 · 지난 환율이 앞날을 뜻하지 않습니다' }) +
+        '<div class="fxhero">' + pts.map(function(p){ return '<div' + (p[0] === 0 ? ' class="hi"' : '') + '><small>' + p[1] + ' · 1달러 ' + p[2].toLocaleString('ko-KR') + '원</small><b>' + fxMan(ud * p[2]) + '원</b></div>'; }).join('') + '</div>' + fxHistSvg() +
         '<table class="fxt"><tr><th></th><th>' + esc(Math.round(ud).toLocaleString('ko-KR')) + '달러의 원화 가치</th><th>1,000만 원 → 달러</th><th>지금 달러 값은</th></tr>' + pts.map(function(p){ var ch = (rn / p[2] - 1) * 100; return fxRow(p[1].replace(/ \((.*)\)$/, '<small>$1</small>'), [fxW(ud * p[2]), '$' + Math.round(1e7 / p[2]).toLocaleString('ko-KR'), p[0] ? (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(1) + '%' : '–'], p[0] === 0 ? 'tot' : ''); }).join('') + '</table>' +
         '<p class="note">달러 값은 20년 동안 크게 올랐지만 곧게 오르지 않았습니다 — 2007년 연평균 929원 · 2009년 1,276원 · 2014년 1,053원, 최근에도 2024년 말 1,474원 → 지금 1,333원(▼9.6%). 달러보험은 환율이 내릴 때 원화로 받는 돈이 줄어듭니다.</p>' +
         '<p class="note">출처: 한국은행 경제통계시스템(ECOS) 원/달러 매매기준율(2026-12-30 조회) · 연평균은 ECOS 매매기준율을 모은 캐시로지 표(2026-12-24까지) · 2006년 말은 서울외환시장 종가 929.8원(2024-12-30 SBS·디지털타임스 보도). 지난 환율이 앞으로의 환율을 뜻하지 않습니다.</p>';
     } else if (FXC.tab === 'pen') {
       var p = fxPension(v); if (p.err) { o.innerHTML = '<p class="ferr">' + esc(p.err) + '</p>'; return; }
-      h = '<table class="fxt one">' + fxRow('총 납입원금', [fxW(p.P)]) + fxRow('저축전환 나이 · 거치기간', [esc(p.conv) + '세 · ' + esc(p.wait) + '년']) + fxRow('수령 시작 잔액 (환율 제외)', [fxW(p.B0)]) + fxRow('수령 시작 잔액 (환율 포함)', [fxW(p.B)]) +
+      h = fxBig({ t: '누적 수령액 (' + p.yrs + '년)', n: fxEok(p.tot), sub: '낸 돈 <b>' + fxEok(p.P) + '</b> → <b class="g">' + fxP(p.ratio) + '</b>', chips: [p.k ? ['집중수령 매월 <b>' + fxW(p.f) + '</b>', 'up'] : null, ['그 뒤 매월 <b>' + fxW(p.rest) + '</b>']].filter(Boolean), as: '이율·환율 고정 가정 · 종신연금 지급 보장이 아닙니다' }) +
+        '<table class="fxt one">' + fxRow('총 납입원금', [fxW(p.P)]) + fxRow('저축전환 나이 · 거치기간', [esc(p.conv) + '세 · ' + esc(p.wait) + '년']) + fxRow('수령 시작 잔액 (환율 제외)', [fxW(p.B0)]) + fxRow('수령 시작 잔액 (환율 포함)', [fxW(p.B)]) +
         (p.k ? fxRow('집중수령 월 금액 (' + Math.round(p.k / 12) + '년)', ['<b>' + fxW(p.f) + '</b>'], 'tot') : '') + fxRow('이후 월 금액', ['<b>' + fxW(p.rest) + '</b>'], 'tot') +
         fxRow('누적 수령액 (' + p.yrs + '년 · ' + p.n + '회)', ['<b>' + fxW(p.tot) + '</b><small>' + fxM(p.tot) + '</small>']) + fxRow('원금 대비 누적 수령률', ['<b>' + fxP(p.ratio) + '</b>'], 'tot') + '</table>' +
         '<p class="note">매월 말 인출 기준 · 이율·환율 고정 가정 · 비용·세금·환전비용 미반영 · 실제 연금상품 지급액이 아닙니다.</p>';
     } else if (FXC.tab === 'sav') {
       var s = fxSaving(v); if (!s) { o.innerHTML = '<p class="note">월 납입액·기간·이자율을 넣으면 바로 계산됩니다.</p>'; return; }
-      h = '<table class="fxt one">' + fxRow('원금 (' + s.n + '개월)', [fxW(s.P)]) + fxRow('세전 이자', [fxW(s.it)]) + fxRow('이자 세금', [fxW(s.tax)]) + fxRow('만기 받는 돈', ['<b>' + fxW(s.net) + '</b><small>' + fxM(s.net) + '</small>'], 'tot') + fxRow('원금 대비', [fxP(s.net / s.P)]) + fxRow('실제 연 수익률 (세후, 단리 환산)', [fxP(s.P ? (s.net - s.P) / s.P / (s.n / 12) : NaN)]) + '</table>' +
+      h = fxBig({ t: '적금 만기 받는 돈 (세후)', n: fxEok(s.net), sub: '낸 돈 <b>' + fxEok(s.P) + '</b> → 이자 <b class="g">+' + fxW(s.net - s.P) + '</b>', chips: [['이자 세금 ' + fxW(s.tax)]], as: '연 ' + esc(v.sr) + '% ' + (v.sk === 'comp' ? '월복리' : '단리') + ' · 이자는 넣은 달수만큼만 붙습니다' }) +
+        '<table class="fxt one">' + fxRow('원금 (' + s.n + '개월)', [fxW(s.P)]) + fxRow('세전 이자', [fxW(s.it)]) + fxRow('이자 세금', [fxW(s.tax)]) + fxRow('만기 받는 돈', ['<b>' + fxW(s.net) + '</b><small>' + fxM(s.net) + '</small>'], 'tot') + fxRow('원금 대비', [fxP(s.net / s.P)]) + fxRow('실제 연 수익률 (세후, 단리 환산)', [fxP(s.P ? (s.net - s.P) / s.P / (s.n / 12) : NaN)]) + '</table>' +
         '<p class="note">매월 같은 날 넣는 정기적금 기준 · 적금 연 ' + esc(v.sr) + '%는 원금 전체에 붙는 이자가 아니라 넣은 달수만큼만 붙습니다(실제 수익은 대략 절반).</p>';
     }
     o.innerHTML = h;
+    // 큰 숫자는 입력 칸보다 위로 (휴대폰에서 내리지 않아도 바로 보이게)
+    var at = $('fxBigAt'), bg = o.querySelector('.fxbig'); if (at) { at.innerHTML = ''; if (bg) at.appendChild(bg); }
   }
   function fxText(){
     var v = fxLoad();
@@ -21128,7 +21173,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     $('fxShow').onclick = function(){ FXC.show = !FXC.show; openFxCalc(); };
     // 결과(숫자·표)를 누르면 글로 복사 — 칸·단추를 누른 것은 빼고
     $('fxBox').onclick = async function(e){
-      var t0 = e.target; if (!t0.closest('#fxOut') || t0.closest('button,input,select,textarea,a,label,summary')) return;
+      var t0 = e.target; if (!t0.closest('#fxOut,#fxBigAt') || t0.closest('button,input,select,textarea,a,label,summary')) return;
       var t = fxText(); if (!t) { toast('계산할 값을 먼저 넣어 주세요'); return; }
       try { await navigator.clipboard.writeText(t); toast('글로 복사했습니다 · 카톡에 붙여 넣으세요'); } catch(er){ toast('복사가 막혀 있습니다'); }
     };
@@ -25664,6 +25709,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="7a3558012c72";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="5736b433b2a0";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
