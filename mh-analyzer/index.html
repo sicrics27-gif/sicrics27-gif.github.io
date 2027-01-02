@@ -4398,6 +4398,23 @@ html.split .tabbar svg{width:24px;height:24px}
 .fxb.hl em{font-weight:800;color:#b9770e;font-size:13.5px}:root[data-theme="dark"] .fxb.hl em{color:#f0b84c}
 .fxt tr.tot td b{color:#b9770e;font-size:1.08em}:root[data-theme="dark"] .fxt tr.tot td b{color:#f0b84c}
 
+/* 📋 싯플랜 고객 현황판 · 저장 때 이미지 자동 저장 (2027-01-02) */
+.pm-board{display:none;padding:8px 10px 12px;overflow:auto}
+.pmemo[data-t="board"] .pm-board,.pm-board.on{display:block}
+.pmemo[data-t="board"] .pm-todo,.pmemo[data-t="board"] textarea{display:none}
+.pm-tabs button{white-space:nowrap}
+.bdhead{font-weight:800;font-size:14px;color:#b3261e;padding:2px 2px 8px}
+.bdr{font-size:14.5px;font-weight:600;line-height:1.35;padding:6px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+.ppcal .bdr{border-bottom-color:#d6d1c6;color:#1d2430}
+.bdr.hl span{background:rgba(255,225,0,.6);color:#1d2430;padding:1px 4px;border-radius:3px}
+.bdr.done span{text-decoration:line-through;opacity:.6}
+.bdedit{margin-top:10px;width:100%}
+.bddet .pm-board{padding:6px 2px 4px}
+.bdrow .bdx{flex:1;min-width:0}
+.pdauto{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2);margin:10px 2px 0;cursor:pointer}
+.pdauto input{width:20px;height:20px;flex:none}
+.pm-tabs button{font-size:12.5px;padding-left:6px;padding-right:6px;overflow:visible;text-overflow:clip}
+
 </style>
 </head>
 <body>
@@ -4668,6 +4685,15 @@ html.split .tabbar svg{width:24px;height:24px}
     } catch (e) { if (!/cancel/i.test(String(e && e.message))) console.warn('save', e); }
   }
   root.Native.saveBlob = saveBlob;
+  // 묻는 창 없이 저장 (2027-01-02 싯플랜 저장 때 이미지 자동 저장): 갤러리에 보이는 Pictures/AOB9 먼저, 안 되면 문서 폴더. 같은 이름은 덮어씀. 저장된 곳 글자를 돌려주고 못 하면 ''
+  async function saveQuiet(blob, name) {
+    if (!FS) return '';
+    var data = await b64(blob), n = safe(name);
+    try { await FS.writeFile({ path: 'Pictures/AOB9/' + n, data: data, directory: 'EXTERNAL_STORAGE', recursive: true }); return '갤러리 AOB9 폴더'; } catch (e) { }
+    try { await FS.writeFile({ path: 'AOB9/' + n, data: data, directory: 'DOCUMENTS', recursive: true }); return '내 파일 › Documents › AOB9'; } catch (e) { }
+    return '';
+  }
+  root.Native.saveQuiet = saveQuiet;
   if (SH) {
     navigator.canShare = function (d) { return !!d; };
     navigator.share = async function (d) {
@@ -8587,6 +8613,10 @@ function HealthUI(root, H) {
       days[d] = nv;
     });
     o.days = days;
+    // 달마다 적는 고객 현황판(board): 한쪽 기기에만 있거나 더 나중에 고친 쪽을 남김 (메모 등 나머지는 예전처럼 나중에 저장한 쪽)
+    var ma = a.months || {}, mb = b.months || {}, mo = Object.assign({}, o.months || {});
+    Object.keys(ma).concat(Object.keys(mb)).forEach(function (k) { var xa = ma[k] || {}, xb = mb[k] || {}, w = (xa.bat || 0) >= (xb.bat || 0) ? xa : xb; if (!w.bat) return; mo[k] = Object.assign({}, mo[k] || {}, { board: w.board || [], bhead: w.bhead || '', bat: w.bat }); });
+    o.months = mo;
     return o;
   }
   async function mergeRemote(id, rhBox, rdBox) {
@@ -12140,6 +12170,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 // 고객 정보는 넣지 않는다 (이 파일은 공개 화면에 그대로 실린다).
 (function (root) {
   var LIST = [
+    { id: 107, d: '2027-01-02', ic: '📋', t: '싯플랜 고객 현황판 · 저장하면 이미지도 저장', s: '종이 플래너 왼쪽 칸처럼 이번 달 챙길 고객과 진행할 것을 한 줄씩 적는 판이 생겼습니다(형광펜 · 끝난 줄 긋기 · 지난달 판 가져오기). 월간 화면 왼쪽과 싯플랜 이미지 왼쪽에 그대로 나옵니다. 하루 일정을 저장하면 이번 달 싯플랜 이미지도 같이 저장됩니다(하루 창 아래 체크로 끄고 켬).', w: '싯플랜 → 왼쪽 "고객 현황"(휴대폰은 위쪽 📋 고객 현황판) → ✎ 적기' },
     { id: 106, d: '2026-12-31', ic: '💥', t: '계산기 결과를 큰 숫자로', s: '계산기 맨 위에 최대 예상 금액을 큰 숫자(억·만 원)로 보여 줍니다. 낸 돈 대비 몇 배인지, 적금·원화 종신보다 얼마 더인지도 같이 나옵니다. 가정(환급률·공시이율·환율)은 숫자 바로 아래에 늘 같이 나오고, 그래프는 달러 저축전환 막대만 진하게 보입니다.', w: '아래 메뉴 줄 🧮 계산기 → 아무 탭' },
     { id: 105, d: '2026-12-31', ic: '📞', t: '보험사 해지·해약 ARS 누르는 번호 순서', s: '보험사 32곳(손보 13 · 생보·우체국 19)의 대표번호와 해지·해약 상담까지 누르는 번호 순서를 넣었습니다. 번호를 누르면 전화, [복사]는 대표번호만. 근거 표시(공식 · 2차 자료 · 확인 필요)가 같이 나오고, ARS 메뉴는 바뀔 수 있어 통화 때 안내 음성이 기준입니다. 지점 연락처 카드 안에도 그 보험사 줄이 붙습니다.', w: '전화 탭 → 보험사(📇 보험사 연락처) → 맨 위 "📞 해지·해약 ARS"' },
     { id: 104, d: '2026-12-31', ic: '💼', t: '상담 화면 메뉴 왼쪽 세로 · 결과 누르면 복사', s: '계산기(상담 화면) 메뉴를 위쪽에 큰 칸(그림 위·글 아래)으로 놓았습니다. 아래 [기본값]·[글로 복사]·[닫기] 단추는 없애고, 결과 숫자를 누르면 글로 복사됩니다(닫기는 창 밖을 누르거나 뒤로 가기). 구글 캘린더와 맞출 때 뜨던 "구글 캘린더에 맞췄습니다" 알림도 이제 안 뜹니다(맞추기는 그대로 됩니다).', w: '아래 메뉴 줄 🧮 계산기' },
@@ -14166,7 +14197,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       var HDp = handCfg(), pF = "'" + HDp.f + "','Nanum Pen Script','Pretendard Variable',sans-serif";
       if (!HAND_CSS[HDp.f]) handLoad(HDp.f).then(function(){ var g = document.querySelector('.ppaper'); if (g) g.classList.add('hand-on'); });
       var pline = function(x, todo){ return '<span class="pl c-' + (todo ? 't' : (x.c || 'k')) + '">' + (x.t ? '<b>' + esc(x.t) + '</b>' : todo ? '<b>📌</b>' : '') + esc(x.x) + '</span>'; };
-      h += goalBox(S.pm) + bizDetails('phonly') + '<div class="pcal ppcal">' + bizPanel(memo) + '<div class="pcgrid ppaper' + (HAND_CSS[HDp.f] ? ' hand-on' : '') + '" style="--hand:' + esc(pF) + ';--hsl:' + (-HDp.sl) + 'deg">' + WD_EN.map(function(w, i){ return '<div class="ph' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '"><span class="en">' + w.slice(0, 3) + ' · ' + '日月火水木金土'[i] + '</span><span class="ko">' + '일월화수목금토'[i] + '</span></div>'; }).join('') +
+      h += goalBox(S.pm) + boardDetails() + bizDetails('phonly') + '<div class="pcal ppcal">' + bizPanel(memo) + '<div class="pcgrid ppaper' + (HAND_CSS[HDp.f] ? ' hand-on' : '') + '" style="--hand:' + esc(pF) + ';--hsl:' + (-HDp.sl) + 'deg">' + WD_EN.map(function(w, i){ return '<div class="ph' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '"><span class="en">' + w.slice(0, 3) + ' · ' + '日月火水木金土'[i] + '</span><span class="ko">' + '일월화수목금토'[i] + '</span></div>'; }).join('') +
         cells.map(function(d){ if (!d) return '<div class="pcd off"></div>';
           var v = PL.d.days[d] || {}, it = itemsOf(d), td = todosOn(d).filter(function(x){ return !it.some(function(y){ return y.x.indexOf(x.x.split(' ')[0]) >= 0; }); });
           var trd = trailDay(d), hol = holiOf(d), wd = wdOf(d);
@@ -14294,6 +14325,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       '<div class="pdadd"><button type="button" class="btn" id="pdAdd">+ 한 줄</button><button type="button" class="btn" id="pdClr">🗑 모두 지우기</button></div>' +
       '<label class="l">하루 전체 메모 (크게 표시 · 예: 다낭 휴가, 병가)</label><input id="pdBig" type="text" placeholder="예) 다낭 휴가 · 예약 글을 붙여 넣으면 일정 한 줄로 줄여 넣어 줍니다" value="' + esc(v.big || '') + '">' +
       '<div class="pdp"><div class="pdp-h"><b>보고 글</b><button type="button" class="pb" id="pdCopy">📋 복사</button><button type="button" class="pb" id="pdSnap">🖼 이미지</button></div><pre id="pdPrev"></pre></div></div>' +
+      '<label class="pdauto"><input type="checkbox" id="pdAuto"' + (planAutoOn() ? ' checked' : '') + '> 저장하면 이번 달 싯플랜 이미지도 같이 저장</label>' +
       '<div class="mrow"><button class="btn lg" type="button" id="pdX" style="margin-right:auto">닫기</button><button class="go" type="button" id="pdGo">저장</button></div>', 'wide');
     draw(); prev();
     // 2026-12-21 주간 점검: 일정을 적고 [닫기]·뒤로·바깥을 누르면 묻지 않고 버려졌음 → 바뀐 게 있으면 저장할지 물음
@@ -14329,7 +14361,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
       await planSave(); closeDlg(); if (q !== true) toast(gcReady() ? '저장했습니다 · 구글 캘린더에 맞추는 중…' : '저장했습니다'); var y = window.scrollY; showPlan(d.slice(0, 7)); window.scrollTo(0, y);
       if (gcReady()) gcPush([d], true).catch(function(){});
       planChanged([d]);
+      if (q !== true) planAutoImg(d.slice(0, 7));
     };
+    var pa = $('pdAuto'); if (pa) pa.onchange = function(){ try { localStorage.setItem('aob_plan_auto', pa.checked ? '1' : '0'); } catch(e){} };
   }
 
   // ---------- 사진으로 저장 (플래너 모양 그림) ----------
@@ -14411,28 +14445,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
   }
   var MON_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
   async function planSnap(o){
-    var y = +S.pm.slice(0, 4), m = +S.pm.slice(5, 7), n = mDays(S.pm), first = wdOf(dstr(y, m, 1)), rows = Math.ceil((first + n) / 7);
+    var PM = (o && o.ym) || S.pm;
+    var y = +PM.slice(0, 4), m = +PM.slice(5, 7), n = mDays(PM), first = wdOf(dstr(y, m, 1)), rows = Math.ceil((first + n) / 7);
     var W = 2400, H = 1640, LC = 330, GL = LC + 16, GR = W - 36, TOPY = 190, BOT = H - 44, cw = (GR - GL) / 7, rh = (BOT - TOPY) / rows;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
     var F = '"Pretendard Variable","Malgun Gothic",sans-serif', SF = 'Georgia,"Times New Roman","Noto Serif KR",serif';
-    var RED = '#c0392b', LINE = '#9c9c9c', INK = '#1d1d1d', HD = handCfg(), allTx = ((PL.d.months[S.pm] || {}).memo || '');
-    Object.keys(PL.d.days).forEach(function(k){ if (k.slice(0, 7) === S.pm) { var v = PL.d.days[k]; allTx += (v.big || '') + (v.items || []).map(function(x){ return x.t + x.x; }).join(''); } });
+    var RED = '#c0392b', LINE = '#9c9c9c', INK = '#1d1d1d', HD = handCfg(), BD = boardOf(PM), hasB = !!(BD.rows.length || BD.head), allTx = ((PL.d.months[PM] || {}).memo || '') + BD.head + BD.rows.map(function(r){ return r.x; }).join('');
+    Object.keys(PL.d.days).forEach(function(k){ if (k.slice(0, 7) === PM) { var v = PL.d.days[k]; allTx += (v.big || '') + (v.items || []).map(function(x){ return x.t + x.x; }).join(''); } });
     await handLoad(HD.f, allTx + '0123456789'); var HW = handWriter(g, HD);
     var hl = function(x1, y1, x2, y2, c, w){ g.strokeStyle = c; g.lineWidth = w || 1.5; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
     g.fillStyle = '#f7f6f2'; g.fillRect(0, 0, W, H);
     // 왼쪽: 연도 · 큰 월 · 영문 월
     hl(20, 92, LC, 92, '#d98c8c', 2); hl(20, 150, LC, 150, '#d98c8c', 2);
     g.fillStyle = '#555'; g.font = '700 40px ' + SF; g.textAlign = 'center'; g.fillText(String(y).split('').join('  '), (20 + LC) / 2, 136);
-    g.fillStyle = INK; g.font = '900 200px ' + SF; g.fillText(String(m), (20 + LC) / 2, 380);
-    g.font = '700 38px ' + SF; g.fillText(MON_EN[m - 1], (20 + LC) / 2, 440);
-    // SPECIAL MEMO (월 메모)
-    var MY = 520; g.font = '600 20px ' + SF; g.fillStyle = '#666'; g.fillText('SPECIAL  MEMO', (20 + LC) / 2, MY - 10); hl(20, MY, LC, MY, '#777', 2);
+    // 고객 현황판이 있으면 큰 월 숫자를 줄이고 그 아래를 판으로 씀 (종이 플래너 왼쪽 칸)
+    g.fillStyle = INK; g.font = '900 ' + (hasB ? 104 : 200) + 'px ' + SF; g.fillText(String(m), (20 + LC) / 2 - (hasB ? 70 : 0), hasB ? 252 : 380);
+    g.font = '700 ' + (hasB ? 30 : 38) + 'px ' + SF; if (hasB) { g.textAlign = 'left'; g.fillText(MON_EN[m - 1], (20 + LC) / 2 - 18, 246); g.textAlign = 'center'; } else g.fillText(MON_EN[m - 1], (20 + LC) / 2, 440);
+    var MY = hasB ? (BD.head ? 350 : 306) : 520;
+    g.font = '600 20px ' + SF; g.fillStyle = '#666'; g.fillText(hasB ? '고 객  현 황' : 'SPECIAL  MEMO', (20 + LC) / 2, MY - 10); hl(20, MY, LC, MY, '#777', 2);
     for (var ly = MY + 44; ly < BOT; ly += 44) hl(20, ly, LC, ly, '#c9c9c9', 1.2);
     g.textAlign = 'left';
-    var mmy = MY + 34, memo = ((PL.d.months[S.pm] || {}).memo || '').split('\n');
+    var mmy = MY + 34;
+    if (hasB) {
+      if (BD.head) { var hp = BD.head.split(/\s*[·\/\n]\s*/).filter(Boolean).slice(0, 2), hs = 26; hp.forEach(function(t, i){ var tt = t; while (tt.length > 2 && HW.width(tt, hs) > (LC - 40) / hp.length) tt = tt.slice(0, -1); HW.write(tt, 30 + i * ((LC - 30) / hp.length), 300, hs, i ? '#1f4fb8' : '#b3261e'); }); }
+      BD.rows.forEach(function(r){ if (mmy >= BOT) return; var tx = r.x, fz = 26; while (fz > 16 && HW.width(tx, fz) > LC - 44) fz--; while (tx.length > 2 && HW.width(tx, fz) > LC - 44) tx = tx.slice(0, -1); var tw = HW.width(tx, fz);   // 긴 줄은 글자를 줄여 다 보이게
+        if (r.m === 'hl') { g.fillStyle = 'rgba(255,225,0,.55)'; g.fillRect(24, mmy - 26, Math.min(LC - 28, tw + 12), 32); }
+        HW.write(tx, 30, mmy, fz, r.m === 'done' ? '#777' : INK);
+        if (r.m === 'done') hl(26, mmy - 9, 34 + tw, mmy - 9, '#444', 2.2);
+        mmy += 44; });
+      if (((PL.d.months[PM] || {}).memo || '').trim() && mmy + 88 < BOT) { mmy += 44; g.font = '600 18px ' + SF; g.fillStyle = '#666'; g.fillText('SPECIAL  MEMO', 30, mmy - 4); mmy += 44; }
+    }
+    var memo = ((PL.d.months[PM] || {}).memo || '').split('\n');
     memo.forEach(function(line){ var w = line; if (!w) { mmy += 44; return; } while (w.length && mmy < BOT) { var k = w.length; while (k > 1 && HW.width(w.slice(0, k), 26) > LC - 40) k--; HW.write(w.slice(0, k), 26, mmy, 26, INK); w = w.slice(k); mmy += 44; } });
     // 위: 이름 · 목표 · MONTHLY PLAN
-    g.fillStyle = '#7a7a7a'; g.font = '600 22px ' + F; g.fillText(PL.d.nick + ' 싯플랜' + (PL.d.goal && PL.d.goal.acfp ? '   ·   ACFP 목표 ' + manTxt(PL.d.goal.acfp) + '원 · 현재 ' + manTxt(actuals(S.pm + '-01', S.pm + '-' + String(n).padStart(2, '0')).amt) + '원' : ''), GL + 6, 60);
+    g.fillStyle = '#7a7a7a'; g.font = '600 22px ' + F; g.fillText(PL.d.nick + ' 싯플랜' + (PL.d.goal && PL.d.goal.acfp ? '   ·   ACFP 목표 ' + manTxt(PL.d.goal.acfp) + '원 · 현재 ' + manTxt(actuals(PM + '-01', PM + '-' + String(n).padStart(2, '0')).amt) + '원' : ''), GL + 6, 60);
     g.textAlign = 'right'; g.fillStyle = INK; g.font = '900 58px ' + SF; g.fillText('MONTHLY PLAN', GR, 74); g.textAlign = 'left';
     // 요일 줄
     hl(GL, 104, GR, 104, '#d98c8c', 3);
@@ -14466,8 +14512,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
         while (s2.length && yy <= cy + rh - 6 && ln < 2) { var k = s2.length; while (k > 1 && HW.width(s2.slice(0, k), fs) > cw - 18 - tw2) k--; HW.write(s2.slice(0, k), cx + 10 + tw2, yy, fs, col2); s2 = s2.slice(k).replace(/^\s+/, ''); yy += lh; ln++; } };
       am.forEach(line); if (pm.length) { var mid = cy + rh * 0.55, need = pm.length * lh; yy = Math.max(yy + 2, Math.min(mid, cy + rh - 6 - need)); pm.forEach(line); }
     }
-    var name = PL.d.nick + '_싯플랜_' + S.pm + '.png';
+    var name = PL.d.nick + '_싯플랜_' + PM + '.png';
     var blob = await new Promise(function(res){ cv.toBlob(res, 'image/png'); });
+    // 저장할 때 자동으로(2027-01-02): 앱은 묻는 창 없이 같은 파일에 덮어씀 · 안 되면 한 번만 알림
+    if (o && o.quiet) {
+      if (window.Native && Native.on && Native.saveQuiet) { var where = ''; try { where = await Native.saveQuiet(blob, name); } catch(e){}
+        if (where) toast('싯플랜 이미지도 저장했습니다 · ' + where); else if (!planSnap.warned) { planSnap.warned = 1; toast('이미지 자동 저장이 이 휴대폰에서 막혔습니다 · [💾 이미지 저장]을 눌러 주세요'); }
+        return; }
+      var aq = document.createElement('a'); aq.href = URL.createObjectURL(blob); aq.download = name; document.body.appendChild(aq); aq.click(); setTimeout(function(){ aq.remove(); }, 1500); toast('싯플랜 이미지도 저장했습니다 · ' + name);
+      return;
+    }
     // 💾 이미지 저장 단추(화면 바깥 · 2026-11-21 대표님): 미리보기 창 없이 바로 저장 — 앱은 저장할 곳 고르기(내 파일·드라이브·카톡), 웹·PC는 내려받기
     if (o && o.save) {
       if (window.Native && Native.on && Native.saveBlob) { await Native.saveBlob(blob, name); toast('이미지를 만들었습니다 · 저장할 곳을 고르세요'); }
@@ -14499,7 +14553,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     if (t.dataset.pd) { await planLoad(); openDay(t.dataset.pd); }
     else if (t.dataset.pm) showPlan(t.dataset.pm);
     else if (t.dataset.pvw) { S.pview = t.dataset.pvw; showPlan(); }
-    else { var a = t.dataset.pl; await planLoad(); if (a === 'goal') openGoal(); else if (a === 'photo') { await aiLoad(); openPlanPhoto(); } else if (a === 'addm') planAddMenu(); else if (a === 'deal') openDeal(); else if (a === 'snap' || a === 'sendm') planSnap(); else if (a === 'snapsave') { toast('이미지를 만드는 중…'); planSnap({ save: 1 }); } else if (a === 'open') showPlan(); else if (a === 'cal') openCalSend(); else if (a === 'acfp') { S.acfpOn = !S.acfpOn; try { localStorage.setItem('mhs_acfp', S.acfpOn ? '1' : '0'); } catch(e){} var y0 = window.scrollY; showPlan(); window.scrollTo(0, y0); } }
+    else { var a = t.dataset.pl; await planLoad(); if (a === 'goal') openGoal(); else if (a === 'board') openBoard(); else if (a === 'photo') { await aiLoad(); openPlanPhoto(); } else if (a === 'addm') planAddMenu(); else if (a === 'deal') openDeal(); else if (a === 'snap' || a === 'sendm') planSnap(); else if (a === 'snapsave') { toast('이미지를 만드는 중…'); planSnap({ save: 1 }); } else if (a === 'open') showPlan(); else if (a === 'cal') openCalSend(); else if (a === 'acfp') { S.acfpOn = !S.acfpOn; try { localStorage.setItem('mhs_acfp', S.acfpOn ? '1' : '0'); } catch(e){} var y0 = window.scrollY; showPlan(); window.scrollTo(0, y0); } }
   });
 
   // ---------- 삼성 캘린더 · 구글 캘린더로 보내기 (.ics) ----------
@@ -18447,10 +18501,46 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
     return h || '<p class="note">지금 처리할 고객 업무가 없습니다 👍</p>';
   }
   function bizPanel(memo){
-    var B = bizTodos(), tab = S.pmt || (B.total ? 'todo' : 'memo');
-    return '<aside class="pmemo" data-t="' + tab + '"><div class="pm-tabs"><button type="button" data-pmt="todo" aria-pressed="' + (tab === 'todo') + '">할 일 <b>' + B.total + '</b></button><button type="button" data-pmt="memo" aria-pressed="' + (tab === 'memo') + '">SPECIAL MEMO</button></div>' +
-      '<div class="pm-todo">' + bizList(B, 6) + '</div><textarea id="pMemo" placeholder="이달의 메모 · 목표 고객 A/B/C 등">' + esc(memo) + '</textarea></aside>';
+    var B = bizTodos(), BD = boardOf(S.pm), tab = S.pmt || (BD.rows.length ? 'board' : B.total ? 'todo' : 'memo');
+    return '<aside class="pmemo" data-t="' + tab + '"><div class="pm-tabs"><button type="button" data-pmt="board" aria-pressed="' + (tab === 'board') + '">고객 현황' + (BD.rows.length ? ' <b>' + BD.rows.length + '</b>' : '') + '</button><button type="button" data-pmt="todo" aria-pressed="' + (tab === 'todo') + '">할 일 <b>' + B.total + '</b></button><button type="button" data-pmt="memo" aria-pressed="' + (tab === 'memo') + '">MEMO</button></div>' +
+      '<div class="pm-board">' + boardHtml(BD) + '</div><div class="pm-todo">' + bizList(B, 6) + '</div><textarea id="pMemo" placeholder="이달의 메모 · 목표 고객 A/B/C 등">' + esc(memo) + '</textarea></aside>';
   }
+  // 📋 고객 현황판 (2027-01-02 대표님: "사진 왼쪽에 현재 고객 현황 적는 판도 적을 수 있게") — 종이 플래너 왼쪽 칸처럼 달마다 '고객 · 진행할 것'을 한 줄씩. 형광펜·줄긋기(끝남). 월간 화면 왼쪽과 저장되는 이미지 왼쪽에 나옴
+  function boardOf(ym){ var M = (PL.d && PL.d.months && PL.d.months[ym]) || {}; return { head: String(M.bhead || ''), rows: (M.board || []).filter(function(r){ return r && String(r.x || '').trim(); }) }; }
+  function boardHtml(BD){
+    return (BD.head ? '<div class="bdhead">' + esc(BD.head) + '</div>' : '') + (BD.rows.length ? BD.rows.map(function(r){ return '<div class="bdr' + (r.m === 'hl' ? ' hl' : r.m === 'done' ? ' done' : '') + '"><span>' + esc(r.x) + '</span></div>'; }).join('') : '<p class="note">이번 달 챙길 고객과 진행할 것을 한 줄씩 적어 두는 판입니다.</p>') +
+      '<button type="button" class="btn bdedit" data-pl="board">✎ ' + (BD.rows.length ? '고치기' : '적기') + '</button>';
+  }
+  function boardDetails(){ var BD = boardOf(S.pm); return '<details class="bzdet phonly bddet"' + (S.bdOpen ? ' open' : '') + '><summary>📋 고객 현황판 <b>' + BD.rows.length + '</b><small>이번 달 챙길 고객 · 진행할 것</small></summary><div class="pm-board on">' + boardHtml(BD) + '</div></details>'; }
+  function openBoard(){
+    var ym = S.pm, M = PL.d.months[ym] || {}, rows = (M.board || []).map(function(r){ return { x: String(r.x || ''), m: r.m || '' }; }), y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+    var pym = m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'), prevB = boardOf(pym).rows.filter(function(r){ return r.m !== 'done'; });
+    if (!rows.length) rows.push({ x: '', m: '' });
+    var draw = function(){
+      $('bdRows').innerHTML = rows.map(function(r, i){ return '<div class="pdr bdrow"><input type="text" class="pdx bdx" data-i="' + i + '" value="' + esc(r.x) + '" maxlength="40" placeholder="예) 홍길동님 종합설계" autocomplete="off" enterkeyhint="next"><select class="pdc bdm" data-i="' + i + '"><option value=""' + (!r.m ? ' selected' : '') + '>보통</option><option value="hl"' + (r.m === 'hl' ? ' selected' : '') + '>형광펜</option><option value="done"' + (r.m === 'done' ? ' selected' : '') + '>끝남(줄긋기)</option></select><button type="button" class="pdrm" data-rm="' + i + '" aria-label="이 줄 빼기">빼기</button></div>'; }).join('');
+      $('bdRows').querySelectorAll('.bdx').forEach(function(el){ var i = +el.dataset.i; el.oninput = function(){ rows[i].x = el.value; };
+        el.addEventListener('keydown', function(e){ if (e.key !== 'Enter' && e.keyCode !== 13) return; e.preventDefault(); rows[i].x = el.value; var nx = $('bdRows').querySelector('.bdx[data-i="' + (i + 1) + '"]'); if (nx) { nx.focus(); return; } rows.push({ x: '', m: '' }); draw(); var a = $('bdRows').querySelectorAll('.bdx'); a[a.length - 1].focus(); });
+        custAuto(el, el.parentNode, function(name, rest){ rows[i].x = (name + '님 ' + rest).trim() + (rest ? '' : ' '); draw(); var n = $('bdRows').querySelector('.bdx[data-i="' + i + '"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); });
+      $('bdRows').querySelectorAll('.bdm').forEach(function(el){ el.onchange = function(){ rows[+el.dataset.i].m = el.value; }; });
+      $('bdRows').querySelectorAll('[data-rm]').forEach(function(b){ b.onclick = function(){ rows.splice(+b.dataset.rm, 1); if (!rows.length) rows.push({ x: '', m: '' }); draw(); }; });
+    };
+    openDlg('<h4>📋 ' + m + '월 고객 현황판</h4><div class="form pdform"><p class="note">종이 플래너 왼쪽 칸처럼 이번 달 챙길 고객과 진행할 것을 한 줄씩 적습니다. 월간 화면 왼쪽과 저장되는 싯플랜 이미지 왼쪽에 그대로 나옵니다. 이름 한 글자만 적어도 고객이 뜹니다.</p>' +
+      '<label class="l">맨 위 한마디 (예: ACFP 500↑ · 리쿠르팅 2↑)</label><input id="bdHead" type="text" maxlength="40" value="' + esc(M.bhead || '') + '" placeholder="이번 달 목표 한 줄 (안 적어도 됩니다)">' +
+      '<div id="bdRows"></div><div class="pdadd"><button type="button" class="btn" id="bdAdd">+ 한 줄</button>' + (prevB.length ? '<button type="button" class="btn" id="bdPrev">↩ 지난달 판 가져오기 (' + prevB.length + '줄)</button>' : '') + '</div></div>' +
+      '<div class="mrow"><button class="btn lg" type="button" id="bdX" style="margin-right:auto">닫기</button><button class="go" type="button" id="bdGo">저장</button></div>', 'wide');
+    draw();
+    $('bdAdd').onclick = function(){ rows.push({ x: '', m: '' }); draw(); var a = $('bdRows').querySelectorAll('.bdx'); a[a.length - 1].focus(); };
+    if ($('bdPrev')) $('bdPrev').onclick = function(){ var have = {}; rows.forEach(function(r){ have[r.x.replace(/\s/g, '')] = 1; }); rows = rows.filter(function(r){ return r.x.trim(); }); prevB.forEach(function(r){ if (!have[r.x.replace(/\s/g, '')]) rows.push({ x: r.x, m: r.m || '' }); }); if (!rows.length) rows.push({ x: '', m: '' }); draw(); toast('지난달 판에서 끝나지 않은 줄을 가져왔습니다 · 저장을 눌러 주세요'); };
+    $('bdX').onclick = closeDlg;
+    $('bdGo').onclick = async function(){
+      var out = rows.filter(function(r){ return r.x.trim(); }).map(function(r){ var o = { x: r.x.trim().slice(0, 40) }; if (r.m) o.m = r.m; return o; });
+      PL.d.months[ym] = Object.assign({}, PL.d.months[ym], { board: out, bhead: $('bdHead').value.trim(), bat: Date.now() });
+      await planSave(); closeDlg(); toast('고객 현황판을 저장했습니다'); S.pmt = 'board'; S.bdOpen = 1; var y0 = window.scrollY; showPlan(ym); window.scrollTo(0, y0); planAutoImg(ym);
+    };
+  }
+  // 💾 저장하면 월간 이미지도 같이 저장 (2027-01-02 대표님: "여기 싯플랜 저장하면 자동으로 이미지 저장") — 앱은 묻는 창 없이 휴대폰 저장 공간의 같은 파일에 덮어씀. 웹·PC는 꺼 둔 것이 기본(켜면 내려받기)
+  function planAutoOn(){ var v = null; try { v = localStorage.getItem('aob_plan_auto'); } catch(e){} return v == null ? !!(window.Native && Native.on) : v === '1'; }
+  function planAutoImg(ym){ if (!planAutoOn()) return; setTimeout(function(){ planSnap({ save: 1, quiet: 1, ym: ym }).catch(function(){}); }, 350); }
   function bizBriefSecs(){ var B = bizTodos(), h = ''; BZ_SEC.forEach(function(x){ if (B[x[0]].length) h += bSec(x[2] + ' ' + x[1], B[x[0]], ''); }); return h; }
   function bizDetails(cls){ var B = bizTodos(); if (!B.total) return ''; return '<details class="bzdet ' + (cls || '') + '"><summary>📋 처리할 고객 업무 <b>' + B.total + '</b><small>프로세스 · 상담 정체 · 보장 공백 · 소개 · 환급금</small></summary>' + bizList(B, 6) + '</details>'; }
   // 🎯 달력 옆 목표 상자 (2026-11-04): 이번 주 목표 = 월 목표 ÷ 4주 · 이번 주 최소 만날 고객 = 주 목표 ÷ 평균 객단가 × 계약 1건당 만남 · 이번 달/이번 주 달성률
@@ -25709,6 +25799,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Finder;
 })();
 
 </script>
-<script>window.AOB_V="5736b433b2a0";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
+<script>window.AOB_V="14aeebf6dab0";if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}(function(){if(location.protocol==="file:")return;var hid=0,shown=0;function busy(){return !!document.getElementById("cph")||!!document.querySelector("#dlg:not([hidden])");}function bar(){if(shown)return;shown=1;var b=document.createElement("button");b.type="button";b.id="verBar";b.textContent="🔄 새 버전이 나왔습니다 · 눌러서 바로 적용";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:99999;border:0;border-radius:999px;padding:10px 18px;background:#2f6bff;color:#fff;font:600 14px sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)";b.onclick=function(){location.reload();};document.body.appendChild(b);}function chk(auto){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==window.AOB_V){if(auto&&!busy())location.reload();else bar();}}).catch(function(){});}document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}var away=hid?Date.now()-hid:0;hid=0;chk(away>30*60*1000);});setInterval(function(){if(!document.hidden)chk(false);},5*60*1000);setTimeout(function(){chk(false);},20000);})();</script>
 </body>
 </html>
